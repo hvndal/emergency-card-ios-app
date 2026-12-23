@@ -12,8 +12,9 @@ struct LabelScannerView: View {
     @Environment(\.dismiss) private var dismiss
     /// The medicine recognised and the text it was found in.
     @State private var match: (drug: DrugEntry, line: String)?
-    /// Everything read since that medicine was first seen, so a "PM" or "+ codeine" elsewhere on the box counts.
-    @State private var seen: Set<String> = []
+    /// Lines read since that medicine was first seen that point at more than it ("PM", "+ codeine"), so they
+    /// still count once they leave the frame.
+    @State private var warnings: Set<String> = []
     @State private var tapped: String?
     /// nil until the camera permission is answered.
     @State private var camera: Bool?
@@ -30,10 +31,13 @@ struct LabelScannerView: View {
                         // A word the user tapped beats anything found automatically.
                         if tapped == nil,
                            let hit = transcripts.lazy.compactMap({ line in Self.drugs?.lookup(line).map { ($0, line) } }).first {
-                            if hit.0 != match?.drug { seen = [] }
+                            if hit.0 != match?.drug { warnings = [] }
                             match = hit
                         }
-                        seen.formUnion(transcripts)
+                        if let match, let drugs = Self.drugs {
+                            warnings.formUnion(transcripts.map { oneLine($0) }
+                                .filter { drugs.suggestsMore(than: match.drug, in: $0) })
+                        }
                     } onTap: { word in
                         tapped = word
                         match = Self.drugs?.lookup(word).map { ($0, word) }
@@ -70,7 +74,7 @@ struct LabelScannerView: View {
         VStack(spacing: DesignTokens.Space.x1) {
             if let match, let drugs = Self.drugs {
                 // The whole line and everything else in view are checked: "Tylenol PM" gets no generic name.
-                let pick = drugs.resolve(match.drug, for: oneLine(match.line), alsoSeen: seen.map { oneLine($0) })
+                let pick = drugs.resolve(match.drug, for: oneLine(match.line), alsoSeen: warnings)
                 if let inn = pick.inn {
                     Text("\(pick.name) is \(inn)").font(DesignTokens.Typeface.ui(17, weight: .bold)).lineLimit(3)
                     DrugNotes(drug: match.drug)

@@ -58,6 +58,8 @@ struct INNDataset: Codable, Sendable {
 public struct INNIndex: Sendable {
     private let byKey: [String: DrugEntry]
     private let orderedKeys: [String]
+    /// Every ingredient name, without a final "e" so that "Pseudoephedrin" and "amlodipino" match.
+    private let ingredientStems: Set<String>
     /// "unreviewed" until a pharmacist signs the dataset off. UI must show a draft notice while unreviewed.
     public let reviewStatus: String
     public var count: Int { byKey.count }
@@ -67,6 +69,10 @@ public struct INNIndex: Sendable {
         for e in entries { map[INNIndex.normalize(e.brand)] = e }
         self.byKey = map
         self.orderedKeys = map.keys.sorted()
+        let ingredients = entries.flatMap { [$0.inn, $0.alt ?? ""] }.flatMap { $0.split(separator: "+") }
+            .map { INNIndex.normalize(String($0)) } + INNIndex.otherActives
+        self.ingredientStems = Set(ingredients.filter { $0.count >= 5 && !INNIndex.excipients.contains($0) }
+            .map { $0.hasSuffix("e") ? String($0.dropLast()) : $0 })
         self.reviewStatus = reviewStatus
     }
 
@@ -122,20 +128,29 @@ public struct INNIndex: Sendable {
                              && !typed.contains(where: \.isNumber)) {
             return (entry.brand, generic)
         }
-        return (typed, Self.onlyDose(besides: entry, in: typed) ? generic : nil)
+        // Dulcolax in a gel capsule is the docusate softener, not bisacodyl.
+        let softener = brand == "dulcolax"
+            && Self.tokens(typed).contains { ["gel", "gels", "softgel", "softgels", "gelcaps", "liquigels"].contains($0) }
+        return (typed, !softener && Self.onlyDose(besides: entry, in: typed) ? generic : nil)
     }
 
     /// The same for a scanned box: words seen anywhere else on it ("PM", "+ codeine") count too.
     public func resolve(_ entry: DrugEntry, for text: String, alsoSeen: some Sequence<String>)
         -> (name: String, inn: String?) {
         let pick = resolve(entry, for: text)
-        if !entry.combo, alsoSeen.contains(where: Self.hintsAtAnotherIngredient) { return (pick.name, nil) }
-        return pick
+        return alsoSeen.contains { suggestsMore(than: entry, in: $0) } ? (pick.name, nil) : pick
+    }
+
+    /// True when a line on a box points past a single-ingredient medicine: another ingredient or version.
+    public func suggestsMore(than entry: DrugEntry, in line: String) -> Bool {
+        !entry.combo && (Self.hintsAtAnotherIngredient(line) || names(line, otherThan: entry))
     }
 
     private static let otherIngredientWords: Set<String> = [
         "+", "pm", "plus", "extra", "cold", "flu", "sinus", "night", "nighttime", "codeine", "codein", "codeina",
         "caffeine", "cafeine", "cafeina", "coffein", "d", "hct", "hctz", "comp", "duo",
+        "dm", "dual", "congestion", "decongestant", "rhume", "grippe", "compositum", "composto", "compuesto",
+        "complex", "koffein", "kodein", "amlo", "anlo", "softener",
     ]
 
     /// Words on a pack that point at a second ingredient or another version of a brand.
@@ -150,6 +165,26 @@ public struct INNIndex: Sendable {
             case "extra": return !["strength", "dose", "doses"].contains(after)   // "Extra Strength"
             case "night", "cold": return !["at", "every", "each", "per", "the", "a", "in"].contains(before)
             default: return true
+            }
+        }
+    }
+
+    /// Actives a box may name that the brand data doesn't list on their own.
+    private static let otherActives = ["phenylephrine", "dextromethorphan", "hydrochlorothiazide", "metamizol",
+                                       "chlorphenamin", "doxylamine", "dihydrocodeine", "guaifenesin", "brompheniramine",
+                                       "triprolidine", "famotidine", "naproxen"]
+    /// Also common as inactive ingredients of a tablet.
+    private static let excipients: Set<String> = ["polyethyleneglycol", "macrogol", "docusatesodium", "potassiumchloride"]
+
+    /// True when a line spells out an active ingredient that is not this medicine's own.
+    private func names(_ line: String, otherThan entry: DrugEntry) -> Bool {
+        let own = Self.normalize(entry.inn + (entry.alt ?? ""))
+        let words = Self.tokens(line)
+        return words.indices.contains { start in
+            let run = words[start...].prefix(4).joined()
+            return run.indices.dropFirst(4).contains { end in
+                let part = String(run[...end])
+                return ingredientStems.contains(part) && !own.contains(part)
             }
         }
     }
@@ -289,7 +324,7 @@ public struct INNIndex: Sendable {
                     measured = true
                     index += 2
                 } else if let following, volumeUnits.contains(following)
-                            || (timeUnits.contains(following) && number.value <= 24) {
+                            || (timeUnits.contains(following) && number.value <= 24 && !number.decimal) {
                     index += 2                       // a volume, or "8 hour"
                 } else if packFollows(index + 1) || following == "x" || preceding == "x" || preceding == "qty" {
                     index += 1                       // "30 tablets", "2 x daily", "x 30", "Qty 30"
@@ -307,7 +342,8 @@ public struct INNIndex: Sendable {
                 if measured, volumeUnits.contains(after) || timeUnits.contains(after) || perDose.contains(after) {
                     index += 2                       // "mcg/h", "mcg/dose"
                 } else if measured, isNumber(index + 1), let unit = word(index + 2),
-                          volumeUnits.contains(unit) || timeUnits.contains(unit) {
+                          let per = figure(rest[index + 1].word),
+                          volumeUnits.contains(unit) || (timeUnits.contains(unit) && per.value <= 24 && !per.decimal) {
                     index += 3                       // "mg/5 ml"
                 } else {
                     // A second strength ("875/125 mg"): only a combination or an insulin mix has one.

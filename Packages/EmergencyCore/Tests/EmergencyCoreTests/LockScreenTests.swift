@@ -293,6 +293,15 @@ import Foundation
         }
     }
 
+    @Test func aShortenedNoteKeepsOnlyWholeSentences() {
+        let note = "Rheumatoid arthritis. I take methotrexate 10 mg once a week, never daily. Folic acid on Fridays."
+        #expect(QRPayloadBuilder.wholeSentences(of: note, in: "Rheumatoid arthritis. I take methotrexate 10 mg")
+                == "Rheumatoid arthritis.")
+        #expect(QRPayloadBuilder.wholeSentences(of: note, in: "Rheumatoid arthritis") == "")
+        let dose = "Keep cool. Take 2.5 mg daily"
+        #expect(QRPayloadBuilder.wholeSentences(of: dose, in: "Keep cool. Take 2.") == "Keep cool.")
+    }
+
     /// Guard: the QR can only ever carry what `TriageSnapshot` holds. If someone adds an address,
     /// passport or insurance field to the snapshot, this fails and forces a deliberate review.
     @Test func snapshotFieldAllowlistIsExactlyTheSafeTriageSet() {

@@ -76,7 +76,7 @@ public enum QRPayloadBuilder {
             let room = byteBudget - bytes(render(current.filter { $0.key != "notes" })) - 1
             let lead = "NOTES: ", ellipsis = "…"
             if room >= bytes(lead) + shortestNote {
-                let kept = excerpt(of: note, maxBytes: room - bytes(lead) - bytes(ellipsis))
+                let kept = wholeSentences(of: note, in: excerpt(of: note, maxBytes: room - bytes(lead) - bytes(ellipsis)))
                 if bytes(kept) >= shortestNote / 2 {
                     current[index] = Line(key: "notes", text: lead + kept + ellipsis, droppable: true)
                     truncated.append("notes")
@@ -94,6 +94,22 @@ public enum QRPayloadBuilder {
         let text = render(current)
         return Result(text: text, byteCount: bytes(text), droppedFields: dropped, truncatedFields: truncated,
                       overBudget: bytes(text) > byteBudget)
+    }
+
+    /// `cut` (a start of `note`) taken back to the end of its last sentence or clause, or "" if it holds none:
+    /// "10 mg once a week" must never be left as "10 mg".
+    static func wholeSentences(of note: String, in cut: String) -> String {
+        var index = cut.endIndex
+        while index > cut.startIndex {
+            let last = cut.index(before: index)
+            let next = note.utf8.index(note.utf8.startIndex, offsetBy: cut[..<index].utf8.count)
+            if "。！？；".contains(cut[last])
+                || (".!?;؟।".contains(cut[last]) && (next == note.endIndex || note[next].isWhitespace)) {
+                return String(cut[..<index])
+            }
+            index = last
+        }
+        return ""
     }
 
     /// The start of a note in at most `maxBytes` of UTF-8, ending where the cut can't mislead: not inside a word

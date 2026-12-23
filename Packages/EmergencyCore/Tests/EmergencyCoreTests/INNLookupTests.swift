@@ -147,11 +147,35 @@ import Foundation
         #expect(index.resolve(entry, for: "Panadol 500 mg", alsoSeen: ["Panadol", other]).inn == nil, "\(other)")
     }
 
-    @Test(arguments: ["Extra Strength", "Take 1 tablet at night", "Keep in a cold place", "Comprimés D'ibuprofène",
+    @Test(arguments: ["Extra Strength", "Take 1 tablet at night", "Keep in a cold place", "Comprimés D'origine",
                       "Do not take extra doses", "500 mg"])
     func ordinaryBoxTextKeepsTheGenericName(other: String) throws {
         let entry = try #require(index.lookup("Panadol"))
         #expect(index.resolve(entry, for: "Panadol 500 mg", alsoSeen: [other]).inn != nil, "\(other)")
+    }
+
+    @Test(arguments: [("Mucinex", "DM"), ("Mucinex", "dextromethorphan HBr 30 mg"), ("Advil", "with Acetaminophen"),
+                      ("Advil", "DUAL ACTION"), ("Advil", "chlorpheniramine maleate 4 mg"), ("Advil", "phenylephrine HCl 10 mg"),
+                      ("Micardis", "telmisartan/amlodipino"), ("Micardis", "hydrochlorothiazide"),
+                      ("Buscopan", "Compositum"), ("Aspirin", "Complex"), ("Panadol", "Koffein"),
+                      ("Dulcolax", "Stool Softener")])
+    func aBoxNamingASecondMedicineGetsNoGenericName(brand: String, line: String) throws {
+        let entry = try #require(index.lookup(brand))
+        #expect(index.resolve(entry, for: brand, alsoSeen: [brand, line]).inn == nil, "\(brand) + \(line)")
+    }
+
+    @Test(arguments: [("Advil", "Ibuprofen Tablets USP, 200 mg"), ("Panadol", "Paracetamol 500 mg"),
+                      ("Tylenol", "Acetaminophen 500 mg"), ("Lantus", "insulin glargine injection 100 units/ml"),
+                      ("Lipitor", "atorvastatin calcium"), ("Ventolin", "salbutamol sulfate")])
+    func aBoxNamingItsOwnIngredientKeepsTheGenericName(brand: String, line: String) throws {
+        let entry = try #require(index.lookup(brand))
+        #expect(index.resolve(entry, for: brand, alsoSeen: [brand, line]).inn == entry.displayName, "\(brand) + \(line)")
+    }
+
+    @Test(arguments: ["Dulcolax softgels", "Dulcolax liqui-gels 100 mg", "Micardis 80 mg 12.5 H"])
+    func aDifferentFormulationGetsNoGenericName(typed: String) throws {
+        let entry = try #require(index.lookup(typed))
+        #expect(index.resolve(entry, for: typed).inn == nil, "\(typed)")
     }
 
     @Test func aHalfTypedBrandIsCompleted() throws {
