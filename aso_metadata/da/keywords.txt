@@ -1,0 +1,1 @@
+blodtype,ICE,SOS,nødkontakt,allergikort,medicinliste,rejse,widget,NFC,QR-kode,armbånd,diabetes,kort

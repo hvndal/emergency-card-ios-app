@@ -81,6 +81,32 @@ import Foundation
         #expect(full.presentBlocks == [.numbers, .allergies, .bloodType, .conditions, .medications, .contact, .donor])
     }
 
+    @Test func aContactNameWithoutANumberStillShows() {
+        let c = CardContentBuilder.make(CardInput(homeLanguage: "en", contactName: "Sam", contactPhone: " "),
+                                        glossary: glossary, directory: nil)
+        #expect(c.presentBlocks == [.contact] && c.contactPhone == nil && c.contactName == "Sam")
+        #expect(c.accessibilitySummary.contains("Emergency Contact: Sam"))
+    }
+
+    @Test func draftedTermsInTheOwnersLanguageKeepTheEnglishBeside() throws {
+        let german = try #require(glossary.term(.allergy, id: "peanuts", language: "de"))
+        #expect(!german.isReviewed)
+        let c = CardContentBuilder.make(CardInput(homeLanguage: "de-DE", allergyIDs: ["peanuts"]),
+                                        glossary: glossary, directory: nil)
+        #expect(c.allergies.map(\.primary) == ["\(german.text) (Peanuts)"])
+        #expect(c.allergyHeader.primary == glossary.term(.ui, id: "severe_allergies", language: "de")?.text)
+        let english = CardContentBuilder.make(CardInput(homeLanguage: "en-GB", allergyIDs: ["peanuts"]),
+                                              glossary: glossary, directory: nil)
+        #expect(english.allergies.map(\.primary) == ["Peanuts"])
+    }
+
+    @Test func phoneNumbersDialWithoutTheTrunkZero() {
+        #expect(PhoneNumber.dialable("+44 (0)7700 900123") == "+447700900123")
+        #expect(PhoneNumber.dialable("(020) 7946 0000") == "02079460000")
+        #expect(PhoneNumber.dialable("+\u{0669}\u{0667}\u{0661} 50") == "+97150")
+        #expect(PhoneNumber.dialable("\u{202D}+44 (0)7700 900123\u{202C}") == "+447700900123")
+    }
+
     @Test func medicationShowsInnThenBrand() {
         let c = CardContentBuilder.make(japanTrip(), glossary: glossary, directory: directory)
         #expect(c.medications == ["Insulin glargine (Lantus)"])

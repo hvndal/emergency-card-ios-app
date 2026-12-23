@@ -56,6 +56,17 @@ import Foundation
         #expect(store.ui("blood_type", language: "en")?.isReviewed == false)
     }
 
+    @Test func summaryKeepsAShortListInTheOwnersLanguageAndDropsTypedCopies() throws {
+        let french = try #require(store.term(.allergy, id: "penicillin", language: "fr")?.text)
+        let lists = store.summary(.allergy, ids: ["penicillin"], typed: [french.uppercased(), "Penicillin", "Kiwi"],
+                                  language: "fr")
+        #expect(lists.full == ["\(french) (Penicillin)", "Kiwi"])
+        #expect(lists.short == [french, "Kiwi"])
+        let english = store.summary(.allergy, ids: ["penicillin"], typed: [french, "Kiwi"], language: "en",
+                                    aliasLanguages: ["fr"])
+        #expect(english.full == english.short && english.full == ["Penicillin", "Kiwi"])
+    }
+
     @Test func missingIDsReturnNil() {
         #expect(store.term(.allergy, id: "not_a_real_allergy", language: "en") == nil)
     }

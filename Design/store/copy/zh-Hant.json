@@ -1,0 +1,11 @@
+{
+  "search_query": "緊急醫療卡",
+  "panels": [
+    {"headline": "急救資訊，放上鎖定畫面", "sub": "不用解鎖，就看得到過敏和血型"},
+    {"headline": "填一次就好", "sub": "過敏、用藥、血型和緊急聯絡人"},
+    {"headline": "出國旅行也適用", "sub": "卡片顯示目的地的緊急電話號碼"},
+    {"headline": "當桌布、能列印、能感應", "sub": "背景圖片、QR Code 卡、皮夾卡片、NFC 標籤"},
+    {"headline": "抬起手腕也看得到", "sub": "Apple Watch App 和小工具"},
+    {"headline": "隱私優先", "sub": "不用帳號、沒有廣告，資料存在你的 iPhone 上"}
+  ]
+}

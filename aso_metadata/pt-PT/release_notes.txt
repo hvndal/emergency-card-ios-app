@@ -1,1 +1,1 @@
-Primeira versão do Cartão SOS: alergias, grupo sanguíneo e contacto de emergência no ecrã de bloqueio, em cartão QR, PDF, etiqueta NFC, widgets e no Apple Watch.
+Primeira versão do Cartão SOS. Ponha alergias, grupo sanguíneo e contacto de emergência no ecrã de bloqueio, leve-os em código QR, PDF ou etiqueta NFC e veja-os nos widgets e no Apple Watch.

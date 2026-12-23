@@ -101,15 +101,12 @@ struct ExportView: View {
 
     private func saveLockScreen() async {
         do {
-            let picture = try ExportEngine.lockScreenPNG(exportContext())
+            let context = try exportContext()
+            let picture = try ExportEngine.lockScreenPNG(context)
             try await PhotoSaver.savePNG(picture.data)
             var lines: [LocalizedStringResource] = ["Saved to Photos."]
             if let plan = picture.plan {
-                if plan.overflows {
-                    lines.append("This doesn't fit in the safe area. Use the compact clock, show fewer notifications, or shorten the allergy list.")
-                } else if !plan.dropped.isEmpty {
-                    lines.append("Left off the wallpaper to stay clear of the clock and notifications: \(plan.dropped.map(\.displayName).formatted(.list(type: .and))). The QR card carries them too.")
-                }
+                lines += plan.leftOffMessages(code: QRPayloadBuilder.build(from: context.snapshot))
             }
             succeed(lines)
         } catch { handle(error) }
@@ -119,20 +116,27 @@ struct ExportView: View {
         do {
             let card = try ExportEngine.qrCardPNG(exportContext())
             try await PhotoSaver.savePNG(card.data)
-            var lines: [LocalizedStringResource] = ["Saved to Photos."]
-            if !card.leftOff.isEmpty {
-                let names = card.leftOff.map(QRPayloadBuilder.fieldName).formatted(.list(type: .and))
-                lines.append("Left off to fit: \(names).")
-            }
-            succeed(lines)
+            succeed(["Saved to Photos."] + card.code.fitMessages)
         } catch { handle(error) }
     }
 
     private func makePDF() {
         do {
-            pdfURL = try ExportEngine.writeTemp(ExportEngine.cr80PDF(exportContext()), name: ExportEngine.pdfName)
-            succeed(["PDF ready."])
-        } catch { handle(error) }
+            let card = try ExportEngine.cr80PDF(exportContext())
+            pdfURL = try ExportEngine.writeTemp(card.data, name: ExportEngine.pdfName)
+            var lines: [LocalizedStringResource] = ["PDF ready."]
+            let left = card.code.droppedFields + card.code.truncatedFields
+            if !card.hasCode {
+                lines.append("The details are too long for a QR code, so the printed card has none.")
+            } else if !left.isEmpty {
+                lines.append("Not all in the QR code, but printed on the card: \(QRPayloadBuilder.fieldNames(left)).")
+            }
+            succeed(lines)
+        } catch {
+            // Never leave an older PDF behind that looks like the new one.
+            pdfURL = nil
+            handle(error)
+        }
     }
 
     private func writeTag() {
@@ -152,6 +156,12 @@ struct ExportView: View {
             status = ["That language is waiting for a translator's review."]
         case ExportEngine.ExportError.qrTooLarge:
             status = ["Too much for a QR code. Shorten the allergy list."]
+        case ExportEngine.ExportError.doesNotFit:
+            status = [LockScreenChoices.overflowMessage(notifications: notifications)]
+        case ExportEngine.ExportError.cardTooSmall(let front, let back):
+            status = []
+            if front { status.append("Too much for the front of a wallet card. Shorten the allergy or condition list.") }
+            if back { status.append("Too much for the back of a wallet card. Shorten the notes or medicine list.") }
         case PhotoSaver.SaveError.denied:
             status = ["Allow adding to Photos in iOS Settings, then try again."]
         default:

@@ -1,4 +1,4 @@
-Deine Notfallkarte fürs iPhone: Allergien, Blutgruppe und wen man anrufen soll, direkt auf dem Sperrbildschirm.
+Deine Notfallkarte fürs iPhone: Allergien, Blutgruppe und Notfallkontakt direkt auf dem Sperrbildschirm.
 Lesbar, ohne das iPhone zu entsperren. Funktioniert offline, ohne Konto und ohne Werbung.
 
 [DAS STEHT AUF DEINER KARTE]
@@ -6,7 +6,7 @@ Lesbar, ohne das iPhone zu entsperren. Funktioniert offline, ohne Konto und ohne
 • Blutgruppe
 • Erkrankungen
 • Medikamente mit Wirkstoffnamen
-• Notfallkontakt
+• Notfallkontakt (ICE)
 • Organspende
 • Deine eigenen Hinweise
 • Notrufnummern für Rettungsdienst, Polizei und Feuerwehr in dem Land, das du auswählst
@@ -18,7 +18,7 @@ Vier Designs: Weiß, Schwarz, Tannengrün und Hoher Kontrast. Mit Vollbild-Vorsc
 [IMMER GRIFFBEREIT]
 • QR-Karte als Bild: mit jeder Kamera lesbar, ganz ohne App
 • PDF im Scheckkartenformat zum Ausdrucken fürs Portemonnaie
-• NFC-Tag oder NFC-Armband beschreiben (Tag erforderlich)
+• NFC-Tag oder NFC-Armband beschreiben (nicht im Kauf enthalten)
 • Widgets für Home-Bildschirm und Sperrbildschirm
 • Steuerelement fürs Kontrollzentrum
 • Siri: „Zeige meine Notfallkarte“

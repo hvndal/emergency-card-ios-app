@@ -1,0 +1,11 @@
+{
+  "search_query": "acil durum kartı",
+  "panels": [
+    {"headline": "Alerjileriniz kilitli ekranda", "sub": "Kan grubunuzla birlikte, telefonun kilidi açılmadan görünür"},
+    {"headline": "Bir kez doldurun", "sub": "Alerjiler, ilaçlar, kan grubu ve aranacak kişi"},
+    {"headline": "Yurt dışına mı çıkıyorsunuz?", "sub": "Kart, gideceğiniz ülkenin acil durum numaralarını gösterir"},
+    {"headline": "Kaydedin, yazdırın, okutun", "sub": "Duvar kâğıdı, QR kartı, cüzdan kartı veya NFC etiketi"},
+    {"headline": "Bileğinizde de yanınızda", "sub": "Apple Watch uygulaması ve widget’larla"},
+    {"headline": "Bilgileriniz sizde kalır", "sub": "Hesap yok, reklam yok. Her şey iPhone’unuzda saklanır."}
+  ]
+}

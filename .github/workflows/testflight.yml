@@ -43,6 +43,10 @@ jobs:
             grep -Eq "static let $name: [A-Za-z]+\? = nil" Views/ReviewControls.swift \
               && echo "::warning::AppStoreInfo.$name is not set in Views/ReviewControls.swift (needed before review)" || true
           done
+          for data in emergency_numbers inn_drugs; do
+            grep -q '"reviewStatus": "unreviewed"' "Packages/EmergencyCore/Sources/EmergencyCore/Resources/$data.json" \
+              && echo "::warning::$data.json is unreviewed (check it before submitting, see Docs/RELEASE.md)" || true
+          done
       - run: brew install xcodegen
       - run: xcodegen generate
       - name: Archive

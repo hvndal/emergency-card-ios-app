@@ -34,17 +34,31 @@ struct WatchComplicationView: View {
 
     var body: some View {
         let blood = entry.snapshot?.bloodType ?? "–"
-        let allergies = entry.snapshot?.allergies.joined(separator: ", ") ?? ""
-        let line: String = [allergies.isEmpty ? "–" : allergies, blood].joined(separator: " · ")
+        let listed = entry.snapshot?.allergies.joined(separator: ", ") ?? ""
+        let allergies = listed.isEmpty ? "–" : listed
+        let shortAllergies = entry.snapshot?.shortAllergies.map { $0.joined(separator: ", ") } ?? allergies
+        // Isolated, so a right-to-left language can't turn "O+" into "+O".
+        let isolated = BidiText.isolateLTR(blood)
         Group {
             switch family {
             case .accessoryRectangular:
                 VStack(alignment: .leading) {
-                    Text("Allergies · \(blood)").font(.caption2.bold()).widgetAccentable()
-                    Text(verbatim: allergies.isEmpty ? "–" : allergies).font(.headline).lineLimit(2)
+                    Text("Allergies · \(isolated)").font(.caption2.bold()).widgetAccentable()
+                    ViewThatFits(in: .vertical) {
+                        Text(verbatim: allergies).font(.headline)
+                        Text(verbatim: allergies).font(.footnote.weight(.semibold))
+                        Text(verbatim: shortAllergies).font(.headline)
+                        Text(verbatim: shortAllergies).font(.footnote.weight(.semibold)).lineLimit(2)
+                    }
+                    .layoutPriority(1)
                 }
             case .accessoryInline:
-                Text("Allergies: \(line)")
+                // The blood type comes first, so a long list can't push it off the line.
+                let lead = entry.snapshot?.bloodType == nil ? "" : isolated + " · "
+                ViewThatFits {
+                    Text(verbatim: lead + String(localized: "Allergies: \(allergies)"))
+                    Text(verbatim: lead + String(localized: "Allergies: \(shortAllergies)"))
+                }
             case .accessoryCorner:
                 Image(systemName: "cross.fill").font(.title3).widgetAccentable()
                     .widgetLabel { Text(verbatim: blood) }

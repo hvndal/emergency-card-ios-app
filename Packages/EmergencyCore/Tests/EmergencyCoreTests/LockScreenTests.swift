@@ -199,7 +199,7 @@ import Foundation
         let r = QRPayloadBuilder.build(from: Self.snapshot())
         #expect(r.text.hasPrefix("EMERGENCY MEDICAL INFO\nBLOOD: O+\nALLERGIES: Penicillin; Peanuts"))
         #expect(r.text.contains("MEDS: Insulin glargine (Lantus)"))
-        #expect(r.text.contains("CONTACT: Sam +44 7700 900123"))
+        #expect(r.text.contains("CONTACT: +44 7700 900123 (Sam)"))
         #expect(r.text.contains("ORGAN DONOR: YES"))
         #expect(r.droppedFields.isEmpty && !r.overBudget && r.byteCount <= QRPayloadBuilder.defaultByteBudget)
     }
@@ -219,19 +219,67 @@ import Foundation
         #expect(allergies.allSatisfy { r.text.contains($0) })
     }
 
-    @Test func controlCharactersAndLineBreaksInValuesAreStripped() {
-        let r = QRPayloadBuilder.build(from: Self.snapshot(allergies: ["Peni\ncillin\u{0007}"]))
+    @Test func controlCharactersGoAndLineBreaksNeverJoinWords() {
+        let r = QRPayloadBuilder.build(from: Self.snapshot(allergies: ["Peni\u{0007}cillin\u{202E}"]))
         #expect(r.text.contains("ALLERGIES: Penicillin"))
         #expect(r.text.split(separator: "\n").count == 7)
+        #expect(QRPayloadBuilder.clean("Warfarin 5\r\n10 mg\tFridays") == "Warfarin 5; 10 mg; Fridays")
+        #expect(QRPayloadBuilder.clean("\u{0645}\u{06CC}\u{200C}\u{0634}\u{0648}\u{062F}").contains("\u{200C}"))
+    }
+
+    @Test func longEntriesAreNeverCutWhileTheyFit() {
+        let long = "Severe reaction to every medicine in the fluoroquinolone family, including ciprofloxacin and levofloxacin"
+        let r = QRPayloadBuilder.build(from: Self.snapshot(allergies: [long]))
+        #expect(r.text.contains(long) && r.truncatedFields.isEmpty && r.droppedFields.isEmpty)
+    }
+
+    @Test func onlyNotesAreShortenedAndItIsReported() {
+        let note = String(repeating: "Please call my daughter before any surgery. ", count: 12)
+        var snap = Self.snapshot()
+        snap = TriageSnapshot(profileID: snap.profileID, title: "Me", bloodType: "O+", allergies: ["Latex"],
+                              conditions: [], medications: [], contactName: "\u{05D3}\u{05D5}\u{05D3}",
+                              contactPhone: "+972 50 123 4567", destinationRegion: nil, isOrganDonor: false,
+                              hasDirective: false, updatedAt: snap.updatedAt, notes: note)
+        let r = QRPayloadBuilder.build(from: snap, byteBudget: 220)
+        #expect(r.truncatedFields == ["notes"] && r.droppedFields.isEmpty && !r.overBudget && r.byteCount <= 220)
+        #expect(r.text.contains("NOTES: Please call my daughter") && r.text.hasSuffix("…"))
+        // The number stays ahead of a right-to-left name, so its digit groups can't flip.
+        #expect(r.text.contains("CONTACT: +972 50 123 4567 (\u{05D3}\u{05D5}\u{05D3})"))
+        #expect(QRPayloadBuilder.missing([.notes, .contact, .allergies], from: r) == [.notes])
+    }
+
+    @Test(arguments: [150, 158, 167, 175, 184, 192, 201, 209, 218, 226])
+    func shortenedNotesNeverEndInsideAWordOrAFigure(budget: Int) throws {
+        let snap = TriageSnapshot(profileID: UUID(), title: "Me", bloodType: nil, allergies: [], conditions: [],
+                                  medications: [], contactName: nil, contactPhone: nil, destinationRegion: nil,
+                                  isOrganDonor: false, hasDirective: false, updatedAt: .now,
+                                  notes: String(repeating: "Take 15 mg of x. ", count: 20))
+        let r = QRPayloadBuilder.build(from: snap, byteBudget: budget)
+        let kept = try #require(r.text.split(separator: "\n").last).dropFirst("NOTES: ".count).dropLast()
+        #expect(r.truncatedFields == ["notes"] && r.byteCount <= budget)
+        #expect(["Take", "mg", "of", "x."].contains(String(kept.split(separator: " ").last ?? "")), "\(kept)")
+    }
+
+    @Test func excerptsOfTextWithoutSpacesKeepFiguresWithTheirUnits() {
+        let note = "毎日15mgを服用しています。"
+        for limit in 0...note.utf8.count {
+            let kept = QRPayloadBuilder.excerpt(of: note, maxBytes: limit)
+            #expect(note.hasPrefix(kept) && kept.utf8.count <= limit)
+            #expect(kept.last?.isNumber != true && !kept.hasSuffix("m"), "\(limit): \(kept)")
+        }
+        #expect(QRPayloadBuilder.excerpt(of: "Insulin 10 mg daily", maxBytes: 12) == "Insulin")
+        #expect(QRPayloadBuilder.excerpt(of: "Insulin 10 mg daily", maxBytes: 13) == "Insulin 10 mg")
+        #expect(QRPayloadBuilder.excerpt(of: "Deaf. Lip-reads well", maxBytes: 7) == "Deaf.")
     }
 
     /// Guard: the QR can only ever carry what `TriageSnapshot` holds. If someone adds an address,
     /// passport or insurance field to the snapshot, this fails and forces a deliberate review.
     @Test func snapshotFieldAllowlistIsExactlyTheSafeTriageSet() {
         let labels = Set(Mirror(reflecting: Self.snapshot()).children.compactMap { $0.label })
+        // shortAllergies and shortConditions are the same two lists without the English beside each term.
         let allowed: Set<String> = ["profileID", "title", "bloodType", "allergies", "conditions", "medications",
                                     "contactName", "contactPhone", "destinationRegion", "isOrganDonor",
-                                    "hasDirective", "updatedAt", "notes"]
+                                    "hasDirective", "updatedAt", "notes", "shortAllergies", "shortConditions"]
         #expect(labels == allowed)
         for forbidden in ["passport", "address", "insurance", "dateOfBirth", "email"] {
             #expect(!labels.contains { $0.lowercased().contains(forbidden.lowercased()) })

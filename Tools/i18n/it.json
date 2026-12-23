@@ -2,7 +2,6 @@
   "strings": {
     "Couldn't open your card": "Impossibile aprire la scheda",
     "Unlock your iPhone and open the app again. If this keeps happening, restart your iPhone.": "Sblocca iPhone e riapri l'app. Se il problema persiste, riavvia iPhone.",
-
     "White": "Bianco",
     "Black": "Nero",
     "Pine": "Verde pino",
@@ -15,7 +14,6 @@
     "contact": "contatto di emergenza",
     "notes": "note",
     "organ donor": "donatore di organi",
-
     "Hold the top of your iPhone near the tag.": "Avvicina la parte superiore di iPhone al tag.",
     "Hold just one tag near the phone.": "Avvicina un solo tag al telefono.",
     "Couldn't connect to the tag.": "Impossibile connettersi al tag.",
@@ -23,12 +21,17 @@
     "This tag is too small. Use a larger one, such as NTAG216.": "Il tag è troppo piccolo. Usane uno più capiente, come NTAG216.",
     "Writing failed. Try again.": "Scrittura non riuscita. Riprova.",
     "Tag written.": "Tag scritto.",
-
     "Is your emergency card still right?": "La scheda di emergenza è aggiornata?",
     "It has been six months. Check your allergies, medicines and contact.": "Sono passati sei mesi. Controlla allergie, farmaci e contatto di emergenza.",
     "Show emergency card": "Mostra scheda di emergenza",
     "Open your emergency card.": "Apri la tua scheda di emergenza.",
-
+    "Add": "Aggiungi",
+    "Allergies: %@": "Allergie: %@",
+    "Left off to fit: %@.": "Non incluso per mancanza di spazio: %@.",
+    "Lock screen preview": "Anteprima schermata di blocco",
+    "Show on widgets and Watch": "Mostra nei widget e su Apple Watch",
+    "This iPhone has no voice for that language. Add one in Settings, Accessibility, Read & Speak.": "Questo iPhone non ha una voce per quella lingua. Aggiungine una in Impostazioni, Accessibilità, Lettura e voce.",
+    "Wrong one? Tap the right word.": "Non è quello giusto? Tocca la parola corretta.",
     "Camera is off": "Fotocamera disattivata",
     "Allow camera access for Emergency Card in iOS Settings.": "Consenti a Scheda SOS di accedere alla fotocamera nelle Impostazioni di iOS.",
     "Scan a label": "Scansiona un'etichetta",
@@ -38,7 +41,6 @@
     "Add as written": "Aggiungi così com'è",
     "Point at the medicine's name, or tap a word.": "Inquadra il nome del farmaco o tocca una parola.",
     "Check the result with a pharmacist or doctor.": "Verifica il risultato con un farmacista o un medico.",
-
     "Most useful to a stranger: your allergies and someone to call.": "Le informazioni più utili per un estraneo: le tue allergie e chi chiamare.",
     "This card is for": "Questa scheda è per",
     "Me, Mum, Dad…": "Io, Mamma, Papà…",
@@ -81,7 +83,6 @@
     "Scan a medicine label": "Scansiona l'etichetta di un farmaco",
     "Medicines": "Farmaci",
     "Generic names are a draft reference, not medical advice. Check yours with a pharmacist or doctor.": "I nomi dei principi attivi sono indicazioni provvisorie, non un parere medico. Verifica i tuoi con un farmacista o un medico.",
-
     "Lock screen picture": "Immagine per la schermata di blocco",
     "Sized for this iPhone": "Su misura per questo iPhone",
     "Save to Photos": "Salva in Foto",
@@ -104,7 +105,6 @@
     "Too much for a QR code. Shorten the allergy list.": "Troppi dati per un codice QR. Accorcia l'elenco delle allergie.",
     "Allow adding to Photos in iOS Settings, then try again.": "Consenti l'aggiunta a Foto nelle Impostazioni di iOS, poi riprova.",
     "That didn't work. Try again.": "Operazione non riuscita. Riprova.",
-
     "Emergency Card": "Scheda SOS",
     "Settings": "Impostazioni",
     "Delete this card?": "Eliminare questa scheda?",
@@ -126,7 +126,6 @@
     "Update it": "Aggiorna",
     "Add an allergy, blood type or contact first.": "Prima aggiungi un'allergia, il gruppo sanguigno o un contatto.",
     "This iPhone has no voice for that language. Add one in Settings, Accessibility, Spoken Content.": "Questo iPhone non ha una voce per quella lingua. Aggiungine una in Impostazioni, Accessibilità, Lettura e voce (su iOS 18: Contenuto letto ad alta voce).",
-
     "EMERGENCY CARD": "SCHEDA DI EMERGENZA",
     "Scan: works offline": "Scansiona: funziona offline",
     "fold": "piega",
@@ -134,7 +133,6 @@
     "Plain-text medical details. Works offline. No app needed.": "Dati medici in testo semplice. Funziona offline, senza app.",
     "Never add a passport number, home address or insurance ID to a QR code on a locked screen.": "Non inserire mai numero di passaporto, indirizzo di casa o dati assicurativi in un QR su schermo bloccato.",
     "DRAFT TRANSLATION": "BOZZA DI TRADUZIONE",
-
     "This doesn't fit in the safe area. Use the compact clock, show fewer notifications, or shorten the allergy list.": "Il contenuto non entra nell'area sicura. Usa l'orologio compatto, mostra meno notifiche o accorcia l'elenco delle allergie.",
     "Left off the wallpaper to stay clear of the clock and notifications: %@. The QR card carries them too.": "Per non coprire orologio e notifiche, lo sfondo non mostra: %@. La scheda QR include anche queste informazioni.",
     "Some wording is an unreviewed draft translation and is marked on the preview.": "Alcuni testi sono bozze di traduzione non ancora riviste e sono segnalati nell'anteprima.",
@@ -149,7 +147,6 @@
     "Face": "Volto",
     "Device": "Dispositivo",
     "Full screen": "A tutto schermo",
-
     "Your card, when you can't talk": "La tua scheda, quando non puoi parlare",
     "Allergies, blood type and who to call, readable on your locked phone.": "Allergie, gruppo sanguigno e chi chiamare, leggibili sul telefono bloccato.",
     "It becomes your lock screen": "Diventa la tua schermata di blocco",
@@ -159,7 +156,6 @@
     "Skip": "Salta",
     "Next": "Avanti",
     "Leave a review": "Scrivi una recensione",
-
     "Once": "Una sola volta",
     "Save your lock screen picture and set it as a new lock screen.": "Salva l'immagine per la schermata di blocco e impostala come nuova schermata di blocco.",
     "Open Settings, then Focus, and add a custom Focus called Travel.": "Apri Impostazioni, poi Full immersion, e crea una full immersion personalizzata chiamata Viaggio.",
@@ -167,7 +163,6 @@
     "When you travel": "Quando viaggi",
     "Turn on Travel in Control Center. Your card is on the lock screen until you turn it off.": "Attiva Viaggio nel Centro di Controllo. La scheda resta sulla schermata di blocco finché non disattivi la full immersion.",
     "Travel Focus": "Full immersion Viaggio",
-
     "Licences": "Licenze",
     "Contact support": "Contatta l'assistenza",
     "Emergency Card does not collect, send or sell any data. There are no accounts, servers, analytics or ads.": "Scheda SOS non raccoglie, non invia e non vende alcun dato. Non ci sono account, server, strumenti di analisi né pubblicità.",
@@ -179,7 +174,6 @@
     "To delete everything, delete the app.": "Per eliminare tutto, elimina l'app.",
     "Read it online": "Leggi online",
     "Privacy": "Privacy",
-
     "Show card in widgets and on Apple Watch": "Mostra la scheda nei widget e su Apple Watch",
     "Widgets can be read while your iPhone is locked. Turning this off deletes the shared summary.": "I widget si possono leggere anche con iPhone bloccato. Disattivando questa opzione, il riepilogo condiviso viene eliminato.",
     "Widgets": "Widget",
@@ -192,14 +186,12 @@
     "Important": "Importante",
     "Emergency Card is not a medical device and gives no medical advice. Check with a doctor or pharmacist before medical decisions. Emergency numbers, medicine names and translations are drafts: check them.": "Scheda SOS non è un dispositivo medico e non fornisce pareri medici. Consulta un medico o un farmacista prima di decisioni sulla salute. Numeri di emergenza, nomi dei farmaci e traduzioni sono bozze: controllali.",
     "Show the introduction again": "Rivedi l'introduzione",
-
     "Allergies": "Allergie",
     "Conditions": "Condizioni mediche",
     "Open Emergency Card on your iPhone.": "Apri Scheda SOS su iPhone.",
     "Allergies · %@": "Allergie · %@",
     "Emergency card": "Scheda di emergenza",
     "Show blood type and allergies.": "Mostra gruppo sanguigno e allergie.",
-
     "Open to set up": "Apri per configurare",
     "None listed": "Nessuna indicata",
     "ALLERGIES · %@": "ALLERGIE · %@",
@@ -207,14 +199,26 @@
     "CALL": "CHIAMA",
     "No contact": "Nessun contatto",
     "Show allergies, blood type and who to call.": "Mostra allergie, gruppo sanguigno e chi chiamare.",
-    "Open your card from Control Center or the Lock Screen.": "Apri la scheda dal Centro di Controllo o dalla schermata di blocco."
+    "Open your card from Control Center or the Lock Screen.": "Apri la scheda dal Centro di Controllo o dalla schermata di blocco.",
+    "This name can mean different medicines. Check the ingredient on your pack.": "Questo nome può indicare farmaci diversi. Controlla il principio attivo sulla tua confezione.",
+    "Restricted in some countries. Check the rules before you travel.": "Soggetto a restrizioni in alcuni Paesi. Controlla le norme prima di partire.",
+    "Not on the wallpaper or the QR card: %@. Shorten these to fit.": "Non incluso né nello sfondo né nella scheda QR: %@. Accorcia queste voci per farle entrare.",
+    "This doesn't fit in the safe area. Use the compact clock or shorten the allergy list.": "Il contenuto non entra nell'area sicura. Usa l'orologio compatto o accorcia l'elenco delle allergie.",
+    "Shortened to fit: %@.": "Abbreviato per mancanza di spazio: %@.",
+    "Not all in the QR code, but printed on the card: %@.": "Non tutto è nel codice QR, ma è stampato sulla scheda: %@.",
+    "The details are too long for a QR code, so the printed card has none.": "I dati sono troppo lunghi per un codice QR, quindi la scheda stampata non ne ha.",
+    "Too much for the front of a wallet card. Shorten the allergy or condition list.": "Troppi dati per il fronte di una scheda tascabile. Accorcia l'elenco delle allergie o delle condizioni mediche.",
+    "Too much for the back of a wallet card. Shorten the notes or medicine list.": "Troppi dati per il retro di una scheda tascabile. Accorcia le note o l'elenco dei farmaci.",
+    "Its details are removed from this iPhone, and widgets and Apple Watch will show %@ instead. This can't be undone.": "I suoi dati verranno rimossi da questo iPhone, e i widget e Apple Watch mostreranno invece “%@”. L'operazione non può essere annullata.",
+    "Cards are kept only on this iPhone and left out of backups. A new or restored iPhone starts empty.": "Le schede sono archiviate solo su questo iPhone ed escluse dai backup. Un iPhone nuovo o ripristinato parte vuoto."
   },
   "infoPlist": {
     "CFBundleDisplayName": "Scheda SOS",
     "NSHealthShareUsageDescription": "Compila il gruppo sanguigno dall'app Salute quando lo richiedi. Sola lettura: il dato resta su iPhone.",
     "NSCameraUsageDescription": "Legge il nome di un farmaco dall'etichetta. Le immagini vengono elaborate su iPhone e non vengono salvate.",
     "NFCReaderUsageDescription": "Scrive i tuoi dati di emergenza su un tag NFC che avvicini a iPhone.",
-    "NSPhotoLibraryAddUsageDescription": "Salva in Foto la scheda per la schermata di blocco e l'immagine QR."
+    "NSPhotoLibraryAddUsageDescription": "Salva in Foto la scheda per la schermata di blocco e l'immagine QR.",
+    "NSHealthUpdateUsageDescription": "Scheda SOS non scrive mai dati nell'app Salute."
   },
   "allergies": {
     "penicillin": "Penicillina",

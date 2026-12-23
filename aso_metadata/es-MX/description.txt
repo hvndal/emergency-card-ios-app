@@ -13,7 +13,7 @@ QUÉ LLEVA TU TARJETA
 EN TU PANTALLA BLOQUEADA
 • Imagen a la medida de tu iPhone
 • La vista previa te muestra dónde quedan el reloj y las notificaciones, para que no tapen nada importante
-• Cuatro estilos: Blanco, Negro, Pino y Alto contraste
+• Cuatro estilos: Blanco, Negro, Verde pino y Alto contraste
 • Vista previa en pantalla completa
 
 CÓDIGO QR, PAPEL Y NFC
@@ -29,19 +29,20 @@ SIEMPRE A LA MANO
 
 FAMILIA Y VIAJES
 • Tarjetas para varias personas: la tuya, la de tus hijos, la de tus papás
-• Elige el país al que viajas y la tarjeta muestra sus números de emergencia
+• Elige el país al que viajas y la tarjeta muestra sus números de emergencia (verifícalos antes de salir)
 • Guía para crear un modo de enfoque de viaje
-• Borrador de traducción de tus notas con Traducir de Apple, para que lo revises antes de usarlo
 
 DETALLES QUE AYUDAN
 • Importa tu tipo de sangre desde la app Salud de Apple (opcional y de solo lectura)
-• Escanea la etiqueta de un medicamento con la cámara para obtener su nombre genérico y confírmalo con tu farmacéutico
+• Escanea la etiqueta de un medicamento con la cámara para buscar su nombre genérico y confírmalo con tu farmacéutico
 • La app puede leer la tarjeta en voz alta
 • Recordatorio cada seis meses para revisar que todo siga al día
 
-PRIVADA POR DISEÑO
+PRIVACIDAD
 • Sin cuenta, sin anuncios y sin rastreo
 • Tu información se queda en tu iPhone, cifrada por iOS y fuera de los respaldos
+• Los widgets y el Apple Watch usan un resumen de la tarjeta que se ve con el celular bloqueado; puedes desactivarlo
+• Quien vea tu pantalla bloqueada, tu tarjeta o tu etiqueta podrá leer lo que dice
 
 UNA SOLA COMPRA
 La compras una vez e incluye todo: sin compras dentro de la app y sin suscripciones.

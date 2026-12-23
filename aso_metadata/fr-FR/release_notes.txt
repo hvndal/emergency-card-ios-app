@@ -1,0 +1,1 @@
+Première version de Carte Urgence. Créez votre carte, mettez-la en fond d’écran verrouillé, imprimez-la ou programmez une étiquette NFC, et retrouvez-la dans vos widgets et sur votre Apple Watch.

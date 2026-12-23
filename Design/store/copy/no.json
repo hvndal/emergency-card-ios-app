@@ -1,0 +1,11 @@
+{
+  "search_query": "nødkort",
+  "panels": [
+    {"headline": "Nødinfo på låst skjerm", "sub": "Allergier og blodtype kan leses uten å låse opp"},
+    {"headline": "Fyll inn én gang", "sub": "Allergier, medisiner, blodtype og hvem man skal ringe"},
+    {"headline": "Skal du ut og reise?", "sub": "Kortet viser nødnumrene i landet du velger"},
+    {"headline": "Lagre, skriv ut eller bruk NFC", "sub": "Bakgrunnsbilde, QR-kort, lommebokkort eller NFC-brikke"},
+    {"headline": "Også på håndleddet", "sub": "App for Apple Watch og widgeter"},
+    {"headline": "Opplysningene forblir dine", "sub": "Ingen konto, ingen annonser. Lagret på iPhonen din."}
+  ]
+}

@@ -1,1 +1,1 @@
-alergia,tipo,sanguíneo,contato,médico,números,viagem,pulseira,NFC,widget,família,alerta,remédio
+alergia,tipo,sanguíneo,contato,números,viagem,pulseira,NFC,widget,família,remédio,carteirinha,idoso

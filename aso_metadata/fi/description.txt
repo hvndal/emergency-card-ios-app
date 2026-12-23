@@ -1,0 +1,43 @@
+Hätäkortti tuo allergiasi, veriryhmäsi ja hätäyhteyshenkilösi iPhonen lukitulle näytölle.
+Auttaja näkee tiedot avaamatta puhelimen lukitusta. Appi toimii ilman verkkoa.
+
+[KORTIN TIEDOT]
+• Vakavat allergiat
+• Veriryhmä
+• Sairaudet
+• Lääkkeet (vaikuttavan aineen nimi)
+• Hätäyhteyshenkilö (ICE)
+• Elinluovutustieto
+• Omat huomautukset
+• Valitsemasi maan hätänumerot: ambulanssi, poliisi ja palokunta
+
+[TEHTY LUKITULLE NÄYTÖLLE]
+Tallenna kortti taustakuvaksi, joka on mitoitettu iPhonellesi. Esikatselu näyttää, mihin kello ja ilmoitukset sijoittuvat, ettei mitään tärkeää jää niiden alle. Valitse Valkoinen, Musta, Havunvihreä tai Suuri kontrasti, katso kortti koko näytöllä ja aseta se taustakuvaksi Kuvat-apista.
+
+[TULOSTA, NÄYTÄ TAI KÄYTÄ NFC:TÄ]
+• Tallenna QR-kortti kuvaksi, jonka mikä tahansa kamera lukee ilman appia
+• Tee lompakkoon mahtuva PDF-kortti tulostettavaksi
+• Kirjoita kortti NFC-tunnisteeseen tai -rannekkeeseen (tarvitset NFC-tunnisteen tai -rannekkeen)
+
+[AINA KÄDEN ULOTTUVILLA]
+Widgetit Koti-valikkoon ja lukitulle näytölle, painike Ohjauskeskukseen sekä Siri. Mukana on myös Apple Watch -appi komplikaatioineen, ja appi voi lukea korttisi ääneen.
+
+[MATKALLA]
+Valitse matkakohteesi, niin kortti näyttää sen maan hätänumerot. Lyhyt opas auttaa määrittämään matkoille Keskity-tilan, jolloin kortti näkyy lukitulla näytöllä, kun laitat tilan päälle. Tarkista paikalliset numerot ennen kuin luotat niihin.
+
+[KOKO PERHEELLE]
+Tee oma kortti jokaiselle. Halutessasi saat puolen vuoden välein muistutuksen tarkistaa, että tiedot ovat yhä oikein.
+
+[TÄYTÄ NOPEAMMIN]
+• Hae veriryhmä Applen Terveys-apista. Tämä on valinnaista, ja appi lukee vain veriryhmän.
+• Skannaa lääkkeen etiketti kameralla ja lisää vaikuttavan aineen nimi. Varmista se apteekista.
+
+[YKSITYISYYS EDELLÄ]
+Ei tiliä, ei mainoksia, ei seurantaa. Tiedot tallennetaan iPhoneesi, iOS salaa ne, eikä niitä sisällytetä varmuuskopioihin. Widgetit ja Apple Watch saavat lyhyen yhteenvedon, jotta se näkyy myös puhelimen ollessa lukittuna, ja tämän voi poistaa käytöstä. Jokainen, joka näkee lukitun näyttösi, korttisi tai tunnisteesi, voi lukea siinä olevat tiedot.
+
+[KERTAOSTOS]
+Kaikki sisältyy. Ei apin sisäisiä ostoja eikä tilausta.
+
+Käyttöliittymä on saatavilla suomeksi, englanniksi ja 19 muulla kielellä. Vaatii iPhonen, jossa on iOS 18 tai uudempi.
+
+Hätäkortti ei ole lääkinnällinen laite eikä anna lääketieteellisiä neuvoja. Kysy lääkäriltä tai apteekista ennen terveyttä koskevia päätöksiä.

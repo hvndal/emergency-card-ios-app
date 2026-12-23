@@ -12,7 +12,7 @@ PHRASES = {
     "pt-PT": ["Mostrar o meu ${applicationName}", "Abrir o meu ${applicationName}"],
     "nl": ["Toon mijn ${applicationName}", "Open mijn ${applicationName}"],
     "pl": ["Pokaż aplikację ${applicationName}", "Otwórz aplikację ${applicationName}"],   # name stays nominative
-    "tr": ["${applicationName} göster", "${applicationName} aç"],
+    "tr": ["${applicationName}’ımı göster", "${applicationName}’ımı aç"],   # suffix fits the name "Acil Kart"
     "ja": ["${applicationName}を表示", "${applicationName}を開いて"],
     "ko": ["${applicationName} 보여줘", "${applicationName} 열어줘"],
     "zh-Hans": ["显示我的${applicationName}", "打开我的${applicationName}"],
@@ -20,7 +20,7 @@ PHRASES = {
     "da": ["Vis mit ${applicationName}", "Åbn mit ${applicationName}"],
     "nb": ["Vis ${applicationName}", "Åpne ${applicationName}"],
     "sv": ["Visa mitt ${applicationName}", "Öppna mitt ${applicationName}"],
-    "fi": ["Näytä sovellus ${applicationName}", "Avaa sovellus ${applicationName}"],
+    "fi": ["Näytä ${applicationName}", "Avaa ${applicationName}"],
     "ar": ["اعرض ${applicationName}", "افتح ${applicationName}"],
     "he": ["הצג את ${applicationName}", "פתח את ${applicationName}"],
     "hi": ["मेरा ${applicationName} दिखाओ", "मेरा ${applicationName} खोलो"],

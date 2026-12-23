@@ -2,7 +2,6 @@
   "strings": {
     "Couldn't open your card": "Kartınız açılamadı",
     "Unlock your iPhone and open the app again. If this keeps happening, restart your iPhone.": "iPhone’unuzun kilidini açın ve uygulamayı yeniden açın. Sorun devam ederse iPhone’unuzu yeniden başlatın.",
-
     "White": "Beyaz",
     "Black": "Siyah",
     "Pine": "Çam Yeşili",
@@ -15,7 +14,6 @@
     "contact": "acil durum kişisi",
     "notes": "notlar",
     "organ donor": "organ bağışçılığı",
-
     "Hold the top of your iPhone near the tag.": "iPhone’unuzun üst kısmını etikete yaklaştırın.",
     "Hold just one tag near the phone.": "Telefona yalnızca bir etiket yaklaştırın.",
     "Couldn't connect to the tag.": "Etikete bağlanılamadı.",
@@ -23,12 +21,17 @@
     "This tag is too small. Use a larger one, such as NTAG216.": "Bu etiketin belleği yetersiz. NTAG216 gibi daha yüksek kapasiteli bir etiket kullanın.",
     "Writing failed. Try again.": "Yazma başarısız oldu. Yeniden deneyin.",
     "Tag written.": "Etikete yazıldı.",
-
     "Is your emergency card still right?": "Acil durum kartınız hâlâ güncel mi?",
     "It has been six months. Check your allergies, medicines and contact.": "Altı ay geçti. Alerjilerinizi, ilaçlarınızı ve acil durum kişinizi kontrol edin.",
     "Show emergency card": "Acil Durum Kartını Göster",
     "Open your emergency card.": "Acil durum kartınızı açar.",
-
+    "Add": "Ekle",
+    "Allergies: %@": "Alerjiler: %@",
+    "Left off to fit: %@.": "Sığmadığı için eklenmeyenler: %@.",
+    "Lock screen preview": "Kilitli Ekran Önizlemesi",
+    "Show on widgets and Watch": "Araç Takımlarında ve Apple Watch’ta Göster",
+    "This iPhone has no voice for that language. Add one in Settings, Accessibility, Read & Speak.": "Bu iPhone’da o dil için ses yok. Ayarlar > Erişilebilirlik > Oku ve Seslendir bölümünden bir ses ekleyin.",
+    "Wrong one? Tap the right word.": "Yanlış mı? Doğru sözcüğe dokunun.",
     "Camera is off": "Kamera Kapalı",
     "Allow camera access for Emergency Card in iOS Settings.": "iOS Ayarlar’da Acil Kart için kamera erişimine izin verin.",
     "Scan a label": "Etiket Tara",
@@ -38,7 +41,6 @@
     "Add as written": "Yazıldığı Gibi Ekle",
     "Point at the medicine's name, or tap a word.": "Kamerayı ilacın adına doğrultun veya bir sözcüğe dokunun.",
     "Check the result with a pharmacist or doctor.": "Sonucu bir eczacıya veya doktora doğrulatın.",
-
     "Most useful to a stranger: your allergies and someone to call.": "Sizi tanımayan biri için en yararlı bilgiler: alerjileriniz ve aranacak bir kişi.",
     "This card is for": "Bu Kart Kimin İçin",
     "Me, Mum, Dad…": "Ben, Anne, Baba…",
@@ -81,7 +83,6 @@
     "Scan a medicine label": "İlaç Etiketi Tara",
     "Medicines": "İlaçlar",
     "Generic names are a draft reference, not medical advice. Check yours with a pharmacist or doctor.": "Etken madde adları taslak niteliğinde bir başvuru bilgisidir, tıbbi tavsiye değildir. İlaçlarınızın etken maddelerini bir eczacıya veya doktora doğrulatın.",
-
     "Lock screen picture": "Kilitli Ekran Resmi",
     "Sized for this iPhone": "Bu iPhone’un ekranına uygun boyutta",
     "Save to Photos": "Fotoğraflar’a Kaydet",
@@ -104,7 +105,6 @@
     "Too much for a QR code. Shorten the allergy list.": "QR koda sığmayacak kadar fazla bilgi var. Alerji listesini kısaltın.",
     "Allow adding to Photos in iOS Settings, then try again.": "iOS Ayarlar’da Fotoğraflar’a ekleme izni verin, ardından yeniden deneyin.",
     "That didn't work. Try again.": "İşlem başarısız oldu. Yeniden deneyin.",
-
     "Emergency Card": "Acil Kart",
     "Settings": "Ayarlar",
     "Delete this card?": "Bu kart silinsin mi?",
@@ -126,7 +126,6 @@
     "Update it": "Güncelle",
     "Add an allergy, blood type or contact first.": "Önce bir alerji, kan grubu veya acil durum kişisi ekleyin.",
     "This iPhone has no voice for that language. Add one in Settings, Accessibility, Spoken Content.": "Bu iPhone’da o dil için ses yok. Ayarlar > Erişilebilirlik > Seslendirilen İçerik bölümünden bir ses ekleyin.",
-
     "EMERGENCY CARD": "ACİL DURUM KARTI",
     "Scan: works offline": "Tara: çevrimdışı çalışır",
     "fold": "katla",
@@ -134,7 +133,6 @@
     "Plain-text medical details. Works offline. No app needed.": "Düz metin olarak tıbbi bilgiler. Çevrimdışı çalışır. Uygulama gerekmez.",
     "Never add a passport number, home address or insurance ID to a QR code on a locked screen.": "Kilitli ekrandaki bir QR koda asla pasaport numarası, ev adresi veya sigorta numarası eklemeyin.",
     "DRAFT TRANSLATION": "TASLAK ÇEVİRİ",
-
     "This doesn't fit in the safe area. Use the compact clock, show fewer notifications, or shorten the allergy list.": "İçerik güvenli alana sığmıyor. Kompakt saati kullanın, daha az bildirim gösterin veya alerji listesini kısaltın.",
     "Left off the wallpaper to stay clear of the clock and notifications: %@. The QR card carries them too.": "Saat ve bildirimlerle çakışmaması için duvar kâğıdına eklenmeyenler: %@. Bunlar QR kartında da yer alır.",
     "Some wording is an unreviewed draft translation and is marked on the preview.": "Bazı ifadeler gözden geçirilmemiş taslak çeviridir ve önizlemede işaretlenmiştir.",
@@ -149,7 +147,6 @@
     "Face": "Yüz",
     "Device": "Aygıt",
     "Full screen": "Tam Ekran",
-
     "Your card, when you can't talk": "Konuşamadığınız anlar için kartınız",
     "Allergies, blood type and who to call, readable on your locked phone.": "Alerjiler, kan grubu ve aranacak kişi, telefonunuz kilitliyken bile okunur.",
     "It becomes your lock screen": "Kartınız kilitli ekranınız olur",
@@ -159,7 +156,6 @@
     "Skip": "Atla",
     "Next": "İleri",
     "Leave a review": "Yorum Yaz",
-
     "Once": "Bir Kez",
     "Save your lock screen picture and set it as a new lock screen.": "Kilitli ekran resminizi kaydedin ve yeni bir kilitli ekran olarak ayarlayın.",
     "Open Settings, then Focus, and add a custom Focus called Travel.": "Ayarlar’ı, ardından Odak’ı açın ve Seyahat adlı özel bir Odak ekleyin.",
@@ -167,7 +163,6 @@
     "When you travel": "Seyahat Ederken",
     "Turn on Travel in Control Center. Your card is on the lock screen until you turn it off.": "Denetim Merkezi’nde Seyahat Odağı’nı açın. Kapatana kadar kartınız kilitli ekranda kalır.",
     "Travel Focus": "Seyahat Odağı",
-
     "Licences": "Lisanslar",
     "Emergency Card does not collect, send or sell any data. There are no accounts, servers, analytics or ads.": "Acil Kart hiçbir veri toplamaz, göndermez veya satmaz. Hesap, sunucu, analiz aracı veya reklam yoktur.",
     "What you enter is stored only on this iPhone, encrypted by iOS and left out of iCloud and device backups.": "Girdiğiniz bilgiler yalnızca bu iPhone’da saklanır, iOS tarafından şifrelenir ve iCloud ile aygıt yedeklemelerine dahil edilmez.",
@@ -178,7 +173,6 @@
     "To delete everything, delete the app.": "Her şeyi silmek için uygulamayı silin.",
     "Read it online": "Çevrimiçi Oku",
     "Privacy": "Gizlilik",
-
     "Show card in widgets and on Apple Watch": "Kartı Araç Takımlarında ve Apple Watch’ta Göster",
     "Widgets can be read while your iPhone is locked. Turning this off deletes the shared summary.": "Araç takımları iPhone’unuz kilitliyken okunabilir. Bunu kapatmak ortak alandaki özeti siler.",
     "Widgets": "Araç Takımları",
@@ -192,14 +186,12 @@
     "Emergency Card is not a medical device and gives no medical advice. Check with a doctor or pharmacist before medical decisions. Emergency numbers, medicine names and translations are drafts: check them.": "Acil Kart tıbbi bir cihaz değildir ve tıbbi tavsiye vermez. Tıbbi kararlardan önce bir doktora veya eczacıya danışın. Acil durum numaraları, ilaç adları ve çeviriler taslaktır: bunları kontrol edin.",
     "Show the introduction again": "Tanıtımı Yeniden Göster",
     "Contact support": "Destek Ekibine Ulaş",
-
     "Allergies": "Alerjiler",
     "Conditions": "Tıbbi Durumlar",
     "Open Emergency Card on your iPhone.": "iPhone’unuzda Acil Kart’ı açın.",
     "Allergies · %@": "Alerjiler · %@",
     "Emergency card": "Acil Durum Kartı",
     "Show blood type and allergies.": "Kan grubunu ve alerjileri gösterir.",
-
     "Open to set up": "Kurulum için açın",
     "None listed": "Belirtilmemiş",
     "ALLERGIES · %@": "ALERJİLER · %@",
@@ -207,14 +199,26 @@
     "CALL": "ARAYIN",
     "No contact": "Kişi yok",
     "Show allergies, blood type and who to call.": "Alerjileri, kan grubunu ve aranacak kişiyi gösterir.",
-    "Open your card from Control Center or the Lock Screen.": "Kartınızı Denetim Merkezi’nden veya Kilitli Ekran’dan açın."
+    "Open your card from Control Center or the Lock Screen.": "Kartınızı Denetim Merkezi’nden veya Kilitli Ekran’dan açın.",
+    "This name can mean different medicines. Check the ingredient on your pack.": "Bu ad farklı ilaçları ifade edebilir. Kutunuzdaki etken maddeyi kontrol edin.",
+    "Restricted in some countries. Check the rules before you travel.": "Bazı ülkelerde kısıtlamaya tabidir. Seyahat etmeden önce kuralları kontrol edin.",
+    "Not on the wallpaper or the QR card: %@. Shorten these to fit.": "Duvar kâğıdında da QR kartında da yer almayanlar: %@. Sığmaları için bunları kısaltın.",
+    "This doesn't fit in the safe area. Use the compact clock or shorten the allergy list.": "İçerik güvenli alana sığmıyor. Kompakt saati kullanın veya alerji listesini kısaltın.",
+    "Shortened to fit: %@.": "Sığması için kısaltılanlar: %@.",
+    "Not all in the QR code, but printed on the card: %@.": "QR kodda tamamı yer almayan, ancak kartta basılı olanlar: %@.",
+    "The details are too long for a QR code, so the printed card has none.": "Bilgiler bir QR koda sığmayacak kadar uzun olduğundan basılı kartta QR kod yok.",
+    "Too much for the front of a wallet card. Shorten the allergy or condition list.": "Cüzdan boyutunda bir kartın ön yüzüne sığmayacak kadar fazla bilgi var. Alerji veya tıbbi durum listesini kısaltın.",
+    "Too much for the back of a wallet card. Shorten the notes or medicine list.": "Cüzdan boyutunda bir kartın arka yüzüne sığmayacak kadar fazla bilgi var. Notları veya ilaç listesini kısaltın.",
+    "Its details are removed from this iPhone, and widgets and Apple Watch will show %@ instead. This can't be undone.": "Kartın bilgileri bu iPhone’dan silinir; Araç Takımları ve Apple Watch bunun yerine “%@” kartını gösterir. Bu işlem geri alınamaz.",
+    "Cards are kept only on this iPhone and left out of backups. A new or restored iPhone starts empty.": "Kartlar yalnızca bu iPhone’da saklanır ve yedeklemelere dahil edilmez. Yeni veya geri yüklenen bir iPhone’da hiç kart bulunmaz."
   },
   "infoPlist": {
     "CFBundleDisplayName": "Acil Kart",
     "NSHealthShareUsageDescription": "Siz istediğinizde kan grubunuz Apple Sağlık’tan doldurulur. Veri yalnızca okunur ve iPhone’unuzda kalır.",
     "NSCameraUsageDescription": "İlacın adını etiketinden okumak için kullanılır. Görüntüler iPhone’unuzda işlenir ve kaydedilmez.",
     "NFCReaderUsageDescription": "Acil durum bilgilerinizi, iPhone’unuza yaklaştırdığınız bir NFC etiketine yazmak için kullanılır.",
-    "NSPhotoLibraryAddUsageDescription": "Kilitli ekran kartınızı ve QR görselinizi Fotoğraflar’a kaydetmek için kullanılır."
+    "NSPhotoLibraryAddUsageDescription": "Kilitli ekran kartınızı ve QR görselinizi Fotoğraflar’a kaydetmek için kullanılır.",
+    "NSHealthUpdateUsageDescription": "Acil Kart, Apple Sağlık’a asla veri yazmaz."
   },
   "allergies": {
     "penicillin": "Penisilin",

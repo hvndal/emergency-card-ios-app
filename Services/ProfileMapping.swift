@@ -22,20 +22,21 @@ extension Profile {
     /// because responders anywhere read it; widgets and the Watch use the owner's language, like the card.
     /// Deliberately omits date of birth, address, passport and insurance IDs: the snapshot has no such fields.
     func triageSnapshot(glossary: GlossaryStore, language: String = "en", title: String? = nil) -> TriageSnapshot {
-        func terms(_ section: GlossaryStore.Section, _ ids: [String], custom: [String]) -> [String] {
-            var seen = Set<String>()
-            return (ids.compactMap { glossary.term(section, id: $0, language: language)?.text } + custom)
-                .filter { seen.insert($0.lowercased()).inserted }
-        }
+        let allergies = glossary.summary(.allergy, ids: allergyIDs, typed: customAllergies, language: language,
+                                         aliasLanguages: [homeLanguage])
+        let conditions = glossary.summary(.condition, ids: conditionIDs, typed: customConditions, language: language,
+                                          aliasLanguages: [homeLanguage])
         return TriageSnapshot(
             profileID: id, title: title ?? displayName, bloodType: bloodType,
-            allergies: terms(.allergy, allergyIDs, custom: customAllergies),
-            conditions: terms(.condition, conditionIDs, custom: customConditions),
+            allergies: allergies.full,
+            conditions: conditions.full,
             medications: cardInput.medications,
             contactName: contactName, contactPhone: contactPhone,
             destinationRegion: destinationRegion, isOrganDonor: isOrganDonor,
             hasDirective: !(directiveNote ?? "").isEmpty, updatedAt: lastEditedAt,
-            notes: customNotes.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : customNotes)
+            notes: customNotes.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : customNotes,
+            shortAllergies: allergies.short == allergies.full ? nil : allergies.short,
+            shortConditions: conditions.short == conditions.full ? nil : conditions.short)
     }
 }
 

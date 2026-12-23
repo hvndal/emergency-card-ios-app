@@ -2,7 +2,6 @@
   "strings": {
     "Couldn't open your card": "לא ניתן לפתוח את הכרטיס שלך",
     "Unlock your iPhone and open the app again. If this keeps happening, restart your iPhone.": "יש לבטל את נעילת ה-iPhone ולפתוח שוב את האפליקציה. אם זה ממשיך לקרות, יש להפעיל את ה-iPhone מחדש.",
-
     "White": "לבן",
     "Black": "שחור",
     "Pine": "ירוק אורן",
@@ -15,7 +14,6 @@
     "contact": "איש קשר לשעת חירום",
     "notes": "הערות",
     "organ donor": "תורם איברים",
-
     "Hold the top of your iPhone near the tag.": "יש לקרב את החלק העליון של ה-iPhone לתג.",
     "Hold just one tag near the phone.": "יש לקרב לטלפון תג אחד בלבד.",
     "Couldn't connect to the tag.": "לא ניתן להתחבר לתג.",
@@ -23,22 +21,19 @@
     "This tag is too small. Use a larger one, such as NTAG216.": "נפח הזיכרון של התג הזה קטן מדי. יש להשתמש בתג עם זיכרון גדול יותר, כגון NTAG216.",
     "Writing failed. Try again.": "הכתיבה נכשלה. יש לנסות שוב.",
     "Tag written.": "הכתיבה לתג הושלמה.",
-
     "Is your emergency card still right?": "האם כרטיס החירום שלך עדיין מעודכן?",
     "It has been six months. Check your allergies, medicines and contact.": "עברו שישה חודשים. כדאי לבדוק את האלרגיות, התרופות ואיש הקשר.",
     "Show emergency card": "הצגת כרטיס החירום",
     "Open your emergency card.": "פתיחת כרטיס החירום שלך.",
-
     "Camera is off": "המצלמה כבויה",
     "Allow camera access for Emergency Card in iOS Settings.": "יש לאפשר ל״כרטיס חירום״ גישה למצלמה ב״הגדרות״ של iOS.",
     "Scan a label": "סריקת תווית",
     "Cancel": "ביטול",
-    "%@ is %@": "\u200f%@ הוא %@",
+    "%@ is %@": "‏⁨%@⁩ הוא ⁨%@⁩",
     "Add this medicine": "הוספת התרופה",
     "Add as written": "הוספה כפי שכתוב",
     "Point at the medicine's name, or tap a word.": "יש לכוון אל שם התרופה, או להקיש על מילה.",
     "Check the result with a pharmacist or doctor.": "יש לאמת את התוצאה עם רוקח או רופא.",
-
     "Most useful to a stranger: your allergies and someone to call.": "הכי חשוב לאדם זר: האלרגיות שלך ואל מי להתקשר.",
     "This card is for": "עבור מי הכרטיס",
     "Me, Mum, Dad…": "אני, אמא, אבא…",
@@ -81,7 +76,6 @@
     "Scan a medicine label": "סריקת תווית של תרופה",
     "Medicines": "תרופות",
     "Generic names are a draft reference, not medical advice. Check yours with a pharmacist or doctor.": "השמות הגנריים הם טיוטה לעיון בלבד ואינם ייעוץ רפואי. יש לבדוק את התרופות שלך עם רוקח או רופא.",
-
     "Lock screen picture": "תמונת רקע למסך הנעילה",
     "Sized for this iPhone": "בגודל שמתאים ל-iPhone הזה",
     "Save to Photos": "שמירה ב״תמונות״",
@@ -104,7 +98,6 @@
     "Too much for a QR code. Shorten the allergy list.": "יש יותר מדי מידע לקוד QR. יש לקצר את רשימת האלרגיות.",
     "Allow adding to Photos in iOS Settings, then try again.": "יש לאפשר הוספה ל״תמונות״ ב״הגדרות״ של iOS ולנסות שוב.",
     "That didn't work. Try again.": "הפעולה לא הצליחה. יש לנסות שוב.",
-
     "Emergency Card": "כרטיס חירום",
     "Settings": "הגדרות",
     "Delete this card?": "למחוק את הכרטיס הזה?",
@@ -125,8 +118,7 @@
     "Yes, it is": "כן, מעודכנים",
     "Update it": "עדכון",
     "Add an allergy, blood type or contact first.": "קודם יש להוסיף אלרגיה, סוג דם או איש קשר.",
-    "This iPhone has no voice for that language. Add one in Settings, Accessibility, Spoken Content.": "ב-iPhone הזה אין קול לשפה הזו. אפשר להוסיף קול ב״הגדרות״ > ״נגישות״ > ״קריאה ודיבור״.",
-
+    "This iPhone has no voice for that language. Add one in Settings, Accessibility, Spoken Content.": "ב-iPhone הזה אין קול לשפה הזו. אפשר להוסיף קול ב״הגדרות״ > ״נגישות״ > ״הקראת תוכן״.",
     "EMERGENCY CARD": "כרטיס חירום",
     "Scan: works offline": "לסריקה: פועל ללא אינטרנט",
     "fold": "לקפל כאן",
@@ -134,7 +126,6 @@
     "Plain-text medical details. Works offline. No app needed.": "פרטים רפואיים כטקסט פשוט. פועל ללא אינטרנט. אין צורך באפליקציה.",
     "Never add a passport number, home address or insurance ID to a QR code on a locked screen.": "לעולם אין להוסיף מספר דרכון, כתובת מגורים או מספר ביטוח לקוד QR שמוצג על מסך נעול.",
     "DRAFT TRANSLATION": "טיוטת תרגום",
-
     "This doesn't fit in the safe area. Use the compact clock, show fewer notifications, or shorten the allergy list.": "התוכן לא נכנס באזור הפנוי. אפשר להשתמש בשעון הקומפקטי, להציג פחות עדכונים או לקצר את רשימת האלרגיות.",
     "Left off the wallpaper to stay clear of the clock and notifications: %@. The QR card carries them too.": "לא נכללו בתמונת הרקע כדי לא להסתיר את השעון והעדכונים: %@. הם מופיעים גם בכרטיס ה-QR.",
     "Some wording is an unreviewed draft translation and is marked on the preview.": "חלק מהניסוחים הם טיוטת תרגום שעדיין לא נבדקה, והם מסומנים בתצוגה המקדימה.",
@@ -149,7 +140,6 @@
     "Face": "איור פנים",
     "Device": "מכשיר",
     "Full screen": "מסך מלא",
-
     "Your card, when you can't talk": "הכרטיס שלך, כשאי אפשר לדבר",
     "Allergies, blood type and who to call, readable on your locked phone.": "אלרגיות, סוג דם ואל מי להתקשר – אפשר לקרוא גם כשהטלפון נעול.",
     "It becomes your lock screen": "הוא הופך למסך הנעילה שלך",
@@ -159,7 +149,6 @@
     "Skip": "דילוג",
     "Next": "הבא",
     "Leave a review": "כתיבת ביקורת",
-
     "Once": "פעם אחת",
     "Save your lock screen picture and set it as a new lock screen.": "יש לשמור את תמונת הרקע למסך הנעילה ולהגדיר אותה כמסך נעילה חדש.",
     "Open Settings, then Focus, and add a custom Focus called Travel.": "יש לפתוח את ״הגדרות״, להקיש על ״ריכוז״ ולהוסיף מצב ריכוז מותאם אישית בשם ״נסיעות״.",
@@ -167,7 +156,6 @@
     "When you travel": "בזמן נסיעה",
     "Turn on Travel in Control Center. Your card is on the lock screen until you turn it off.": "יש להפעיל את ״נסיעות״ ב״מרכז הבקרה״. הכרטיס יוצג במסך הנעילה עד לכיבוי.",
     "Travel Focus": "מצב ריכוז לנסיעות",
-
     "Licences": "רישיונות",
     "Contact support": "פנייה לתמיכה",
     "Emergency Card does not collect, send or sell any data. There are no accounts, servers, analytics or ads.": "האפליקציה ״כרטיס חירום״ לא אוספת, לא שולחת ולא מוכרת שום מידע. אין חשבונות, שרתים, כלי ניתוח או פרסומות.",
@@ -179,7 +167,6 @@
     "To delete everything, delete the app.": "כדי למחוק הכול, יש למחוק את האפליקציה.",
     "Read it online": "לקריאה באינטרנט",
     "Privacy": "פרטיות",
-
     "Show card in widgets and on Apple Watch": "הצגת הכרטיס בווידג׳טים וב-Apple Watch",
     "Widgets can be read while your iPhone is locked. Turning this off deletes the shared summary.": "אפשר לקרוא את הווידג׳טים גם כשה-iPhone נעול. כיבוי האפשרות מוחק את התקציר המשותף.",
     "Widgets": "וידג׳טים",
@@ -192,29 +179,46 @@
     "Important": "חשוב",
     "Emergency Card is not a medical device and gives no medical advice. Check with a doctor or pharmacist before medical decisions. Emergency numbers, medicine names and translations are drafts: check them.": "האפליקציה ״כרטיס חירום״ אינה מכשיר רפואי ואינה נותנת ייעוץ רפואי. לפני החלטות רפואיות יש להתייעץ עם רופא או רוקח. מספרי החירום, שמות התרופות והתרגומים הם טיוטות: יש לבדוק אותם.",
     "Show the introduction again": "הצגת ההקדמה מחדש",
-
+    "Add": "הוספה",
+    "Allergies: %@": "אלרגיות: ⁨%@⁩",
+    "Left off to fit: %@.": "לא נכללו מחוסר מקום: %@.",
+    "Lock screen preview": "תצוגה מקדימה של מסך הנעילה",
+    "Show on widgets and Watch": "הצגה בווידג׳טים וב-Apple Watch",
+    "This iPhone has no voice for that language. Add one in Settings, Accessibility, Read & Speak.": "ב-iPhone הזה אין קול לשפה הזו. אפשר להוסיף קול ב״הגדרות״ > ״נגישות״ > ״קריאה ודיבור״.",
+    "Wrong one? Tap the right word.": "לא התרופה הנכונה? יש להקיש על המילה הנכונה.",
     "Allergies": "אלרגיות",
     "Conditions": "מצבים רפואיים",
     "Open Emergency Card on your iPhone.": "יש לפתוח את ״כרטיס חירום״ ב-iPhone.",
-    "Allergies · %@": "אלרגיות · \u2066%@\u2069",
+    "Allergies · %@": "אלרגיות · ⁦%@⁩",
     "Emergency card": "כרטיס חירום",
     "Show blood type and allergies.": "הצגת סוג הדם והאלרגיות.",
-
     "Open to set up": "פתיחה להגדרה",
     "None listed": "לא צוינו",
-    "ALLERGIES · %@": "אלרגיות · \u2066%@\u2069",
+    "ALLERGIES · %@": "אלרגיות · ⁦%@⁩",
     "ALLERGIES": "אלרגיות",
     "CALL": "התקשרו",
     "No contact": "אין איש קשר",
     "Show allergies, blood type and who to call.": "הצגת אלרגיות, סוג דם ואל מי להתקשר.",
-    "Open your card from Control Center or the Lock Screen.": "פתיחת הכרטיס שלך מ״מרכז הבקרה״ או ממסך הנעילה."
+    "Open your card from Control Center or the Lock Screen.": "פתיחת הכרטיס שלך מ״מרכז הבקרה״ או ממסך הנעילה.",
+    "This name can mean different medicines. Check the ingredient on your pack.": "השם הזה עשוי לציין תרופות שונות. יש לבדוק את החומר הפעיל על האריזה שלך.",
+    "Restricted in some countries. Check the rules before you travel.": "מוגבלת בחלק מהמדינות. יש לבדוק את הכללים לפני נסיעה.",
+    "Not on the wallpaper or the QR card: %@. Shorten these to fit.": "לא מופיעים בתמונת הרקע ולא בכרטיס ה-QR: %@. יש לקצר אותם כדי שייכנסו.",
+    "This doesn't fit in the safe area. Use the compact clock or shorten the allergy list.": "התוכן לא נכנס באזור הפנוי. אפשר להשתמש בשעון הקומפקטי או לקצר את רשימת האלרגיות.",
+    "Shortened to fit: %@.": "קוצרו מחוסר מקום: %@.",
+    "Not all in the QR code, but printed on the card: %@.": "לא נכללים במלואם בקוד ה-QR, אבל מודפסים על הכרטיס: %@.",
+    "The details are too long for a QR code, so the printed card has none.": "הפרטים ארוכים מדי לקוד QR, ולכן אין קוד כזה בכרטיס המודפס.",
+    "Too much for the front of a wallet card. Shorten the allergy or condition list.": "יש יותר מדי מידע לצד הקדמי של כרטיס בגודל ארנק. יש לקצר את רשימת האלרגיות או את רשימת המצבים הרפואיים.",
+    "Too much for the back of a wallet card. Shorten the notes or medicine list.": "יש יותר מדי מידע לצד האחורי של כרטיס בגודל ארנק. יש לקצר את ההערות או את רשימת התרופות.",
+    "Its details are removed from this iPhone, and widgets and Apple Watch will show %@ instead. This can't be undone.": "הפרטים שבכרטיס יוסרו מה-iPhone הזה, ובווידג׳טים וב-Apple Watch יוצג במקומו ⁨%@⁩. לא ניתן לבטל את הפעולה.",
+    "Cards are kept only on this iPhone and left out of backups. A new or restored iPhone starts empty.": "הכרטיסים נשמרים רק ב-iPhone הזה ולא נכללים בגיבויים. iPhone חדש או משוחזר מתחיל ריק."
   },
   "infoPlist": {
     "CFBundleDisplayName": "כרטיס חירום",
     "NSHealthShareUsageDescription": "למילוי סוג הדם מתוך ״בריאות״, רק לבקשתך. המידע נקרא בלבד ונשאר ב-iPhone שלך.",
     "NSCameraUsageDescription": "לקריאת שם התרופה מהתווית שלה. התמונות מעובדות ב-iPhone שלך ולא נשמרות.",
     "NFCReaderUsageDescription": "לכתיבת פרטי החירום שלך לתג NFC שמקרבים ל-iPhone.",
-    "NSPhotoLibraryAddUsageDescription": "לשמירת כרטיס מסך הנעילה ותמונת ה-QR ב״תמונות״."
+    "NSPhotoLibraryAddUsageDescription": "לשמירת כרטיס מסך הנעילה ותמונת ה-QR ב״תמונות״.",
+    "NSHealthUpdateUsageDescription": "האפליקציה ״כרטיס חירום״ לעולם לא כותבת נתונים ל״בריאות״."
   },
   "allergies": {
     "penicillin": "פניצילין",

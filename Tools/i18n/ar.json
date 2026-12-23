@@ -2,7 +2,6 @@
   "strings": {
     "Couldn't open your card": "تعذّر فتح بطاقتك",
     "Unlock your iPhone and open the app again. If this keeps happening, restart your iPhone.": "ألغِ قفل iPhone وافتح التطبيق مرة أخرى. إذا استمر ذلك، فأعد تشغيل iPhone.",
-
     "White": "أبيض",
     "Black": "أسود",
     "Pine": "أخضر صنوبري",
@@ -15,7 +14,6 @@
     "contact": "جهة الاتصال في حالات الطوارئ",
     "notes": "الملاحظات",
     "organ donor": "التبرع بالأعضاء",
-
     "Hold the top of your iPhone near the tag.": "قرّب الجزء العلوي من iPhone من علامة NFC.",
     "Hold just one tag near the phone.": "قرّب علامة NFC واحدة فقط من الهاتف.",
     "Couldn't connect to the tag.": "تعذّر الاتصال بعلامة NFC.",
@@ -23,22 +21,19 @@
     "This tag is too small. Use a larger one, such as NTAG216.": "سعة هذه العلامة صغيرة جدًا. استخدم علامة بسعة أكبر، مثل NTAG216.",
     "Writing failed. Try again.": "فشلت الكتابة. حاول مرة أخرى.",
     "Tag written.": "تمت الكتابة على العلامة.",
-
     "Is your emergency card still right?": "هل ما زالت بطاقة الطوارئ صحيحة؟",
     "It has been six months. Check your allergies, medicines and contact.": "مرّت ستة أشهر. راجع الحساسية والأدوية وجهة الاتصال.",
     "Show emergency card": "عرض بطاقة الطوارئ",
     "Open your emergency card.": "يفتح بطاقة الطوارئ الخاصة بك.",
-
     "Camera is off": "الكاميرا متوقفة",
     "Allow camera access for Emergency Card in iOS Settings.": "اسمح لتطبيق «بطاقة الطوارئ» بالوصول إلى الكاميرا من إعدادات iOS.",
     "Scan a label": "مسح ملصق",
     "Cancel": "إلغاء",
-    "%@ is %@": "\u200F\u2068%@\u2069 هو \u2068%@\u2069",
+    "%@ is %@": "‏⁨%@⁩ هو ⁨%@⁩",
     "Add this medicine": "إضافة هذا الدواء",
     "Add as written": "إضافة كما هو مكتوب",
     "Point at the medicine's name, or tap a word.": "وجّه الكاميرا نحو اسم الدواء، أو اضغط على كلمة.",
     "Check the result with a pharmacist or doctor.": "تأكد من النتيجة لدى صيدلي أو طبيب.",
-
     "Most useful to a stranger: your allergies and someone to call.": "أهم ما يفيد من لا يعرفك: ما لديك من حساسية، وشخص يمكن الاتصال به.",
     "This card is for": "صاحب البطاقة",
     "Me, Mum, Dad…": "أنا، أمي، أبي…",
@@ -81,7 +76,6 @@
     "Scan a medicine label": "مسح ملصق دواء",
     "Medicines": "الأدوية",
     "Generic names are a draft reference, not medical advice. Check yours with a pharmacist or doctor.": "الأسماء العلمية مرجع أولي (مسودة) وليست نصيحة طبية. تأكد من أدويتك لدى صيدلي أو طبيب.",
-
     "Lock screen picture": "صورة لشاشة القفل",
     "Sized for this iPhone": "بمقاس يناسب هذا الـ iPhone",
     "Save to Photos": "حفظ في الصور",
@@ -104,7 +98,6 @@
     "Too much for a QR code. Shorten the allergy list.": "المعلومات أكثر مما يتسع له رمز QR. اختصر قائمة الحساسية.",
     "Allow adding to Photos in iOS Settings, then try again.": "اسمح بالإضافة إلى الصور من إعدادات iOS، ثم حاول مرة أخرى.",
     "That didn't work. Try again.": "لم تنجح العملية. حاول مرة أخرى.",
-
     "Emergency Card": "بطاقة الطوارئ",
     "Settings": "الإعدادات",
     "Delete this card?": "حذف هذه البطاقة؟",
@@ -126,7 +119,6 @@
     "Update it": "تحديثها",
     "Add an allergy, blood type or contact first.": "أضف أولًا حساسية أو فصيلة دم أو جهة اتصال.",
     "This iPhone has no voice for that language. Add one in Settings, Accessibility, Spoken Content.": "لا يوجد على هذا الـ iPhone صوت لهذه اللغة. أضف صوتًا من الإعدادات، ثم تسهيلات الاستخدام، ثم المحتوى المنطوق.",
-
     "EMERGENCY CARD": "بطاقة الطوارئ",
     "Scan: works offline": "امسح: يعمل دون إنترنت",
     "fold": "اطوِ",
@@ -134,7 +126,6 @@
     "Plain-text medical details. Works offline. No app needed.": "معلومات طبية بنص عادي. يعمل دون إنترنت. لا حاجة إلى أي تطبيق.",
     "Never add a passport number, home address or insurance ID to a QR code on a locked screen.": "لا تضف أبدًا رقم جواز السفر أو عنوان المنزل أو رقم التأمين إلى رمز QR معروض على شاشة مقفلة.",
     "DRAFT TRANSLATION": "مسودة ترجمة",
-
     "This doesn't fit in the safe area. Use the compact clock, show fewer notifications, or shorten the allergy list.": "المحتوى أكبر من المنطقة الآمنة. استخدم الساعة المصغّرة، أو اعرض إشعارات أقل، أو اختصر قائمة الحساسية.",
     "Left off the wallpaper to stay clear of the clock and notifications: %@. The QR card carries them too.": "لم تتم إضافة ما يلي إلى خلفية الشاشة تفاديًا لتداخله مع الساعة والإشعارات: %@. وتتضمنه بطاقة QR أيضًا.",
     "Some wording is an unreviewed draft translation and is marked on the preview.": "بعض العبارات ترجمة أولية لم تُراجَع بعد، وقد أُشير إليها في المعاينة.",
@@ -149,7 +140,6 @@
     "Face": "الوجه",
     "Device": "الجهاز",
     "Full screen": "ملء الشاشة",
-
     "Your card, when you can't talk": "بطاقتك حين تعجز عن الكلام",
     "Allergies, blood type and who to call, readable on your locked phone.": "الحساسية وفصيلة الدم ومن يجب الاتصال به، كلها مقروءة على هاتفك وهو مقفل.",
     "It becomes your lock screen": "تصبح شاشة قفلك",
@@ -159,7 +149,6 @@
     "Skip": "تخطي",
     "Next": "التالي",
     "Leave a review": "كتابة مراجعة",
-
     "Once": "مرة واحدة",
     "Save your lock screen picture and set it as a new lock screen.": "احفظ صورة شاشة القفل وعيّنها شاشةَ قفل جديدة.",
     "Open Settings, then Focus, and add a custom Focus called Travel.": "افتح «الإعدادات»، ثم «التركيز»، وأضف تركيزًا مخصصًا باسم «السفر».",
@@ -167,7 +156,6 @@
     "When you travel": "عند السفر",
     "Turn on Travel in Control Center. Your card is on the lock screen until you turn it off.": "شغّل تركيز «السفر» من مركز التحكم. تبقى بطاقتك على شاشة القفل إلى أن توقفه.",
     "Travel Focus": "تركيز السفر",
-
     "Licences": "التراخيص",
     "Contact support": "التواصل مع الدعم",
     "Emergency Card does not collect, send or sell any data. There are no accounts, servers, analytics or ads.": "لا يجمع تطبيق «بطاقة الطوارئ» أي بيانات ولا يرسلها ولا يبيعها. لا توجد حسابات ولا خوادم ولا أدوات تحليل ولا إعلانات.",
@@ -179,7 +167,6 @@
     "To delete everything, delete the app.": "لحذف كل شيء، احذف التطبيق.",
     "Read it online": "قراءتها عبر الإنترنت",
     "Privacy": "الخصوصية",
-
     "Show card in widgets and on Apple Watch": "إظهار البطاقة في الأدوات وعلى Apple Watch",
     "Widgets can be read while your iPhone is locked. Turning this off deletes the shared summary.": "يمكن قراءة الأدوات أثناء قفل iPhone. يؤدي إيقاف هذا الخيار إلى حذف الملخص المشترك.",
     "Widgets": "الأدوات",
@@ -192,29 +179,46 @@
     "Important": "مهم",
     "Emergency Card is not a medical device and gives no medical advice. Check with a doctor or pharmacist before medical decisions. Emergency numbers, medicine names and translations are drafts: check them.": "تطبيق «بطاقة الطوارئ» ليس جهازًا طبيًا ولا يقدّم أي نصيحة طبية. استشر طبيبًا أو صيدليًا قبل اتخاذ القرارات الطبية. أرقام الطوارئ وأسماء الأدوية والترجمات مسودات أولية: تحقق منها.",
     "Show the introduction again": "عرض المقدمة مرة أخرى",
-
+    "Add": "إضافة",
+    "Allergies: %@": "الحساسية: ⁨%@⁩",
+    "Left off to fit: %@.": "لم يُضَف ما يلي لضيق المساحة: %@.",
+    "Lock screen preview": "معاينة شاشة القفل",
+    "Show on widgets and Watch": "إظهار في الأدوات وعلى Apple Watch",
+    "This iPhone has no voice for that language. Add one in Settings, Accessibility, Read & Speak.": "لا يوجد على هذا الـ iPhone صوت لهذه اللغة. أضف صوتًا من الإعدادات، ثم تسهيلات الاستخدام، ثم القراءة والنطق.",
+    "Wrong one? Tap the right word.": "ليس الدواء الصحيح؟ اضغط على الكلمة الصحيحة.",
     "Allergies": "الحساسية",
     "Conditions": "الحالات الطبية",
     "Open Emergency Card on your iPhone.": "افتح تطبيق «بطاقة الطوارئ» على iPhone.",
-    "Allergies · %@": "الحساسية · \u2066%@\u2069",
+    "Allergies · %@": "الحساسية · ⁦%@⁩",
     "Emergency card": "بطاقة الطوارئ",
     "Show blood type and allergies.": "عرض فصيلة الدم والحساسية.",
-
     "Open to set up": "افتح للإعداد",
     "None listed": "لم تُسجَّل حساسية",
-    "ALLERGIES · %@": "الحساسية · \u2066%@\u2069",
+    "ALLERGIES · %@": "الحساسية · ⁦%@⁩",
     "ALLERGIES": "الحساسية",
     "CALL": "اتصل",
     "No contact": "لا توجد جهة اتصال",
     "Show allergies, blood type and who to call.": "عرض الحساسية وفصيلة الدم ومن يجب الاتصال به.",
-    "Open your card from Control Center or the Lock Screen.": "افتح بطاقتك من مركز التحكم أو من شاشة القفل."
+    "Open your card from Control Center or the Lock Screen.": "افتح بطاقتك من مركز التحكم أو من شاشة القفل.",
+    "This name can mean different medicines. Check the ingredient on your pack.": "قد يشير هذا الاسم إلى أدوية مختلفة. تحقق من المادة الفعالة على عبوة دوائك.",
+    "Restricted in some countries. Check the rules before you travel.": "مقيَّد في بعض البلدان. تحقق من القواعد قبل السفر.",
+    "Not on the wallpaper or the QR card: %@. Shorten these to fit.": "لم يُضَف ما يلي إلى خلفية الشاشة ولا إلى بطاقة QR: %@. اختصره ليتسع.",
+    "This doesn't fit in the safe area. Use the compact clock or shorten the allergy list.": "المحتوى أكبر من المنطقة الآمنة. استخدم الساعة المصغّرة أو اختصر قائمة الحساسية.",
+    "Shortened to fit: %@.": "تم اختصار ما يلي لضيق المساحة: %@.",
+    "Not all in the QR code, but printed on the card: %@.": "لم يتسع رمز QR لكامل ما يلي، لكنه مطبوع على البطاقة: %@.",
+    "The details are too long for a QR code, so the printed card has none.": "المعلومات أطول مما يتسع له رمز QR، لذا لا يوجد رمز على البطاقة المطبوعة.",
+    "Too much for the front of a wallet card. Shorten the allergy or condition list.": "المعلومات أكثر مما يتسع له الوجه الأمامي لبطاقة بحجم المحفظة. اختصر قائمة الحساسية أو قائمة الحالات الطبية.",
+    "Too much for the back of a wallet card. Shorten the notes or medicine list.": "المعلومات أكثر مما يتسع له الوجه الخلفي لبطاقة بحجم المحفظة. اختصر الملاحظات أو قائمة الأدوية.",
+    "Its details are removed from this iPhone, and widgets and Apple Watch will show %@ instead. This can't be undone.": "ستُزال بياناتها من هذا الـ iPhone، وستظهر ⁨%@⁩ بدلًا منها في الأدوات وعلى Apple Watch. لا يمكن التراجع عن هذا الإجراء.",
+    "Cards are kept only on this iPhone and left out of backups. A new or restored iPhone starts empty.": "تُحفظ البطاقات على هذا الـ iPhone فقط، ولا تُضمَّن في النسخ الاحتياطية. أي iPhone جديد أو مستعاد يبدأ فارغًا."
   },
   "infoPlist": {
     "CFBundleDisplayName": "بطاقة الطوارئ",
     "NSHealthShareUsageDescription": "لتعبئة فصيلة دمك من تطبيق «صحتي» عندما تطلب ذلك. للقراءة فقط، وتبقى المعلومة على iPhone.",
     "NSCameraUsageDescription": "لقراءة اسم الدواء من ملصقه. تُعالَج الصور على iPhone ولا تُحفظ.",
     "NFCReaderUsageDescription": "لكتابة معلومات الطوارئ الخاصة بك على علامة NFC تقرّبها من iPhone.",
-    "NSPhotoLibraryAddUsageDescription": "لحفظ بطاقة شاشة القفل وصورة رمز QR في الصور."
+    "NSPhotoLibraryAddUsageDescription": "لحفظ بطاقة شاشة القفل وصورة رمز QR في الصور.",
+    "NSHealthUpdateUsageDescription": "تطبيق «بطاقة الطوارئ» لا يكتب أي بيانات في تطبيق «صحتي» أبدًا."
   },
   "allergies": {
     "penicillin": "البنسلين",

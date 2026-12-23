@@ -49,7 +49,9 @@ struct CardWidgetView: View {
     @ViewBuilder
     private func content(_ s: TriageSnapshot) -> some View {
         let allergies = s.allergies.isEmpty ? String(localized: "None listed") : s.allergies.joined(separator: ", ")
-        let line: String = [allergies, s.bloodType ?? ""].filter { !$0.isEmpty }.joined(separator: " · ")
+        let shortAllergies = s.shortAllergies.map { $0.joined(separator: ", ") } ?? allergies
+        // Isolated, so a right-to-left language can't turn "O+" into "+O".
+        let blood = s.bloodType.map(BidiText.isolateLTR)
         switch family {
         case .accessoryCircular:
             VStack(spacing: 0) {
@@ -61,15 +63,21 @@ struct CardWidgetView: View {
             .accessibilityValue(Text(verbatim: SpokenCard.spokenBloodType(s.bloodType ?? "–")))
             .containerBackground(.clear, for: .widget)
         case .accessoryInline:
-            Text("Allergies: \(line)").containerBackground(.clear, for: .widget)
+            // The blood type comes first, so a long list can't push it off the line.
+            let lead = blood.map { $0 + " · " } ?? ""
+            ViewThatFits {
+                Text(verbatim: lead + String(localized: "Allergies: \(allergies)"))
+                Text(verbatim: lead + String(localized: "Allergies: \(shortAllergies)"))
+            }
+            .containerBackground(.clear, for: .widget)
         case .accessoryRectangular:
             VStack(alignment: .leading, spacing: 1) {
                 HStack(spacing: 0) {
-                    Text("ALLERGIES · \(s.bloodType ?? "")")
+                    if let blood { Text("ALLERGIES · \(blood)") } else { Text("ALLERGIES") }
                     if !s.title.isEmpty { Text(verbatim: " · \(s.title)") }
                 }
                 .font(.caption2.bold()).lineLimit(1).widgetAccentable()
-                Text(allergies).font(.headline).lineLimit(2).minimumScaleFactor(0.8)
+                FittingList(full: allergies, short: shortAllergies, lines: 2).layoutPriority(1)
             }
             .containerBackground(.clear, for: .widget)
         default:
@@ -79,7 +87,8 @@ struct CardWidgetView: View {
                         Text(verbatim: s.title).font(.caption2.bold()).foregroundStyle(.secondary).lineLimit(1)
                     }
                     Text("ALLERGIES").font(.caption2.bold()).foregroundStyle(coral).widgetAccentable()
-                    Text(allergies).font(.headline).foregroundStyle(.primary).lineLimit(3).minimumScaleFactor(0.75)
+                    FittingList(full: allergies, short: shortAllergies, lines: 3).foregroundStyle(.primary)
+                        .layoutPriority(1)
                     Spacer(minLength: 0)
                     Text(s.bloodType ?? "–").font(.system(size: 34, weight: .bold, design: .serif)).foregroundStyle(coral)
                 }
@@ -87,14 +96,39 @@ struct CardWidgetView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("CALL").font(.caption2.bold()).foregroundStyle(coral).widgetAccentable()
                         Text(s.contactName ?? String(localized: "No contact")).font(.subheadline.bold()).foregroundStyle(.primary)
-                        Text(verbatim: s.contactPhone ?? "").font(.subheadline).foregroundStyle(.primary)
+                        // Isolated, so right-to-left languages can't reverse the digit groups.
+                        Text(verbatim: s.contactPhone.map(BidiText.isolateLTR) ?? "")
+                            .font(.subheadline).foregroundStyle(.primary)
                         Spacer(minLength: 0)
-                        Text(s.conditions.joined(separator: ", ")).font(.caption).foregroundStyle(.primary).lineLimit(2)
+                        let conditions = s.conditions.joined(separator: ", ")
+                        ViewThatFits(in: .vertical) {
+                            Text(verbatim: conditions)
+                            Text(verbatim: s.shortConditions?.joined(separator: ", ") ?? conditions).lineLimit(2)
+                        }
+                        .font(.caption).foregroundStyle(.primary)
                     }
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .containerBackground(.background, for: .widget)
+        }
+    }
+}
+
+/// The list as the card shows it if it all fits, else in the owner's language alone, then smaller; only then
+/// is it cut off.
+private struct FittingList: View {
+    let full: String
+    let short: String
+    let lines: Int
+
+    var body: some View {
+        ViewThatFits(in: .vertical) {
+            Text(verbatim: full).font(.headline)
+            Text(verbatim: full).font(.footnote.weight(.semibold))
+            Text(verbatim: short).font(.headline)
+            Text(verbatim: short).font(.footnote.weight(.semibold))
+            Text(verbatim: short).font(.footnote.weight(.semibold)).lineLimit(lines).minimumScaleFactor(0.8)
         }
     }
 }

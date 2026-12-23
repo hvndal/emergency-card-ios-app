@@ -44,7 +44,7 @@
         "he": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "‏%@ הוא %@"
+            "value": "‏⁨%@⁩ הוא ⁨%@⁩"
           }
         },
         "hi": {
@@ -501,6 +501,132 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "過敏 · %@"
+          }
+        }
+      }
+    },
+    "Add": {
+      "comment": "Button (icon only) that adds the typed allergy or medicine; read by VoiceOver",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "إضافة"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tilføj"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hinzufügen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Añadir"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lisää"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ajouter"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "הוספה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "जोड़ें"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aggiungi"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "追加"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "추가"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Legg til"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Voeg toe"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dodaj"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Adicionar"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Adicionar"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lägg till"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ekle"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "添加"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "加入"
           }
         }
       }
@@ -1562,7 +1688,7 @@
         "hi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "एलर्जी, रक्त समूह और किसे कॉल करें, यह सब आपके लॉक फ़ोन पर पढ़ा जा सकता है।"
+            "value": "एलर्जी, रक्त समूह और किसे कॉल करें, यह सब आपके लॉक किए हुए फ़ोन पर पढ़ा जा सकता है।"
           }
         },
         "it": {
@@ -1635,6 +1761,132 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "過敏、血型和緊急聯絡人，手機鎖定時也看得到。"
+          }
+        }
+      }
+    },
+    "Allergies: %@": {
+      "comment": "Small lock-screen or Watch line: %@ = allergy names, then blood type",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "الحساسية: ⁨%@⁩"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Allergier: %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Allergien: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Alergias: %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Allergiat: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Allergies : %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "אלרגיות: ⁨%@⁩"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "एलर्जी: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Allergie: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "アレルギー：%@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "알레르기: %@"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Allergier: %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Allergieën: %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Alergie: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Alergias: %@"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Alergias: %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Allergier: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Alerjiler: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "过敏：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "過敏：%@"
           }
         }
       }
@@ -3655,6 +3907,132 @@
         }
       }
     },
+    "Cards are kept only on this iPhone and left out of backups. A new or restored iPhone starts empty.": {
+      "comment": "Settings note about where cards are stored",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تُحفظ البطاقات على هذا الـ iPhone فقط، ولا تُضمَّن في النسخ الاحتياطية. أي iPhone جديد أو مستعاد يبدأ فارغًا."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kort gemmes kun på denne iPhone og kommer ikke med i sikkerhedskopier. En ny eller gendannet iPhone starter uden kort."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Karten werden nur auf diesem iPhone gespeichert und nicht in Backups aufgenommen. Ein neues oder wiederhergestelltes iPhone startet ohne Karten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Las tarjetas se guardan solo en este iPhone y no se incluyen en las copias de seguridad. Un iPhone nuevo o restaurado empieza vacío."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kortit säilytetään vain tässä iPhonessa, eikä niitä sisällytetä varmuuskopioihin. Uudessa tai palautetussa iPhonessa ei ole aluksi kortteja."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Les cartes sont conservées uniquement sur cet iPhone et exclues des sauvegardes. Un iPhone neuf ou restauré démarre sans aucune carte."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "הכרטיסים נשמרים רק ב-iPhone הזה ולא נכללים בגיבויים. iPhone חדש או משוחזר מתחיל ריק."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "कार्ड सिर्फ़ इसी iPhone पर रहते हैं और बैकअप में शामिल नहीं होते। नए या रीस्टोर किए गए iPhone पर कोई कार्ड नहीं होता।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le schede sono archiviate solo su questo iPhone ed escluse dai backup. Un iPhone nuovo o ripristinato parte vuoto."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "カードはこのiPhoneにのみ保存され、バックアップには含まれません。新しいiPhoneや復元したiPhoneには、カードがない状態から始まります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "카드는 이 iPhone에만 저장되며 백업에는 포함되지 않습니다. 새 iPhone이나 복원한 iPhone에는 카드가 없습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kortene lagres bare på denne iPhonen og tas ikke med i sikkerhetskopier. En ny eller gjenopprettet iPhone starter uten kort."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kaarten worden alleen op deze iPhone bewaard en komen niet in reservekopieën. Een nieuwe of herstelde iPhone begint leeg."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Karty są przechowywane tylko na tym iPhonie i nie trafiają do kopii zapasowych. Na nowym lub przywróconym iPhonie nie będzie żadnych kart."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Os cartões ficam somente neste iPhone e não entram em backups. Um iPhone novo ou restaurado começa vazio."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Os cartões ficam guardados apenas neste iPhone e são excluídos das cópias de segurança. Um iPhone novo ou restaurado começa sem cartões."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Korten sparas bara på den här iPhonen och tas inte med i säkerhetskopior. En ny eller återställd iPhone har inga kort."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kartlar yalnızca bu iPhone’da saklanır ve yedeklemelere dahil edilmez. Yeni veya geri yüklenen bir iPhone’da hiç kart bulunmaz."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "卡片仅存储在此 iPhone 上，不会包含在备份中。新 iPhone 或恢复后的 iPhone 上不会有任何卡片。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "卡片只儲存在此 iPhone，不會納入備份。新的或回復後的 iPhone 上不會有任何卡片。"
+          }
+        }
+      }
+    },
     "Check the result with a pharmacist or doctor.": {
       "comment": "Small warning under scan result",
       "extractionState": "manual",
@@ -4400,13 +4778,13 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "疾病"
+            "value": "医疗状况"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "疾病"
+            "value": "醫療狀況"
           }
         }
       }
@@ -9325,6 +9703,132 @@
         }
       }
     },
+    "Its details are removed from this iPhone, and widgets and Apple Watch will show %@ instead. This can't be undone.": {
+      "comment": "Delete confirmation for the card widgets show. %@ is another person's card name, e.g. 'Mum'",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ستُزال بياناتها من هذا الـ iPhone، وستظهر ⁨%@⁩ بدلًا منها في الأدوات وعلى Apple Watch. لا يمكن التراجع عن هذا الإجراء."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kortets oplysninger fjernes fra denne iPhone, og widgets og Apple Watch viser i stedet kortet %@. Det kan ikke fortrydes."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Die Angaben dieser Karte werden von diesem iPhone entfernt, und Widgets und Apple Watch zeigen stattdessen „%@“ an. Das kann nicht widerrufen werden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sus datos se eliminarán de este iPhone, y los widgets y el Apple Watch mostrarán “%@” en su lugar. Esta acción no se puede deshacer."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kortin tiedot poistetaan tästä iPhonesta, ja widgeteissä ja Apple Watchissa näytetään sen sijaan %@. Tätä ei voi perua."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ses informations seront effacées de cet iPhone, et les widgets et l’Apple Watch afficheront « %@ » à la place. Cette action est irréversible."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "הפרטים שבכרטיס יוסרו מה-iPhone הזה, ובווידג׳טים וב-Apple Watch יוצג במקומו ⁨%@⁩. לא ניתן לבטל את הפעולה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "इसकी जानकारी इस iPhone से हटा दी जाएगी, और विजेट व Apple Watch पर इसकी जगह %@ दिखेगा। इसे वापस नहीं लाया जा सकता।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "I suoi dati verranno rimossi da questo iPhone, e i widget e Apple Watch mostreranno invece “%@”. L'operazione non può essere annullata."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "カードの情報はこのiPhoneから削除され、ウィジェットとApple Watchには代わりに「%@」が表示されます。この操作は取り消せません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "카드의 정보가 이 iPhone에서 삭제되며, 위젯과 Apple Watch에는 대신 ‘%@’ 카드가 표시됩니다. 이 동작은 취소할 수 없습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Opplysningene i kortet fjernes fra denne iPhonen, og widgeter og Apple Watch viser kortet %@ i stedet. Dette kan ikke angres."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "De gegevens worden van deze iPhone verwijderd, en widgets en Apple Watch tonen dan ‘%@’. Dit kan niet ongedaan worden gemaakt."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Jej dane zostaną usunięte z tego iPhone’a, a w widżetach i na Apple Watch będzie wyświetlana karta „%@”. Nie można tego cofnąć."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Os dados dele serão removidos deste iPhone, e os widgets e o Apple Watch vão mostrar “%@” no lugar. Não é possível desfazer."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Os dados do cartão são removidos deste iPhone, e os widgets e o Apple Watch passam a mostrar “%@”. Esta ação não pode ser anulada."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kortets uppgifter tas bort från den här iPhonen, och widgetar och Apple Watch visar %@ i stället. Det går inte att ångra."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kartın bilgileri bu iPhone’dan silinir; Araç Takımları ve Apple Watch bunun yerine “%@” kartını gösterir. Bu işlem geri alınamaz."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "卡中的信息将从此 iPhone 中移除，小组件和 Apple Watch 将改为显示“%@”。此操作无法撤销。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "卡片資料會從此 iPhone 移除，小工具和 Apple Watch 將改為顯示「%@」。此操作無法復原。"
+          }
+        }
+      }
+    },
     "Its details are removed from this iPhone. This can't be undone.": {
       "comment": "Confirmation message",
       "extractionState": "manual",
@@ -9703,6 +10207,132 @@
         }
       }
     },
+    "Left off to fit: %@.": {
+      "comment": "After saving a QR code or writing a tag: %@ = list of parts left out, e.g. Notes and Medicines",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لم يُضَف ما يلي لضيق المساحة: %@."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Udeladt af pladshensyn: %@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aus Platzgründen weggelassen: %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Omitido por falta de espacio: %@."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Jätetty pois, jotta tiedot mahtuvat: %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Non repris faute de place : %@."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "לא נכללו מחוסר מקום: %@."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "जगह कम होने से ये शामिल नहीं हुए: %@।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Non incluso per mancanza di spazio: %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "収まらないため、次の項目は省きました：%@。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "공간이 부족해 제외한 항목: %@."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Utelatt av plasshensyn: %@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Weggelaten wegens ruimtegebrek: %@."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pominięte z braku miejsca: %@."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Deixado de fora por falta de espaço: %@."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Omitido por falta de espaço: %@."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Utelämnat av platsskäl: %@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sığmadığı için eklenmeyenler: %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "因空间有限，未包含：%@。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "因空間有限，未包含：%@。"
+          }
+        }
+      }
+    },
     "Licences": {
       "comment": "Screen title: open-source licences",
       "extractionState": "manual",
@@ -9951,6 +10581,132 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "鎖定畫面圖片"
+          }
+        }
+      }
+    },
+    "Lock screen preview": {
+      "comment": "Screen title",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "معاينة شاشة القفل"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Eksempel på låseskærm"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Vorschau Sperrbildschirm"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Vista previa de bloqueo"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lukitun näytön esikatselu"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aperçu de l’écran verrouillé"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "תצוגה מקדימה של מסך הנעילה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "लॉक स्क्रीन प्रीव्यू"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Anteprima schermata di blocco"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ロック画面のプレビュー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "잠금 화면 미리보기"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Eksempel på låst skjerm"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Voorbeeld van toegangsscherm"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Podgląd ekranu blokady"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Prévia da Tela Bloqueada"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Antevisão do ecrã bloqueado"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Förhandsvisa låsskärm"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kilitli Ekran Önizlemesi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "锁屏预览"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "鎖定畫面預覽"
           }
         }
       }
@@ -10700,13 +11456,13 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "疾病"
+            "value": "医疗状况"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "疾病"
+            "value": "醫療狀況"
           }
         }
       }
@@ -11066,7 +11822,7 @@
         "sv": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "NFC-tagg eller armband"
+            "value": "NFC-tagg eller -armband"
           }
         },
         "tr": {
@@ -12194,7 +12950,7 @@
         "pt-PT": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Sem alergias registadas"
+            "value": "Nenhuma registada"
           }
         },
         "sv": {
@@ -12219,6 +12975,258 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "未列出"
+          }
+        }
+      }
+    },
+    "Not all in the QR code, but printed on the card: %@.": {
+      "comment": "After making the printable card: the small QR code lacks these, the printed text has them. %@ is a list",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لم يتسع رمز QR لكامل ما يلي، لكنه مطبوع على البطاقة: %@."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ikke det hele er i QR-koden, men det står trykt på kortet: %@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nicht alles im QR-Code, aber auf der Karte gedruckt: %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No está todo en el código QR, pero sí impreso en la tarjeta: %@."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ei kokonaan QR-koodissa, mutta painettuna korttiin: %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pas en entier dans le code QR, mais imprimé sur la carte : %@."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "לא נכללים במלואם בקוד ה-QR, אבל מודפסים על הכרטיס: %@."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "QR कोड में पूरी तरह शामिल नहीं, पर कार्ड पर छपे हैं: %@।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Non tutto è nel codice QR, ma è stampato sulla scheda: %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "次の項目はQRコードにすべては入っていませんが、カードには印刷されています：%@。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "QR 코드에는 다 담기지 않았지만 카드에는 프린트되는 항목: %@."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ikke alt er med i QR-koden, men det står trykt på kortet: %@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Niet volledig in de QR-code, wel op de kaart geprint: %@."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nie w całości w kodzie QR, ale wydrukowane na karcie: %@."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nem tudo está no código QR, mas está impresso no cartão: %@."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Incompleto no código QR, mas impresso no cartão: %@."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Finns inte i sin helhet i QR-koden men står på det utskrivna kortet: %@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "QR kodda tamamı yer almayan, ancak kartta basılı olanlar: %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "二维码未包含全部内容，但卡片上已印出：%@。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "QR Code 未收錄全部資料，但卡片上有印出：%@。"
+          }
+        }
+      }
+    },
+    "Not on the wallpaper or the QR card: %@. Shorten these to fit.": {
+      "comment": "After saving or in the preview: these parts of the card are on neither. %@ is a list such as 'Medicines and Notes'",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لم يُضَف ما يلي إلى خلفية الشاشة ولا إلى بطاقة QR: %@. اختصره ليتسع."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hverken på baggrunden eller QR-kortet: %@. Gør det kortere, så der bliver plads."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Weder auf dem Hintergrundbild noch auf der QR-Karte: %@. Kürze diese Angaben, damit sie passen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No aparece en el fondo de pantalla ni en la tarjeta QR: %@. Acorta estos datos para que quepan."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Puuttuu sekä taustakuvasta että QR-kortista: %@. Lyhennä näitä, jotta ne mahtuvat."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Non repris sur le fond d’écran ni sur la carte QR : %@. Raccourcissez ces éléments pour qu’ils tiennent."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "לא מופיעים בתמונת הרקע ולא בכרטיס ה-QR: %@. יש לקצר אותם כדי שייכנסו."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "वॉलपेपर और QR कार्ड, दोनों पर ये शामिल नहीं हैं: %@। जगह में लाने के लिए इन्हें छोटा करें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Non incluso né nello sfondo né nella scheda QR: %@. Accorcia queste voci per farle entrare."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "次の項目は壁紙にもQRカードにも入っていません：%@。収まるように短くしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "배경화면과 QR 카드 모두에 빠진 항목: %@. 공간에 맞게 내용을 줄여 주세요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Verken på bakgrunnsbildet eller QR-kortet: %@. Kort ned dette for å få plass."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Niet op de achtergrond en niet op de QR-kaart: %@. Kort deze onderdelen in zodat ze passen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Brak na tapecie i na karcie z kodem QR: %@. Skróć te dane, aby się zmieściły."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fora da imagem de fundo e do cartão QR: %@. Encurte esses itens para caberem."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fora do papel de parede e do cartão QR: %@. Encurte estes campos para caberem."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Visas varken på bakgrundsbilden eller QR-kortet: %@. Korta ned så att uppgifterna får plats."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Duvar kâğıdında da QR kartında da yer almayanlar: %@. Sığmaları için bunları kısaltın."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "墙纸和二维码卡片上均未包含：%@。请缩短这些内容。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "背景圖片和 QR Code 卡都未放入：%@。請縮短這些資料。"
           }
         }
       }
@@ -14264,7 +15272,7 @@
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Pino"
+            "value": "Verde pino"
           }
         },
         "fi": {
@@ -15369,6 +16377,132 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "移除翻譯"
+          }
+        }
+      }
+    },
+    "Restricted in some countries. Check the rules before you travel.": {
+      "comment": "Warning under a medicine some countries restrict, e.g. codeine or stimulants",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "مقيَّد في بعض البلدان. تحقق من القواعد قبل السفر."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Begrænset i nogle lande. Tjek reglerne, før du rejser."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "In einigen Ländern eingeschränkt. Prüfe vor der Reise die Vorschriften."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Restringido en algunos países. Consulta las normas antes de viajar."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Rajoitettu joissakin maissa. Tarkista säännöt ennen matkaa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Soumis à des restrictions dans certains pays. Vérifiez les règles avant de voyager."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "מוגבלת בחלק מהמדינות. יש לבדוק את הכללים לפני נסיעה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "कुछ देशों में इस पर पाबंदी है। यात्रा से पहले नियम जाँच लें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Soggetto a restrizioni in alcuni Paesi. Controlla le norme prima di partire."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "一部の国では規制されています。渡航前に規則を確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "일부 국가에서는 제한되는 약입니다. 여행 전에 규정을 확인하세요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Underlagt restriksjoner i noen land. Sjekk reglene før du reiser."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "In sommige landen gelden beperkingen. Controleer de regels voordat je op reis gaat."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "W niektórych krajach obowiązują ograniczenia. Przed podróżą sprawdź przepisy."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Restrito em alguns países. Confira as regras antes de viajar."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sujeito a restrições em alguns países. Verifique as regras antes de viajar."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Omfattas av restriktioner i vissa länder. Kontrollera reglerna innan du reser."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bazı ülkelerde kısıtlamaya tabidir. Seyahat etmeden önce kuralları kontrol edin."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "部分国家/地区对此药有限制。出行前请查询相关规定。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "部分國家或地區有管制。旅行前請先確認相關規定。"
           }
         }
       }
@@ -17011,6 +18145,132 @@
         }
       }
     },
+    "Shortened to fit: %@.": {
+      "comment": "After saving the QR card or writing a tag: these fields were cut short. %@ is a list, e.g. 'Notes'",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تم اختصار ما يلي لضيق المساحة: %@."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Forkortet af pladshensyn: %@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aus Platzgründen gekürzt: %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Acortado por falta de espacio: %@."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lyhennetty, jotta tiedot mahtuvat: %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Raccourci faute de place : %@."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "קוצרו מחוסר מקום: %@."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "जगह कम होने से इन्हें छोटा किया गया: %@।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abbreviato per mancanza di spazio: %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "収まるように、次の項目は短くしました：%@。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "공간에 맞게 줄인 항목: %@."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Forkortet av plasshensyn: %@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ingekort om te passen: %@."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Skrócone z braku miejsca: %@."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Encurtado por falta de espaço: %@."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Encurtado para caber: %@."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Förkortat av platsskäl: %@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sığması için kısaltılanlar: %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "因空间有限，已缩短：%@。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "因空間有限，已縮短：%@。"
+          }
+        }
+      }
+    },
     "Show allergies, blood type and who to call.": {
       "comment": "Widget gallery description",
       "extractionState": "manual",
@@ -17763,6 +19023,132 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "顯示鎖定畫面介面"
+          }
+        }
+      }
+    },
+    "Show on widgets and Watch": {
+      "comment": "Menu item: use this person's card for the widgets and Apple Watch",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "إظهار في الأدوات وعلى Apple Watch"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Vis i widgets og på Apple Watch"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "In Widgets und auf der Apple Watch anzeigen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mostrar en widgets y Apple Watch"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Näytä widgeteissä ja Apple Watchissa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Afficher dans les widgets et sur l’Apple Watch"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "הצגה בווידג׳טים וב-Apple Watch"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "विजेट और Watch पर दिखाएँ"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mostra nei widget e su Apple Watch"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ウィジェットとApple Watchに表示"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "위젯과 Apple Watch에 표시"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Vis i widgeter og på Apple Watch"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Toon in widgets en op Apple Watch"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pokazuj w widżetach i na Apple Watch"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mostrar nos widgets e no Apple Watch"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mostrar nos widgets e no Apple Watch"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Visa i widgetar och på Apple Watch"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Araç Takımlarında ve Apple Watch’ta Göster"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "在小组件和 Apple Watch 上显示"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "在小工具和 Apple Watch 顯示"
           }
         }
       }
@@ -19279,6 +20665,132 @@
         }
       }
     },
+    "The details are too long for a QR code, so the printed card has none.": {
+      "comment": "After making the printable card",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "المعلومات أطول مما يتسع له رمز QR، لذا لا يوجد رمز على البطاقة المطبوعة."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Oplysningerne er for lange til en QR-kode, så det udskrevne kort har ingen."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Die Angaben sind für einen QR-Code zu lang, daher hat die gedruckte Karte keinen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Los datos son demasiado largos para un código QR, así que la tarjeta impresa no lleva ninguno."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tiedot ovat liian pitkät QR-koodiin, joten tulostetussa kortissa ei ole sitä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Les informations sont trop longues pour un code QR : la carte imprimée n’en comporte pas."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "הפרטים ארוכים מדי לקוד QR, ולכן אין קוד כזה בכרטיס המודפס."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "जानकारी QR कोड के लिए बहुत लंबी है, इसलिए प्रिंट वाले कार्ड पर QR कोड नहीं है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "I dati sono troppo lunghi per un codice QR, quindi la scheda stampata non ne ha."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "情報が長すぎてQRコードに収まらないため、印刷用カードにはQRコードがありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "세부 정보가 너무 길어 QR 코드에 담을 수 없으므로, 프린트용 카드에는 QR 코드가 없습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Opplysningene er for lange for en QR-kode, så det utskrevne kortet har ingen."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "De gegevens zijn te lang voor een QR-code, dus op de geprinte kaart staat er geen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Danych jest za dużo na kod QR, więc na wydrukowanej karcie go nie ma."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Os dados são longos demais para um código QR, então o cartão impresso não tem nenhum."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Os dados são demasiado extensos para um código QR, por isso o cartão impresso não tem nenhum."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Uppgifterna är för långa för en QR-kod, så det utskrivna kortet har ingen."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bilgiler bir QR koda sığmayacak kadar uzun olduğundan basılı kartta QR kod yok."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "信息太长，二维码放不下，因此打印卡上没有二维码。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "資料太長，放不進 QR Code，因此列印的卡片上沒有 QR Code。"
+          }
+        }
+      }
+    },
     "This card is for": {
       "comment": "Section header: whose card this is",
       "extractionState": "manual",
@@ -19401,6 +20913,132 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "持卡人"
+          }
+        }
+      }
+    },
+    "This doesn't fit in the safe area. Use the compact clock or shorten the allergy list.": {
+      "comment": "Warning when allergies, blood type and numbers don't fit the lock screen and notifications can't be reduced",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "المحتوى أكبر من المنطقة الآمنة. استخدم الساعة المصغّرة أو اختصر قائمة الحساسية."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der er ikke plads i det sikre område. Brug det kompakte ur, eller gør allergilisten kortere."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Das passt nicht in den freien Bereich. Verwende die kompakte Uhr oder kürze die Allergieliste."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esto no cabe en la zona segura. Usa el reloj compacto o acorta la lista de alergias."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tämä ei mahdu näytön vapaalle alueelle. Käytä pientä kelloa tai lyhennä allergialuetteloa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le contenu ne tient pas dans la zone libre. Utilisez l’horloge compacte ou raccourcissez la liste des allergies."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "התוכן לא נכנס באזור הפנוי. אפשר להשתמש בשעון הקומפקטי או לקצר את רשימת האלרגיות."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "यह सुरक्षित क्षेत्र में पूरा नहीं आ रहा। कॉम्पैक्ट घड़ी चुनें या एलर्जी की सूची छोटी करें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Il contenuto non entra nell'area sicura. Usa l'orologio compatto o accorcia l'elenco delle allergie."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "表示できる領域に収まりません。小さい時計を使うか、アレルギーの一覧を短くしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "가려지지 않는 영역에 다 들어가지 않습니다. 작은 시계를 사용하거나 알레르기 목록을 줄여 주세요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dette får ikke plass i det trygge området. Bruk den kompakte klokken eller kort ned allergilisten."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dit past niet in de veilige zone. Gebruik de compacte klok of maak de allergielijst korter."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "To się nie mieści w bezpiecznym obszarze. Użyj zegara kompaktowego lub skróć listę alergii."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Não cabe na área segura. Use o relógio compacto ou encurte a lista de alergias."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Isto não cabe na área segura. Utilize o relógio compacto ou encurte a lista de alergias."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Det här får inte plats på den fria ytan. Välj kompakt klocka eller korta ned allergilistan."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "İçerik güvenli alana sığmıyor. Kompakt saati kullanın veya alerji listesini kısaltın."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "安全区域放不下这些内容。请改用紧凑时钟或缩短过敏列表。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "內容超出安全區域。請改用精簡時鐘，或縮短過敏清單。"
           }
         }
       }
@@ -19657,6 +21295,132 @@
         }
       }
     },
+    "This iPhone has no voice for that language. Add one in Settings, Accessibility, Read & Speak.": {
+      "comment": "Status on iOS 26 and later; use Apple's localized menu names (the older string names 'Spoken Content')",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لا يوجد على هذا الـ iPhone صوت لهذه اللغة. أضف صوتًا من الإعدادات، ثم تسهيلات الاستخدام، ثم القراءة والنطق."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Denne iPhone har ingen stemme til det sprog. Tilføj en i Indstillinger > Tilgængelighed > Læs og tal."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dieses iPhone hat keine Stimme für diese Sprache. Füge eine unter „Einstellungen“ > „Bedienungshilfen“ > „Lesen & Sprechen“ hinzu."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Este iPhone no tiene voz para ese idioma. Añade una en Ajustes, Accesibilidad, Lectura y voz."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tässä iPhonessa ei ole puheääntä tälle kielelle. Lisää sellainen kohdassa Asetukset > Käyttöapu > Lue ja puhu."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cet iPhone n’a pas de voix pour cette langue. Ajoutez-en une dans Réglages > Accessibilité > « Lire et énoncer »."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ב-iPhone הזה אין קול לשפה הזו. אפשר להוסיף קול ב״הגדרות״ > ״נגישות״ > ״קריאה ודיבור״."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "इस iPhone पर उस भाषा की कोई वॉइस नहीं है। सेटिंग्ज़ > ऐक्सेसिबिलिटी > पढ़ें और बोलें में वॉइस जोड़ें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Questo iPhone non ha una voce per quella lingua. Aggiungine una in Impostazioni, Accessibilità, Lettura e voce."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このiPhoneには、その言語の音声がありません。「設定」＞「アクセシビリティ」＞「リーダーと読み上げ」で追加してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이 iPhone에는 해당 언어의 음성이 없습니다. 설정 > 손쉬운 사용 > 읽기 및 말하기에서 음성을 추가하세요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Denne iPhonen har ingen stemme for det språket. Legg til en i Innstillinger > Tilgjengelighet > Opplesing og tale."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Deze iPhone heeft geen stem voor die taal. Voeg er een toe in de Instellingen-app, onder Toegankelijkheid, Lezen en spreken."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ten iPhone nie ma głosu dla tego języka. Dodaj go: Ustawienia > Dostępność > Czytaj i mów."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Este iPhone não tem voz para esse idioma. Adicione uma em Ajustes, Acessibilidade, Leitura e Fala."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Este iPhone não tem nenhuma voz para esse idioma. Adicione uma em Definições, Acessibilidade, Ler e falar."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Den här iPhonen har ingen röst för det språket. Lägg till en i Inställningar > Hjälpmedel > Uppläsning och tal."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bu iPhone’da o dil için ses yok. Ayarlar > Erişilebilirlik > Oku ve Seslendir bölümünden bir ses ekleyin."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "此 iPhone 没有该语言的语音。请在“设置”>“辅助功能”>“阅读与朗读”中添加。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "此 iPhone 沒有該語言的語音。請到「設定」>「輔助使用」>「閱讀與朗讀」加入。"
+          }
+        }
+      }
+    },
     "This iPhone has no voice for that language. Add one in Settings, Accessibility, Spoken Content.": {
       "comment": "Status; use Apple's localized menu names",
       "extractionState": "manual",
@@ -19670,7 +21434,7 @@
         "da": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Denne iPhone har ingen stemme til det sprog. Tilføj en i Indstillinger > Tilgængelighed > Læs og tal (iOS 18: Oplæst indhold)."
+            "value": "Denne iPhone har ingen stemme til det sprog. Tilføj en i Indstillinger > Tilgængelighed > Oplæst indhold."
           }
         },
         "de": {
@@ -19682,13 +21446,13 @@
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Este iPhone no tiene voz para ese idioma. Añade una en Ajustes, Accesibilidad, Lectura y voz (o Contenido leído)."
+            "value": "Este iPhone no tiene voz para ese idioma. Añade una en Ajustes, Accesibilidad, Contenido leído."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Tässä iPhonessa ei ole puheääntä tälle kielelle. Lisää sellainen kohdassa Asetukset > Käyttöapu > Lue ja puhu (iOS 18: Puhuttu sisältö)."
+            "value": "Tässä iPhonessa ei ole puheääntä tälle kielelle. Lisää sellainen kohdassa Asetukset > Käyttöapu > Puhuttu sisältö."
           }
         },
         "fr": {
@@ -19700,13 +21464,13 @@
         "he": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "ב-iPhone הזה אין קול לשפה הזו. אפשר להוסיף קול ב״הגדרות״ > ״נגישות״ > ״קריאה ודיבור״."
+            "value": "ב-iPhone הזה אין קול לשפה הזו. אפשר להוסיף קול ב״הגדרות״ > ״נגישות״ > ״הקראת תוכן״."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "इस iPhone पर उस भाषा की कोई वॉइस नहीं है। सेटिंग्ज़ > ऐक्सेसिबिलिटी > पढ़ें और बोलें (iOS 18 में “बोले गए कॉन्टेंट”) में वॉइस जोड़ें।"
+            "value": "इस iPhone पर उस भाषा की कोई वॉइस नहीं है। सेटिंग्ज़ > ऐक्सेसिबिलिटी > बोले गए कॉन्टेंट में वॉइस जोड़ें।"
           }
         },
         "it": {
@@ -19718,19 +21482,19 @@
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "このiPhoneには、その言語の音声がありません。「設定」＞「アクセシビリティ」＞「読み上げコンテンツ」（iOS 26以降は「リーダーと読み上げ」）で追加してください。"
+            "value": "このiPhoneには、その言語の音声がありません。「設定」＞「アクセシビリティ」＞「読み上げコンテンツ」で追加してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "이 iPhone에는 해당 언어의 음성이 없습니다. 설정 > 손쉬운 사용 > 읽기 및 말하기(iOS 18에서는 ‘콘텐츠 말하기’)에서 음성을 추가하세요."
+            "value": "이 iPhone에는 해당 언어의 음성이 없습니다. 설정 > 손쉬운 사용 > 콘텐츠 말하기에서 음성을 추가하세요."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Denne iPhonen har ingen stemme for det språket. Legg til en i Innstillinger > Tilgjengelighet > Opplesing og tale (iOS 18: Opplest innhold)."
+            "value": "Denne iPhonen har ingen stemme for det språket. Legg til en i Innstillinger > Tilgjengelighet > Opplest innhold."
           }
         },
         "nl": {
@@ -19760,7 +21524,7 @@
         "sv": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Den här iPhonen har ingen röst för det språket. Lägg till en i Inställningar > Hjälpmedel > Uppläsning och tal (iOS 18: Talat innehåll)."
+            "value": "Den här iPhonen har ingen röst för det språket. Lägg till en i Inställningar > Hjälpmedel > Talat innehåll."
           }
         },
         "tr": {
@@ -19772,13 +21536,139 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "此 iPhone 没有该语言的语音。请在“设置”>“无障碍”（或“辅助功能”）>“阅读与朗读”（或“朗读内容”）中添加。"
+            "value": "此 iPhone 没有该语言的语音。请在“设置”>“辅助功能”>“朗读内容”中添加。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "此 iPhone 沒有該語言的語音。請到「設定」>「輔助使用」>「閱讀與朗讀」（iOS 18 為「語音內容」）加入。"
+            "value": "此 iPhone 沒有該語言的語音。請到「設定」>「輔助使用」>「語音內容」加入。"
+          }
+        }
+      }
+    },
+    "This name can mean different medicines. Check the ingredient on your pack.": {
+      "comment": "Warning under a suggested medicine whose brand name means something else in other countries",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "قد يشير هذا الاسم إلى أدوية مختلفة. تحقق من المادة الفعالة على عبوة دوائك."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Navnet kan dække over forskellig medicin. Tjek det aktive stof på din pakke."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dieser Name kann für verschiedene Medikamente stehen. Prüfe den Wirkstoff auf deiner Packung."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Este nombre puede corresponder a medicamentos distintos. Comprueba el principio activo en tu envase."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tämä nimi voi tarkoittaa eri lääkkeitä. Tarkista vaikuttava aine pakkauksestasi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ce nom peut désigner des médicaments différents. Vérifiez la substance active sur votre boîte."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "השם הזה עשוי לציין תרופות שונות. יש לבדוק את החומר הפעיל על האריזה שלך."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "इस नाम से अलग-अलग दवाएँ हो सकती हैं। अपने पैक पर सक्रिय तत्व जाँचें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Questo nome può indicare farmaci diversi. Controlla il principio attivo sulla tua confezione."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "この名前は、異なる薬を指す場合があります。お手元の薬のパッケージで有効成分を確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이 이름은 서로 다른 약을 뜻할 수 있습니다. 약 포장에 적힌 성분을 확인하세요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Navnet kan bety forskjellige medisiner. Sjekk virkestoffet på pakningen."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Deze naam kan voor verschillende medicijnen staan. Controleer de werkzame stof op je verpakking."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ta nazwa może oznaczać różne leki. Sprawdź substancję czynną na swoim opakowaniu."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esse nome pode indicar medicamentos diferentes. Confira o princípio ativo na sua embalagem."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Este nome pode corresponder a medicamentos diferentes. Confirme a substância ativa na sua embalagem."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Det här namnet kan avse olika läkemedel. Kontrollera substansen på din förpackning."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bu ad farklı ilaçları ifade edebilir. Kutunuzdaki etken maddeyi kontrol edin."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "这个名称可能指不同的药物。请核对药品包装上的成分。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "這個名稱可能指不同的藥物。請核對藥品包裝上的成分。"
           }
         }
       }
@@ -20409,6 +22299,258 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "內容太多，放不進 QR Code。請縮短過敏清單。"
+          }
+        }
+      }
+    },
+    "Too much for the back of a wallet card. Shorten the notes or medicine list.": {
+      "comment": "No printable card was made: the back (medicines, contact, notes, QR code) is too full",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "المعلومات أكثر مما يتسع له الوجه الخلفي لبطاقة بحجم المحفظة. اختصر الملاحظات أو قائمة الأدوية."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der er for meget til bagsiden af et kort i kreditkortstørrelse. Gør bemærkningerne eller medicinlisten kortere."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zu viel Inhalt für die Rückseite einer Karte im Scheckkartenformat. Kürze die Hinweise oder die Medikamentenliste."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Demasiado contenido para el reverso de una tarjeta de bolsillo. Acorta las notas o la lista de medicamentos."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tietoja on liikaa lompakkokortin kääntöpuolelle. Lyhennä huomautuksia tai lääkeluetteloa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Trop d’informations pour le verso d’une carte au format portefeuille. Raccourcissez les remarques ou la liste des médicaments."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "יש יותר מדי מידע לצד האחורי של כרטיס בגודל ארנק. יש לקצר את ההערות או את רשימת התרופות."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "बटुए के साइज़ के कार्ड के पीछे वाले हिस्से के लिए जानकारी बहुत ज़्यादा है। टिप्पणियाँ या दवाओं की सूची छोटी करें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Troppi dati per il retro di una scheda tascabile. Accorcia le note o l'elenco dei farmaci."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "情報が多すぎて財布サイズのカードの裏面に収まりません。メモか服用中の薬の一覧を短くしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "지갑 크기 카드 뒷면에 담기에는 내용이 너무 많습니다. 메모 또는 복용 약물 목록을 줄여 주세요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "For mye innhold til baksiden av et kort i lommebokformat. Kort ned merknadene eller medisinlisten."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Te veel voor de achterkant van een kaart in pasjesformaat. Maak de opmerkingen of de medicijnlijst korter."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Za dużo danych jak na tył karty do portfela. Skróć uwagi lub listę leków."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Informação demais para o verso de um cartão tamanho carteira. Encurte as observações ou a lista de medicamentos."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Demasiada informação para o verso de um cartão de carteira. Encurte as notas ou a lista de medicamentos."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "För mycket information för baksidan av ett kort i plånboksformat. Korta ned anteckningarna eller läkemedelslistan."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cüzdan boyutunda bir kartın arka yüzüne sığmayacak kadar fazla bilgi var. Notları veya ilaç listesini kısaltın."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "内容太多，钱包大小的卡片背面放不下。请缩短备注或药物列表。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "內容太多，皮夾大小的卡片背面放不下。請縮短備註或藥物清單。"
+          }
+        }
+      }
+    },
+    "Too much for the front of a wallet card. Shorten the allergy or condition list.": {
+      "comment": "No printable card was made: the front (numbers, blood type, allergies, conditions) is too full",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "المعلومات أكثر مما يتسع له الوجه الأمامي لبطاقة بحجم المحفظة. اختصر قائمة الحساسية أو قائمة الحالات الطبية."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der er for meget til forsiden af et kort i kreditkortstørrelse. Gør allergi- eller sygdomslisten kortere."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zu viel Inhalt für die Vorderseite einer Karte im Scheckkartenformat. Kürze die Liste der Allergien oder Erkrankungen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Demasiado contenido para el anverso de una tarjeta de bolsillo. Acorta la lista de alergias o de afecciones."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tietoja on liikaa lompakkokortin etupuolelle. Lyhennä allergia- tai sairausluetteloa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Trop d’informations pour le recto d’une carte au format portefeuille. Raccourcissez la liste des allergies ou des problèmes de santé."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "יש יותר מדי מידע לצד הקדמי של כרטיס בגודל ארנק. יש לקצר את רשימת האלרגיות או את רשימת המצבים הרפואיים."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "बटुए के साइज़ के कार्ड के आगे वाले हिस्से के लिए जानकारी बहुत ज़्यादा है। एलर्जी या चिकित्सीय स्थितियों की सूची छोटी करें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Troppi dati per il fronte di una scheda tascabile. Accorcia l'elenco delle allergie o delle condizioni mediche."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "情報が多すぎて財布サイズのカードの表面に収まりません。アレルギーか持病の一覧を短くしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "지갑 크기 카드 앞면에 담기에는 내용이 너무 많습니다. 알레르기 또는 질환 목록을 줄여 주세요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "For mye innhold til forsiden av et kort i lommebokformat. Kort ned allergi- eller sykdomslisten."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Te veel voor de voorkant van een kaart in pasjesformaat. Maak de allergie- of aandoeningenlijst korter."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Za dużo danych jak na przód karty do portfela. Skróć listę alergii lub schorzeń."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Informação demais para a frente de um cartão tamanho carteira. Encurte a lista de alergias ou de condições médicas."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Demasiada informação para a frente de um cartão de carteira. Encurte a lista de alergias ou de condições médicas."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "För mycket information för framsidan av ett kort i plånboksformat. Korta ned allergi- eller sjukdomslistan."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cüzdan boyutunda bir kartın ön yüzüne sığmayacak kadar fazla bilgi var. Alerji veya tıbbi durum listesini kısaltın."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "内容太多，钱包大小的卡片正面放不下。请缩短过敏列表或医疗状况列表。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "內容太多，皮夾大小的卡片正面放不下。請縮短過敏清單或醫療狀況清單。"
           }
         }
       }
@@ -22807,6 +24949,132 @@
         }
       }
     },
+    "Wrong one? Tap the right word.": {
+      "comment": "Label scanner: the medicine found automatically may be wrong",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ليس الدواء الصحيح؟ اضغط على الكلمة الصحيحة."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Forkert medicin? Tryk på det rigtige ord."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Falsch erkannt? Tippe auf das richtige Wort."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "¿No es este? Toca la palabra correcta."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Väärä lääke? Napauta oikeaa sanaa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ce n’est pas le bon ? Touchez le bon mot."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "לא התרופה הנכונה? יש להקיש על המילה הנכונה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ग़लत दवा? सही शब्द पर टैप करें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Non è quello giusto? Tocca la parola corretta."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "違う場合は、正しい単語をタップしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "약 이름이 틀렸나요? 올바른 단어를 탭하세요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Feil medisin? Trykk på riktig ord."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Niet de juiste? Tik op het goede woord."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nie ten lek? Stuknij we właściwe słowo."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Não é esse? Toque na palavra certa."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Não é este? Toque na palavra certa."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fel läkemedel? Tryck på rätt ord."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Yanlış mı? Doğru sözcüğe dokunun."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "不对？请轻点正确的词。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "不對嗎？請點一下正確的字詞。"
+          }
+        }
+      }
+    },
     "Yes, it is": {
       "comment": "Banner button, short",
       "extractionState": "manual",
@@ -23552,13 +25820,13 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "疾病"
+            "value": "医疗状况"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "疾病"
+            "value": "醫療狀況"
           }
         }
       }

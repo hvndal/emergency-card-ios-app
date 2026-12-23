@@ -1,31 +1,56 @@
 import Foundation
 
+/// One sentence to read aloud, and the language whose voice should say it.
+public struct SpokenLine: Sendable, Equatable {
+    public let text: String
+    public let language: String
+}
+
 /// The sentences read aloud to a stranger. Only curated glossary phrases and what the owner typed:
 /// nothing is generated.
 public enum SpokenCard {
-    public static func sentences(for input: CardInput, language: String, glossary: GlossaryStore) -> [String] {
+    public static func lines(for input: CardInput, language: String, glossary: GlossaryStore) -> [SpokenLine] {
         func phrase(_ id: String) -> String? { glossary.term(.phrase, id: id, language: language)?.text }
         func label(_ id: String) -> String? { glossary.ui(id, language: language)?.text }
         func terms(_ section: GlossaryStore.Section, _ ids: [String]) -> [String] {
-            ids.compactMap { glossary.term(section, id: $0, language: language)?.text }
+            ids.compactMap { glossary.cardText(section, id: $0, language: language) }
         }
-        var out: [String] = []
+        var out: [SpokenLine] = []
+        func say(_ lead: String?, _ values: [String]) {
+            guard let lead, !values.isEmpty else { return }
+            out.append(SpokenLine(text: "\(lead): \(values.joined(separator: ", "))", language: language))
+        }
 
-        let allergies = terms(.allergy, input.allergyIDs) + input.customAllergies
-        if !allergies.isEmpty, let lead = phrase("severe_allergy") {
-            out.append("\(lead): \(allergies.joined(separator: ", "))")
+        say(phrase("severe_allergy"), terms(.allergy, input.allergyIDs) + input.customAllergies)
+        say(label("blood_type"), [input.bloodType].compactMap { $0 }.filter { !$0.isEmpty }.map(spokenBloodType))
+        say(label("conditions"), terms(.condition, input.conditionIDs) + input.customConditions)
+        say(label("medications"), input.medications.map(\.displayName))
+
+        let notes = input.notes?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        if !notes.isEmpty, let lead = label("notes") {
+            if let translated = input.confirmedNoteTranslation, !translated.isEmpty,
+               input.confirmedNoteTranslationLanguage == language {
+                say(lead, [translated])
+            } else if base(input.homeLanguage) == base(language) {
+                say(lead, [notes])
+            } else {
+                // Typed in the owner's language, so it is read with that voice.
+                out.append(SpokenLine(text: lead, language: language))
+                out.append(SpokenLine(text: notes, language: input.homeLanguage))
+            }
         }
-        if let blood = input.bloodType, !blood.isEmpty, let lead = label("blood_type") {
-            out.append("\(lead): \(spokenBloodType(blood))")
-        }
-        let conditions = terms(.condition, input.conditionIDs) + input.customConditions
-        if !conditions.isEmpty, let lead = label("conditions") {
-            out.append("\(lead): \(conditions.joined(separator: ", "))")
-        }
-        if let phone = input.contactPhone, !phone.isEmpty, let lead = phrase("call_contact") {
-            out.append("\(lead): \([input.contactName, spokenDigits(phone)].compactMap { $0 }.joined(separator: ", "))")
+
+        let name = input.contactName?.trimmingCharacters(in: .whitespaces) ?? ""
+        if let phone = input.contactPhone, !phone.isEmpty {
+            say(phrase("call_contact"), [name, spokenDigits(phone)].filter { !$0.isEmpty })
+        } else if !name.isEmpty {
+            say(label("emergency_contact"), [name])
         }
         return out
+    }
+
+    private static func base(_ code: String) -> String {
+        code.replacingOccurrences(of: "_", with: "-").lowercased().split(separator: "-").first.map(String.init) ?? code
     }
 
     /// BCP-47 code of a system voice for a glossary or locale code.
@@ -48,7 +73,7 @@ public enum SpokenCard {
 
     /// Digit by digit, so "7700" is not read as "seven thousand seven hundred".
     public static func spokenDigits(_ phone: String) -> String {
-        phone.filter { $0.isNumber || $0 == "+" }.map(String.init).joined(separator: " ")
+        PhoneNumber.dialable(phone).map(String.init).joined(separator: " ")
     }
 
     /// A true minus sign is read as "minus"; a hyphen often is not read at all.

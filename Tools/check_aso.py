@@ -2,7 +2,7 @@
 """Checks aso_metadata/<locale>/ (fastlane deliver layout) and Design/store/copy/<locale>.json
 against App Store Connect limits and App Review rules 2.3.x. Exit 1 on any error.
 Usage: python3 -I Tools/check_aso.py [locale ...]"""
-import json, pathlib, re, sys, unicodedata
+import json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 META = ROOT / "aso_metadata"
@@ -26,10 +26,6 @@ TRADEMARKS = ["apple", "iphone", "ipad", "ios", "watchos", "siri", "medicalert",
 
 def words(text):
     return [w for w in re.split(r"[\s,;:|·\-–—/&+.()!?'’\"“”「」『』（）、。：！？]+", text.casefold()) if w]
-
-
-def latin(text):
-    return all(unicodedata.name(c, "").startswith("LATIN") for c in text if c.isalpha())
 
 
 def check_listing(locale):
@@ -73,8 +69,16 @@ def check_listing(locale):
         for mark in TRADEMARKS:
             if mark in words(keywords):
                 errors.append(f"keywords: trademark '{mark}'")
-        if not latin(keywords) and len(keywords.encode()) > 100:
-            warnings.append(f"keywords: {len(keywords.encode())} bytes; if App Store Connect refuses, trim to 100 bytes")
+        if len(keywords.encode()) > 100:
+            # Apple's reference page says 100 bytes; its other pages say 100 characters. Offer a safe version.
+            fit, used = [], 0
+            for term in terms:
+                size = len(term.encode()) + (1 if fit else 0)
+                if used + size <= 100:
+                    fit.append(term)
+                    used += size
+            warnings.append(f"keywords: {len(keywords.encode())} bytes; if App Store Connect refuses them, "
+                            f"paste: {','.join(fit)}")
     title_words = words(text["name"]) + words(text["subtitle"])
     for w in sorted({w for w in title_words if title_words.count(w) > 1 and len(w) > 2}):
         warnings.append(f"name/subtitle repeat '{w}'")

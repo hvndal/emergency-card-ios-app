@@ -20,12 +20,15 @@ struct LockScreenCanvasView: View {
 
         ZStack(alignment: .topLeading) {
             colors.background
-            // Full size if the vital blocks fit, otherwise one or two steps smaller. The planner then
-            // drops the less vital blocks that still don't fit.
+            // Up to two steps smaller to keep conditions and the contact; if that isn't enough, the largest
+            // size the vital blocks allow. The planner then drops what still doesn't fit.
             ViewThatFits(in: .vertical) {
-                blocks(1, primary, secondary)
-                blocks(0.86, primary, secondary)
-                blocks(0.72, primary, secondary)
+                blocks(1, primary, secondary, keeping: .important)
+                blocks(0.86, primary, secondary, keeping: .important)
+                blocks(0.72, primary, secondary, keeping: .important)
+                blocks(1, primary, secondary, keeping: .critical)
+                blocks(0.86, primary, secondary, keeping: .critical)
+                blocks(0.72, primary, secondary, keeping: .critical)
             }
             .environment(\.layoutDirection, primary.layoutDirection)
             .frame(width: zone.content.width, height: zone.content.height, alignment: .topLeading)
@@ -38,9 +41,10 @@ struct LockScreenCanvasView: View {
         .dynamicTypeSize(.large)
     }
 
-    private func blocks(_ s: CGFloat, _ primary: ScriptStyle, _ secondary: ScriptStyle?) -> some View {
+    private func blocks(_ s: CGFloat, _ primary: ScriptStyle, _ secondary: ScriptStyle?,
+                        keeping: BlockTier) -> some View {
         let colors = theme.colors
-        return PlannedStack(gap: DesignTokens.Space.x2 * s, recorder: recorder, onPlan: onPlan) {
+        return PlannedStack(gap: DesignTokens.Space.x2 * s, mustKeep: keeping, recorder: recorder, onPlan: onPlan) {
             if !content.numbers.isEmpty {
                 NumbersBlock(chips: content.numbers, primary: primary, secondary: secondary, scale: s)
                     .cardBlock(.numbers)
@@ -91,14 +95,13 @@ struct LockScreenCanvasView: View {
                 }
                 .cardBlock(.medications)
             }
-            if let phone = content.contactPhone {
+            if content.contactName != nil || content.contactPhone != nil {
                 HStack(alignment: .bottom, spacing: DesignTokens.Space.x2) {
                     VStack(alignment: .leading, spacing: DesignTokens.Space.half) {
                         SectionLabel(text: content.contactHeader, primary: primary, secondary: secondary)
-                        Text(BidiText.isolateLTR([content.contactName, phone].compactMap { $0 }.joined(separator: "  ·  ")))
+                        ContactLine(name: content.contactName, phone: content.contactPhone)
                             .font(DesignTokens.Typeface.ui(21 * s, weight: .semibold))
                             .foregroundStyle(colors.ink)
-                            .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     // Fallback spot when there is no blood type to sit beside.
                     if content.bloodType == nil { FaceBadge(face: face, size: 76 * s) }
@@ -111,13 +114,13 @@ struct LockScreenCanvasView: View {
                     Text(notes.primary)
                         .font(DesignTokens.Typeface.script(max(12, 15 * s), weight: .medium))
                         .foregroundStyle(colors.ink)
-                        .lineLimit(4)
+                        .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, alignment: .leading)
                     if let original = notes.secondary {
                         Text(original)
                             .font(DesignTokens.Typeface.ui(12, weight: .medium))
                             .foregroundStyle(colors.inkSecondary)
-                            .lineLimit(3)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                     if let marker = content.notesTranslationMarker {
                         Text(marker)

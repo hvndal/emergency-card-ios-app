@@ -65,6 +65,8 @@ targets:
           - HankenGrotesk-Bold.ttf
         # Permission prompts. Keep identical to Tools/i18n/strings.py, which translates them.
         NSHealthShareUsageDescription: "Fill in your blood type from Apple Health when you ask. Read only, and it stays on your iPhone."
+        # App Store Connect expects this for any HealthKit app, even a read-only one.
+        NSHealthUpdateUsageDescription: "Emergency Card never writes to Apple Health."
         NSCameraUsageDescription: "Read a medicine's name from its label. Pictures are processed on your iPhone and not saved."
         NFCReaderUsageDescription: "Write your emergency details onto an NFC tag you hold to your iPhone."
         NSPhotoLibraryAddUsageDescription: "Save your lock-screen card and QR image to Photos."

@@ -103,6 +103,146 @@ public struct INNIndex: Sendable {
         return nil
     }
 
+    /// What to save when the owner picks `entry` for the text they typed or a scanned line. The generic name
+    /// is only attached when nothing in the text hints at another ingredient: "Tylenol 3", "Tylenol PM" or
+    /// "Advil Cold & Sinus" are saved exactly as written, without one.
+    public func resolve(_ entry: DrugEntry, for text: String) -> (name: String, inn: String?) {
+        let typed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        let brand = Self.normalize(entry.brand)
+        let letters = Self.normalize(typed)
+        // Still typing the name ("Lo" picked as Lomotil): keep the full brand name.
+        if typed.isEmpty || (!letters.isEmpty && letters != brand && brand.hasPrefix(letters)
+                             && !typed.contains(where: \.isNumber)) {
+            return (entry.brand, entry.displayName)
+        }
+        return (typed, Self.onlyDose(besides: entry, in: typed) ? entry.displayName : nil)
+    }
+
+    private static let massUnits: Set<String> = ["mg", "mcg", "µg", "μg", "ug", "g", "iu", "ui", "unit", "units",
+                                                 "u", "mmol", "meq", "%"]
+    private static let volumeUnits: Set<String> = ["ml", "l"]
+    private static let timeUnits: Set<String> = ["h", "hr", "hrs", "hour", "hours"]
+    private static let units = massUnits.union(volumeUnits).union(timeUnits).union(["x"])
+    /// How a medicine is packed: a number before one of these counts items and is not a strength.
+    private static let packWords: Set<String> = [
+        "tablet", "tablets", "tab", "tabs", "capsule", "capsules", "cap", "caps", "caplet", "caplets", "softgel",
+        "softgels", "gelcaps", "gels", "liquigels", "pill", "pills", "pen",
+    ]
+    /// Words that say how much, how it is released or how it is held, not what is inside.
+    private static let neutralWords: Set<String> = packWords.union([
+        "liqui", "film", "coated", "oral", "daily", "once", "twice", "weekly", "morning", "xr", "xl", "sr", "er",
+        "cr", "la", "mr", "ec", "odt", "jr", "junior", "kwikpen", "flexpen", "flextouch", "solostar", "penfill",
+        "inhaler", "evohaler", "accuhaler", "diskus", "turbuhaler", "respimat",
+    ])
+
+    private static func words(of text: String) -> [(word: String, isNumber: Bool)] {
+        var out: [(word: String, isNumber: Bool)] = []
+        var current = "", numeric = false
+        func flush() {
+            // "500," in a list is 500.
+            while numeric, let last = current.last, last == "." || last == "," { current.removeLast() }
+            if !current.isEmpty { out.append((current, numeric)); current = "" }
+        }
+        // Width folding: a Japanese or Chinese keyboard's "＋" and "／" mean the same as "+" and "/".
+        for character in text.folding(options: [.diacriticInsensitive, .caseInsensitive, .widthInsensitive],
+                                      locale: nil) {
+            if character.isLetter {
+                if numeric { flush() }
+                numeric = false
+                current.append(character)
+            } else if character.isNumber || (numeric && !current.isEmpty && (character == "." || character == ",")) {
+                if !numeric { flush() }
+                numeric = true
+                current.append(character)
+            } else {
+                flush()
+                if "%/+#&".contains(character) { out.append((String(character), false)) }
+            }
+        }
+        flush()
+        return out
+    }
+
+    /// True when the words around the brand can only be a dose, a pack size or a description. A single-ingredient
+    /// medicine gets one strength: a second one ("300/30", "500 mg 30 mg") means something else is in it.
+    private static func onlyDose(besides entry: DrugEntry, in text: String) -> Bool {
+        var rest = words(of: text)
+        let brand = normalize(entry.brand)
+        // Cut out the brand itself: the first run of words that spells it.
+        var span: Range<Int>?
+        for start in rest.indices where span == nil {
+            var joined = "", end = start
+            while end < rest.count, !rest[end].isNumber, joined.count < brand.count {
+                joined += rest[end].word
+                end += 1
+                if joined == brand { span = start..<end; break }
+            }
+        }
+        guard let span else { return false }
+        rest.removeSubrange(span)
+        let afterBrand = span.lowerBound
+
+        let ingredients = Set((tokens(entry.inn) + tokens(entry.alt ?? "")))
+        let insulin = ingredients.contains("insulin")
+        let severalStrengths = entry.combo || insulin
+        var strengths = 0
+        var index = 0
+        func word(_ i: Int) -> String? { i < rest.count && !rest[i].isNumber ? rest[i].word : nil }
+        func isNumber(_ i: Int) -> Bool { i < rest.count && rest[i].isNumber }
+        while index < rest.count {
+            let item = rest[index]
+            if item.isNumber {
+                guard let value = Double(item.word.replacingOccurrences(of: ",", with: ".")) else { return false }
+                let following = word(index + 1)
+                // 1 to 4 straight after the name marks codeine versions ("Tylenol 3"), unless it has a unit.
+                if index == afterBrand, value < 5, !massUnits.contains(following ?? ""),
+                   !volumeUnits.contains(following ?? ""), !(severalStrengths && following == "/") {
+                    return false
+                }
+                if let following, massUnits.contains(following) {
+                    strengths += 1
+                    index += 2
+                } else if let following, volumeUnits.contains(following) || timeUnits.contains(following)
+                            || packWords.contains(following) {
+                    index += 2                       // a volume, "8 hour" or "100 tablets"
+                } else if following == "x" {
+                    index += 1                       // "2 x daily": a count
+                } else if index > 0, word(index - 1) == "x" {
+                    index += 1                       // "x 30": a pack size
+                } else {
+                    // On its own, a strength without its unit. 1 to 4 are never one.
+                    guard following == "/" || value >= 5 else { return false }
+                    strengths += 1
+                    index += 1
+                }
+            } else if item.word == "/" {
+                if let unit = word(index + 1), volumeUnits.contains(unit) || timeUnits.contains(unit) {
+                    index += 2                       // "mcg/h"
+                } else if isNumber(index + 1), let unit = word(index + 2),
+                          volumeUnits.contains(unit) || timeUnits.contains(unit) {
+                    index += 3                       // "mg/5 ml"
+                } else {
+                    // A second strength ("875/125"): only a combination or an insulin mix has one.
+                    guard severalStrengths, isNumber(index + 1) || units.contains(word(index + 1) ?? "") else {
+                        return false
+                    }
+                    index += isNumber(index + 1) ? 2 : 1   // the second figure can be small: "160/4.5"
+                }
+            } else if item.word == "+" {
+                guard entry.combo else { return false }
+                index += 1
+            } else if (item.word == "extra" || item.word == "regular"), word(index + 1) == "strength" {
+                index += 2
+            } else {
+                guard units.contains(item.word) || neutralWords.contains(item.word) || ingredients.contains(item.word)
+                        || (insulin && ["r", "n", "nph", "mix"].contains(item.word))
+                else { return false }
+                index += 1
+            }
+        }
+        return severalStrengths || strengths <= 1
+    }
+
     /// Instant chips while typing: exact hit first, then prefix matches on the brand being typed.
     public func suggestions(for text: String, limit: Int = 3) -> [DrugEntry] {
         guard limit > 0 else { return [] }

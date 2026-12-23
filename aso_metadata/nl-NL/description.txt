@@ -6,7 +6,7 @@ DIT STAAT OP JE KAART
 • Bloedgroep
 • Medische aandoeningen
 • Medicijnen, met stofnaam
-• Noodcontact
+• Noodcontact (ICE)
 • Orgaandonor
 • Opmerkingen voor hulpverleners
 • Alarmnummers voor ambulance, politie en brandweer van het land dat je kiest
@@ -17,7 +17,7 @@ Bewaar de kaart als afbeelding op maat van jouw iPhone en stel die vanuit Foto's
 QR, PASJE EN NFC
 • QR-kaart als afbeelding: elke camera leest de code, zonder app
 • Pdf in pasjesformaat om te printen en in je portemonnee te bewaren
-• Schrijf je gegevens naar een NFC-tag of -armband (je hebt zelf een tag nodig)
+• Zet je gegevens op een NFC-tag of -armband (die koop je los)
 
 OP REIS
 Kies het land waar je heen gaat en de kaart toont de alarmnummers van dat land. Wil je de kaart alleen op reis op je toegangsscherm? De app legt uit hoe je dat instelt met een focus.

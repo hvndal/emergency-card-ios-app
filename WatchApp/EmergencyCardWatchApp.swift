@@ -8,5 +8,6 @@ struct EmergencyCardWatchApp: App {
         WindowGroup {
             WatchCardView(model: model)
         }
+        .backgroundTask(.watchConnectivity) { [model] in await model.receivePending() }
     }
 }

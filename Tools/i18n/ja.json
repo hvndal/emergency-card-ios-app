@@ -2,7 +2,6 @@
   "strings": {
     "Couldn't open your card": "カードを開けませんでした",
     "Unlock your iPhone and open the app again. If this keeps happening, restart your iPhone.": "iPhoneのロックを解除して、もう一度アプリを開いてください。何度も起こる場合は、iPhoneを再起動してください。",
-
     "White": "ホワイト",
     "Black": "ブラック",
     "Pine": "パイングリーン",
@@ -15,7 +14,6 @@
     "contact": "緊急連絡先",
     "notes": "メモ",
     "organ donor": "臓器提供者",
-
     "Hold the top of your iPhone near the tag.": "iPhoneの上部をタグに近づけてください。",
     "Hold just one tag near the phone.": "iPhoneに近づけるタグは1つだけにしてください。",
     "Couldn't connect to the tag.": "タグに接続できませんでした。",
@@ -23,22 +21,21 @@
     "This tag is too small. Use a larger one, such as NTAG216.": "このタグは容量が足りません。NTAG216など、容量の大きいタグを使用してください。",
     "Writing failed. Try again.": "書き込みに失敗しました。もう一度お試しください。",
     "Tag written.": "タグに書き込みました。",
-
     "Is your emergency card still right?": "緊急カードの内容は最新ですか？",
     "It has been six months. Check your allergies, medicines and contact.": "6か月が経ちました。アレルギー、服用中の薬、緊急連絡先を確認してください。",
     "Show emergency card": "緊急カードを表示",
     "Open your emergency card.": "緊急カードを開きます。",
-
     "Camera is off": "カメラがオフです",
     "Allow camera access for Emergency Card in iOS Settings.": "iOSの「設定」で、「緊急カード」にカメラへのアクセスを許可してください。",
     "Scan a label": "ラベルをスキャン",
     "Cancel": "キャンセル",
     "%@ is %@": "%@（一般名：%@）",
     "Add this medicine": "この薬を追加",
+    "Add": "追加",
     "Add as written": "読み取ったまま追加",
     "Point at the medicine's name, or tap a word.": "薬の名前にカメラを向けるか、単語をタップしてください。",
+    "Wrong one? Tap the right word.": "違う場合は、正しい単語をタップしてください。",
     "Check the result with a pharmacist or doctor.": "結果は薬剤師か医師に確認してください。",
-
     "Most useful to a stranger: your allergies and someone to call.": "周りの人が助けるときに一番役立つのは、アレルギーと緊急連絡先の情報です。",
     "This card is for": "このカードの持ち主",
     "Me, Mum, Dad…": "自分、お母さん、お父さん…",
@@ -81,7 +78,6 @@
     "Scan a medicine label": "薬のラベルをスキャン",
     "Medicines": "服用中の薬",
     "Generic names are a draft reference, not medical advice. Check yours with a pharmacist or doctor.": "一般名は参考用の暫定情報であり、医学的な助言ではありません。ご自身の薬は薬剤師か医師に確認してください。",
-
     "Lock screen picture": "ロック画面用の画像",
     "Sized for this iPhone": "このiPhoneに合ったサイズ",
     "Save to Photos": "「写真」に保存",
@@ -104,7 +100,7 @@
     "Too much for a QR code. Shorten the allergy list.": "情報が多すぎてQRコードに収まりません。アレルギーの一覧を短くしてください。",
     "Allow adding to Photos in iOS Settings, then try again.": "iOSの「設定」で「写真」への追加を許可してから、もう一度お試しください。",
     "That didn't work. Try again.": "うまくいきませんでした。もう一度お試しください。",
-
+    "Left off to fit: %@.": "収まらないため、次の項目は省きました：%@。",
     "Emergency Card": "緊急カード",
     "Settings": "設定",
     "Delete this card?": "このカードを削除しますか？",
@@ -116,6 +112,7 @@
     "Cards": "カード",
     "Add a person": "人を追加",
     "Delete this card": "このカードを削除",
+    "Show on widgets and Watch": "ウィジェットとApple Watchに表示",
     "Try it on a lock screen": "ロック画面で確認",
     "Stop": "停止",
     "Read aloud": "読み上げ",
@@ -125,8 +122,8 @@
     "Yes, it is": "はい、最新です",
     "Update it": "更新する",
     "Add an allergy, blood type or contact first.": "先にアレルギー、血液型、緊急連絡先のいずれかを追加してください。",
-    "This iPhone has no voice for that language. Add one in Settings, Accessibility, Spoken Content.": "このiPhoneには、その言語の音声がありません。「設定」＞「アクセシビリティ」＞「読み上げコンテンツ」（iOS 26以降は「リーダーと読み上げ」）で追加してください。",
-
+    "This iPhone has no voice for that language. Add one in Settings, Accessibility, Spoken Content.": "このiPhoneには、その言語の音声がありません。「設定」＞「アクセシビリティ」＞「読み上げコンテンツ」で追加してください。",
+    "This iPhone has no voice for that language. Add one in Settings, Accessibility, Read & Speak.": "このiPhoneには、その言語の音声がありません。「設定」＞「アクセシビリティ」＞「リーダーと読み上げ」で追加してください。",
     "EMERGENCY CARD": "緊急カード",
     "Scan: works offline": "スキャン：オフライン対応",
     "fold": "折り線",
@@ -134,10 +131,10 @@
     "Plain-text medical details. Works offline. No app needed.": "テキスト形式の医療情報。オフライン対応、アプリ不要。",
     "Never add a passport number, home address or insurance ID to a QR code on a locked screen.": "ロック画面に表示するQRコードには、パスポート番号、自宅の住所、保険の番号を絶対に入れないでください。",
     "DRAFT TRANSLATION": "暫定訳",
-
     "This doesn't fit in the safe area. Use the compact clock, show fewer notifications, or shorten the allergy list.": "表示できる領域に収まりません。小さい時計を使うか、通知の数を減らすか、アレルギーの一覧を短くしてください。",
     "Left off the wallpaper to stay clear of the clock and notifications: %@. The QR card carries them too.": "時計や通知と重ならないように、次の項目は壁紙に入れていません：%@。QRカードにはこれらも含まれます。",
     "Some wording is an unreviewed draft translation and is marked on the preview.": "一部の表現は未確認の暫定訳で、プレビューに印が付いています。",
+    "Lock screen preview": "ロック画面のプレビュー",
     "Clock": "時計",
     "Standard clock": "標準の時計",
     "Compact clock": "小さい時計",
@@ -149,7 +146,6 @@
     "Face": "顔のイラスト",
     "Device": "機種",
     "Full screen": "フルスクリーン表示",
-
     "Your card, when you can't talk": "話せないときも、カードが伝えます",
     "Allergies, blood type and who to call, readable on your locked phone.": "アレルギー、血液型、緊急連絡先を、ロックしたままのiPhoneで読めます。",
     "It becomes your lock screen": "カードがロック画面になります",
@@ -159,7 +155,6 @@
     "Skip": "スキップ",
     "Next": "次へ",
     "Leave a review": "レビューを書く",
-
     "Once": "最初に一度だけ",
     "Save your lock screen picture and set it as a new lock screen.": "ロック画面用の画像を保存して、新しいロック画面に設定します。",
     "Open Settings, then Focus, and add a custom Focus called Travel.": "「設定」を開いて「集中モード」をタップし、「旅行」という名前のカスタム集中モードを追加します。",
@@ -167,7 +162,6 @@
     "When you travel": "旅行するとき",
     "Turn on Travel in Control Center. Your card is on the lock screen until you turn it off.": "コントロールセンターで「旅行」をオンにします。オフにするまで、ロック画面にカードが表示されます。",
     "Travel Focus": "旅行用の集中モード",
-
     "Licences": "ライセンス",
     "Contact support": "サポートに問い合わせる",
     "Emergency Card does not collect, send or sell any data. There are no accounts, servers, analytics or ads.": "「緊急カード」は、データの収集、送信、販売を一切行いません。アカウント、サーバ、アクセス解析、広告はありません。",
@@ -179,7 +173,6 @@
     "To delete everything, delete the app.": "すべてを削除するには、アプリを削除してください。",
     "Read it online": "オンラインで読む",
     "Privacy": "プライバシー",
-
     "Show card in widgets and on Apple Watch": "ウィジェットとApple Watchにカードを表示",
     "Widgets can be read while your iPhone is locked. Turning this off deletes the shared summary.": "ウィジェットはiPhoneのロック中でも読めます。オフにすると、共有された要約は削除されます。",
     "Widgets": "ウィジェット",
@@ -192,14 +185,13 @@
     "Important": "重要",
     "Emergency Card is not a medical device and gives no medical advice. Check with a doctor or pharmacist before medical decisions. Emergency numbers, medicine names and translations are drafts: check them.": "「緊急カード」は医療機器ではなく、医学的な助言も行いません。医療に関する判断の前には、医師か薬剤師に相談してください。緊急通報番号、薬の名前、翻訳は暫定的なものです。必ず確認してください。",
     "Show the introduction again": "はじめの説明をもう一度表示",
-
     "Allergies": "アレルギー",
     "Conditions": "持病",
     "Open Emergency Card on your iPhone.": "iPhoneで「緊急カード」を開いてください。",
     "Allergies · %@": "アレルギー · %@",
+    "Allergies: %@": "アレルギー：%@",
     "Emergency card": "緊急カード",
     "Show blood type and allergies.": "血液型とアレルギーを表示します。",
-
     "Open to set up": "開いて設定",
     "None listed": "登録なし",
     "ALLERGIES · %@": "アレルギー · %@",
@@ -207,14 +199,26 @@
     "CALL": "緊急連絡先",
     "No contact": "連絡先未登録",
     "Show allergies, blood type and who to call.": "アレルギー、血液型、緊急連絡先を表示します。",
-    "Open your card from Control Center or the Lock Screen.": "コントロールセンターやロック画面からカードを開けます。"
+    "Open your card from Control Center or the Lock Screen.": "コントロールセンターやロック画面からカードを開けます。",
+    "This name can mean different medicines. Check the ingredient on your pack.": "この名前は、異なる薬を指す場合があります。お手元の薬のパッケージで有効成分を確認してください。",
+    "Restricted in some countries. Check the rules before you travel.": "一部の国では規制されています。渡航前に規則を確認してください。",
+    "Not on the wallpaper or the QR card: %@. Shorten these to fit.": "次の項目は壁紙にもQRカードにも入っていません：%@。収まるように短くしてください。",
+    "This doesn't fit in the safe area. Use the compact clock or shorten the allergy list.": "表示できる領域に収まりません。小さい時計を使うか、アレルギーの一覧を短くしてください。",
+    "Shortened to fit: %@.": "収まるように、次の項目は短くしました：%@。",
+    "Not all in the QR code, but printed on the card: %@.": "次の項目はQRコードにすべては入っていませんが、カードには印刷されています：%@。",
+    "The details are too long for a QR code, so the printed card has none.": "情報が長すぎてQRコードに収まらないため、印刷用カードにはQRコードがありません。",
+    "Too much for the front of a wallet card. Shorten the allergy or condition list.": "情報が多すぎて財布サイズのカードの表面に収まりません。アレルギーか持病の一覧を短くしてください。",
+    "Too much for the back of a wallet card. Shorten the notes or medicine list.": "情報が多すぎて財布サイズのカードの裏面に収まりません。メモか服用中の薬の一覧を短くしてください。",
+    "Its details are removed from this iPhone, and widgets and Apple Watch will show %@ instead. This can't be undone.": "カードの情報はこのiPhoneから削除され、ウィジェットとApple Watchには代わりに「%@」が表示されます。この操作は取り消せません。",
+    "Cards are kept only on this iPhone and left out of backups. A new or restored iPhone starts empty.": "カードはこのiPhoneにのみ保存され、バックアップには含まれません。新しいiPhoneや復元したiPhoneには、カードがない状態から始まります。"
   },
   "infoPlist": {
     "CFBundleDisplayName": "緊急カード",
     "NSHealthShareUsageDescription": "ご自身で操作したときに、「ヘルスケア」から血液型を読み取って入力します。読み取り専用で、データはiPhone内にとどまります。",
     "NSCameraUsageDescription": "ラベルから薬の名前を読み取ります。画像はiPhone上で処理され、保存されません。",
     "NFCReaderUsageDescription": "iPhoneにかざしたNFCタグに、緊急時の情報を書き込みます。",
-    "NSPhotoLibraryAddUsageDescription": "ロック画面用のカードとQRコードの画像を「写真」に保存します。"
+    "NSPhotoLibraryAddUsageDescription": "ロック画面用のカードとQRコードの画像を「写真」に保存します。",
+    "NSHealthUpdateUsageDescription": "「緊急カード」が「ヘルスケア」にデータを書き込むことはありません。"
   },
   "allergies": {
     "penicillin": "ペニシリン",

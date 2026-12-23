@@ -1,1 +1,1 @@
-SOS,ICE,Notfall,Notfallausweis,Blutgruppe,Allergiepass,Notfallkontakt,Reise,Widget,NFC,QR-Code,Kind
+SOS,ICE,Notfall,Notfallausweis,Blutgruppe,Allergiepass,Kontakt,Medikamente,Widget,NFC,Reise,Kind

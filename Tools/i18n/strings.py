@@ -36,6 +36,22 @@ STRINGS = {
         "Warning under a suggested medicine whose brand name means something else in other countries",
     "Restricted in some countries. Check the rules before you travel.":
         "Warning under a medicine some countries restrict, e.g. codeine or stimulants",
+    "Not on the wallpaper or the QR card: %@. Shorten these to fit.":
+        "After saving or in the preview: these parts of the card are on neither. %@ is a list such as 'Medicines and Notes'",
+    "This doesn't fit in the safe area. Use the compact clock or shorten the allergy list.":
+        "Warning when allergies, blood type and numbers don't fit the lock screen and notifications can't be reduced",
+    "Shortened to fit: %@.": "After saving the QR card or writing a tag: these fields were cut short. %@ is a list, e.g. 'Notes'",
+    "Not all in the QR code, but printed on the card: %@.":
+        "After making the printable card: the small QR code lacks these, the printed text has them. %@ is a list",
+    "The details are too long for a QR code, so the printed card has none.": "After making the printable card",
+    "Too much for the front of a wallet card. Shorten the allergy or condition list.":
+        "No printable card was made: the front (numbers, blood type, allergies, conditions) is too full",
+    "Too much for the back of a wallet card. Shorten the notes or medicine list.":
+        "No printable card was made: the back (medicines, contact, notes, QR code) is too full",
+    "Its details are removed from this iPhone, and widgets and Apple Watch will show %@ instead. This can't be undone.":
+        "Delete confirmation for the card widgets show. %@ is another person's card name, e.g. 'Mum'",
+    "Cards are kept only on this iPhone and left out of backups. A new or restored iPhone starts empty.":
+        "Settings note about where cards are stored",
     # Label scanner
     "Camera is off": "Scanner error title", "Allow camera access for Emergency Card in iOS Settings.": "Scanner error body",
     "Scan a label": "Screen title", "Cancel": "Button, short",
@@ -159,6 +175,7 @@ STRINGS = {
 INFO_PLIST = {
     "CFBundleDisplayName": ("Emergency Card", "Name under the Home Screen icon; keep it under about 14 characters if possible"),
     "NSHealthShareUsageDescription": ("Fill in your blood type from Apple Health when you ask. Read only, and it stays on your iPhone.", "Health permission prompt"),
+    "NSHealthUpdateUsageDescription": ("Emergency Card never writes to Apple Health.", "Health permission prompt for writing; the app never writes"),
     "NSCameraUsageDescription": ("Read a medicine's name from its label. Pictures are processed on your iPhone and not saved.", "Camera permission prompt"),
     "NFCReaderUsageDescription": ("Write your emergency details onto an NFC tag you hold to your iPhone.", "NFC permission prompt"),
     "NSPhotoLibraryAddUsageDescription": ("Save your lock-screen card and QR image to Photos.", "Photos permission prompt"),

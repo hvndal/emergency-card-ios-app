@@ -4,6 +4,8 @@ import EmergencyCore
 /// Live preview with the safe-zone simulator. Theme and picture choices are saved on the card.
 struct LockScreenSimulatorView: View {
     let input: CardInput
+    /// What the QR card would hold, so the warnings only promise what it really carries.
+    let code: QRPayloadBuilder.Result?
     @Binding var theme: CardThemeID
     @Binding var face: CardFace
 
@@ -29,7 +31,8 @@ struct LockScreenSimulatorView: View {
     private var profile: LockScreenProfile { chosenDevice ?? .thisDevice }
 
     private var zone: SafeZone {
-        SafeZone.make(profile: profile, clock: clock, notifications: notifications, widgetRow: widgetRow)
+        SafeZone.make(profile: profile, clock: clock,
+                      notifications: LockScreenChoices.effectiveNotifications(notifications), widgetRow: widgetRow)
     }
 
     var body: some View {
@@ -43,6 +46,7 @@ struct LockScreenSimulatorView: View {
         }
         .navigationTitle("Lock screen preview")
         .navigationBarTitleDisplayMode(.inline)
+        .onAppear { notifications = LockScreenChoices.effectiveNotifications(notifications) }
         .sensoryFeedback(DesignTokens.Haptic.themeSwitch.feedback, trigger: theme)
         .sensoryFeedback(.selection, trigger: clock)
         .sensoryFeedback(.selection, trigger: notifications)
@@ -84,13 +88,16 @@ struct LockScreenSimulatorView: View {
         if let plan {
             VStack(alignment: .leading, spacing: DesignTokens.Space.x1) {
                 if plan.overflows {
-                    Label("This doesn't fit in the safe area. Use the compact clock, show fewer notifications, or shorten the allergy list.",
-                          systemImage: "exclamationmark.triangle.fill")
-                        .foregroundStyle(.red)
-                } else if !plan.dropped.isEmpty {
-                    Label("Left off the wallpaper to stay clear of the clock and notifications: \(plan.dropped.map(\.displayName).formatted(.list(type: .and))). The QR card carries them too.",
-                          systemImage: "info.circle")
-                        .foregroundStyle(.secondary)
+                    Label { Text(LockScreenChoices.overflowMessage(notifications: notifications)) } icon: {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                    }
+                    .foregroundStyle(.red)
+                } else if let code {
+                    let lines = plan.leftOffMessages(code: code)
+                    ForEach(lines.indices, id: \.self) { index in
+                        Label { Text(lines[index]) } icon: { Image(systemName: "info.circle") }
+                            .foregroundStyle(.secondary)
+                    }
                 }
                 if content?.usesDraftText == true {
                     Label("Some wording is an unreviewed draft translation and is marked on the preview.",
@@ -117,7 +124,7 @@ struct LockScreenSimulatorView: View {
             }
             .pickerStyle(.segmented)
 
-            Stepper("Notifications: \(notifications)", value: $notifications, in: 0...4)
+            Stepper("Notifications: \(notifications)", value: $notifications, in: LockScreenChoices.notificationRange)
             Toggle("Widget row", isOn: $widgetRow)
             Toggle("Show lock-screen UI", isOn: $showSystemUI)
             Toggle("Show safe zones", isOn: $showZones)
@@ -179,7 +186,9 @@ struct LockScreenFullScreenView: View {
     var body: some View {
         GeometryReader { geo in
             let device = LockScreenProfile(id: "this", name: "This iPhone", width: geo.size.width, height: geo.size.height)
-            let zone = SafeZone.make(profile: device, clock: clock, notifications: notifications, widgetRow: widgetRow)
+            let zone = SafeZone.make(profile: device, clock: clock,
+                                     notifications: LockScreenChoices.effectiveNotifications(notifications),
+                                     widgetRow: widgetRow)
             ZStack(alignment: .topLeading) {
                 LockScreenCanvasView(content: content, theme: theme, zone: zone, face: face, showsDraftMarkers: true)
                 if showSystemUI {

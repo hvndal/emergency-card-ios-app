@@ -2,7 +2,6 @@
   "strings": {
     "Couldn't open your card": "카드를 열 수 없습니다",
     "Unlock your iPhone and open the app again. If this keeps happening, restart your iPhone.": "iPhone의 잠금을 해제하고 앱을 다시 여세요. 문제가 계속되면 iPhone을 재시동하세요.",
-
     "White": "화이트",
     "Black": "블랙",
     "Pine": "파인 그린",
@@ -15,7 +14,6 @@
     "contact": "비상 연락처",
     "notes": "메모",
     "organ donor": "장기 기증자",
-
     "Hold the top of your iPhone near the tag.": "iPhone 상단을 태그에 가까이 대세요.",
     "Hold just one tag near the phone.": "태그는 한 번에 하나만 휴대폰에 가까이 대세요.",
     "Couldn't connect to the tag.": "태그에 연결할 수 없습니다.",
@@ -23,22 +21,21 @@
     "This tag is too small. Use a larger one, such as NTAG216.": "태그의 저장 공간이 부족합니다. NTAG216처럼 용량이 더 큰 태그를 사용하세요.",
     "Writing failed. Try again.": "태그에 쓰지 못했습니다. 다시 시도하세요.",
     "Tag written.": "태그 쓰기를 완료했습니다.",
-
     "Is your emergency card still right?": "응급 카드의 내용이 아직 정확한가요?",
     "It has been six months. Check your allergies, medicines and contact.": "6개월이 지났습니다. 알레르기, 복용 약물, 비상 연락처를 확인하세요.",
     "Show emergency card": "응급 카드 보기",
     "Open your emergency card.": "응급 카드를 엽니다.",
-
     "Camera is off": "카메라가 꺼져 있습니다",
     "Allow camera access for Emergency Card in iOS Settings.": "설정 앱에서 응급 카드의 카메라 접근을 허용하세요.",
     "Scan a label": "라벨 스캔",
     "Cancel": "취소",
     "%@ is %@": "%@의 성분명: %@",
     "Add this medicine": "이 약 추가",
+    "Add": "추가",
     "Add as written": "적힌 그대로 추가",
     "Point at the medicine's name, or tap a word.": "약 이름을 카메라로 비추거나 단어를 탭하세요.",
+    "Wrong one? Tap the right word.": "약 이름이 틀렸나요? 올바른 단어를 탭하세요.",
     "Check the result with a pharmacist or doctor.": "인식 결과는 약사나 의사에게 확인하세요.",
-
     "Most useful to a stranger: your allergies and someone to call.": "처음 보는 사람에게 가장 도움이 되는 정보는 알레르기와 연락할 사람입니다.",
     "This card is for": "누구의 카드인가요?",
     "Me, Mum, Dad…": "나, 엄마, 아빠…",
@@ -81,7 +78,6 @@
     "Scan a medicine label": "약 라벨 스캔",
     "Medicines": "복용 약물",
     "Generic names are a draft reference, not medical advice. Check yours with a pharmacist or doctor.": "성분명은 검토 전 참고 자료이며 의학적 조언이 아닙니다. 복용 중인 약의 성분명은 약사나 의사에게 확인하세요.",
-
     "Lock screen picture": "잠금 화면 이미지",
     "Sized for this iPhone": "이 iPhone 화면에 맞춘 크기",
     "Save to Photos": "사진 앱에 저장",
@@ -104,7 +100,7 @@
     "Too much for a QR code. Shorten the allergy list.": "QR 코드에 담기에는 내용이 너무 많습니다. 알레르기 목록을 줄여 주세요.",
     "Allow adding to Photos in iOS Settings, then try again.": "설정 앱에서 사진에 항목을 추가할 수 있도록 허용한 후 다시 시도하세요.",
     "That didn't work. Try again.": "작업을 완료하지 못했습니다. 다시 시도하세요.",
-
+    "Left off to fit: %@.": "공간이 부족해 제외한 항목: %@.",
     "Emergency Card": "응급 카드",
     "Settings": "설정",
     "Delete this card?": "이 카드를 삭제할까요?",
@@ -116,6 +112,7 @@
     "Cards": "카드",
     "Add a person": "사람 추가",
     "Delete this card": "이 카드 삭제",
+    "Show on widgets and Watch": "위젯과 Apple Watch에 표시",
     "Try it on a lock screen": "잠금 화면 미리 보기",
     "Stop": "중지",
     "Read aloud": "읽어 주기",
@@ -125,8 +122,8 @@
     "Yes, it is": "네, 맞습니다",
     "Update it": "수정하기",
     "Add an allergy, blood type or contact first.": "먼저 알레르기, 혈액형 또는 연락처를 추가하세요.",
-    "This iPhone has no voice for that language. Add one in Settings, Accessibility, Spoken Content.": "이 iPhone에는 해당 언어의 음성이 없습니다. 설정 > 손쉬운 사용 > 읽기 및 말하기(iOS 18에서는 ‘콘텐츠 말하기’)에서 음성을 추가하세요.",
-
+    "This iPhone has no voice for that language. Add one in Settings, Accessibility, Spoken Content.": "이 iPhone에는 해당 언어의 음성이 없습니다. 설정 > 손쉬운 사용 > 콘텐츠 말하기에서 음성을 추가하세요.",
+    "This iPhone has no voice for that language. Add one in Settings, Accessibility, Read & Speak.": "이 iPhone에는 해당 언어의 음성이 없습니다. 설정 > 손쉬운 사용 > 읽기 및 말하기에서 음성을 추가하세요.",
     "EMERGENCY CARD": "응급 카드",
     "Scan: works offline": "스캔: 오프라인 가능",
     "fold": "접는 선",
@@ -134,10 +131,10 @@
     "Plain-text medical details. Works offline. No app needed.": "텍스트로 된 의료 정보입니다. 오프라인에서도 읽을 수 있으며 앱이 필요 없습니다.",
     "Never add a passport number, home address or insurance ID to a QR code on a locked screen.": "잠금 화면에 표시되는 QR 코드에는 여권 번호, 집 주소, 보험 번호를 절대 넣지 마세요.",
     "DRAFT TRANSLATION": "번역 초안",
-
     "This doesn't fit in the safe area. Use the compact clock, show fewer notifications, or shorten the allergy list.": "가려지지 않는 영역에 다 들어가지 않습니다. 작은 시계를 사용하거나, 알림 수를 줄이거나, 알레르기 목록을 줄여 주세요.",
     "Left off the wallpaper to stay clear of the clock and notifications: %@. The QR card carries them too.": "시계 및 알림과 겹치지 않도록 배경화면에서 제외한 항목: %@. QR 카드에는 이 항목도 담겨 있습니다.",
     "Some wording is an unreviewed draft translation and is marked on the preview.": "일부 문구는 검토 전 번역 초안이며, 미리보기에 따로 표시됩니다.",
+    "Lock screen preview": "잠금 화면 미리보기",
     "Clock": "시계",
     "Standard clock": "표준 시계",
     "Compact clock": "작은 시계",
@@ -149,7 +146,6 @@
     "Face": "얼굴",
     "Device": "기기",
     "Full screen": "전체 화면",
-
     "Your card, when you can't talk": "말할 수 없을 때를 위한 내 카드",
     "Allergies, blood type and who to call, readable on your locked phone.": "알레르기, 혈액형, 연락할 사람을 잠긴 휴대폰에서 바로 읽을 수 있습니다.",
     "It becomes your lock screen": "카드가 잠금 화면이 됩니다",
@@ -159,7 +155,6 @@
     "Skip": "건너뛰기",
     "Next": "다음",
     "Leave a review": "리뷰 남기기",
-
     "Once": "처음 한 번",
     "Save your lock screen picture and set it as a new lock screen.": "잠금 화면 이미지를 저장한 다음, 새 잠금 화면으로 설정하세요.",
     "Open Settings, then Focus, and add a custom Focus called Travel.": "설정 앱에서 ‘집중 모드’를 열고 ‘여행’이라는 사용자 설정 집중 모드를 추가하세요.",
@@ -167,7 +162,6 @@
     "When you travel": "여행할 때",
     "Turn on Travel in Control Center. Your card is on the lock screen until you turn it off.": "제어 센터에서 ‘여행’을 켜세요. 끄기 전까지 잠금 화면에 카드가 표시됩니다.",
     "Travel Focus": "여행 집중 모드",
-
     "Licences": "라이선스",
     "Contact support": "지원팀에 문의하기",
     "Emergency Card does not collect, send or sell any data. There are no accounts, servers, analytics or ads.": "응급 카드는 어떤 데이터도 수집, 전송 또는 판매하지 않습니다. 계정, 서버, 분석 도구, 광고가 없습니다.",
@@ -179,7 +173,6 @@
     "To delete everything, delete the app.": "모든 데이터를 삭제하려면 앱을 삭제하세요.",
     "Read it online": "온라인에서 읽기",
     "Privacy": "개인정보 보호",
-
     "Show card in widgets and on Apple Watch": "위젯과 Apple Watch에 카드 표시",
     "Widgets can be read while your iPhone is locked. Turning this off deletes the shared summary.": "iPhone이 잠겨 있어도 위젯은 읽을 수 있습니다. 이 옵션을 끄면 공유 저장 공간의 요약이 삭제됩니다.",
     "Widgets": "위젯",
@@ -192,14 +185,13 @@
     "Important": "중요",
     "Emergency Card is not a medical device and gives no medical advice. Check with a doctor or pharmacist before medical decisions. Emergency numbers, medicine names and translations are drafts: check them.": "응급 카드는 의료기기가 아니며 의학적 조언을 제공하지 않습니다. 의료 관련 결정을 내리기 전에는 의사나 약사에게 확인하세요. 긴급 신고 번호, 약 이름, 번역은 검토 전 초안이므로 반드시 확인하세요.",
     "Show the introduction again": "소개 다시 보기",
-
     "Allergies": "알레르기",
     "Conditions": "질환",
     "Open Emergency Card on your iPhone.": "iPhone에서 응급 카드를 여세요.",
     "Allergies · %@": "알레르기 · %@",
+    "Allergies: %@": "알레르기: %@",
     "Emergency card": "응급 카드",
     "Show blood type and allergies.": "혈액형과 알레르기를 표시합니다.",
-
     "Open to set up": "열어서 설정",
     "None listed": "등록된 알레르기 없음",
     "ALLERGIES · %@": "알레르기 · %@",
@@ -207,14 +199,26 @@
     "CALL": "전화",
     "No contact": "연락처 없음",
     "Show allergies, blood type and who to call.": "알레르기, 혈액형, 연락할 사람을 표시합니다.",
-    "Open your card from Control Center or the Lock Screen.": "제어 센터나 잠금 화면에서 카드를 엽니다."
+    "Open your card from Control Center or the Lock Screen.": "제어 센터나 잠금 화면에서 카드를 엽니다.",
+    "This name can mean different medicines. Check the ingredient on your pack.": "이 이름은 서로 다른 약을 뜻할 수 있습니다. 약 포장에 적힌 성분을 확인하세요.",
+    "Restricted in some countries. Check the rules before you travel.": "일부 국가에서는 제한되는 약입니다. 여행 전에 규정을 확인하세요.",
+    "Not on the wallpaper or the QR card: %@. Shorten these to fit.": "배경화면과 QR 카드 모두에 빠진 항목: %@. 공간에 맞게 내용을 줄여 주세요.",
+    "This doesn't fit in the safe area. Use the compact clock or shorten the allergy list.": "가려지지 않는 영역에 다 들어가지 않습니다. 작은 시계를 사용하거나 알레르기 목록을 줄여 주세요.",
+    "Shortened to fit: %@.": "공간에 맞게 줄인 항목: %@.",
+    "Not all in the QR code, but printed on the card: %@.": "QR 코드에는 다 담기지 않았지만 카드에는 프린트되는 항목: %@.",
+    "The details are too long for a QR code, so the printed card has none.": "세부 정보가 너무 길어 QR 코드에 담을 수 없으므로, 프린트용 카드에는 QR 코드가 없습니다.",
+    "Too much for the front of a wallet card. Shorten the allergy or condition list.": "지갑 크기 카드 앞면에 담기에는 내용이 너무 많습니다. 알레르기 또는 질환 목록을 줄여 주세요.",
+    "Too much for the back of a wallet card. Shorten the notes or medicine list.": "지갑 크기 카드 뒷면에 담기에는 내용이 너무 많습니다. 메모 또는 복용 약물 목록을 줄여 주세요.",
+    "Its details are removed from this iPhone, and widgets and Apple Watch will show %@ instead. This can't be undone.": "카드의 정보가 이 iPhone에서 삭제되며, 위젯과 Apple Watch에는 대신 ‘%@’ 카드가 표시됩니다. 이 동작은 취소할 수 없습니다.",
+    "Cards are kept only on this iPhone and left out of backups. A new or restored iPhone starts empty.": "카드는 이 iPhone에만 저장되며 백업에는 포함되지 않습니다. 새 iPhone이나 복원한 iPhone에는 카드가 없습니다."
   },
   "infoPlist": {
     "CFBundleDisplayName": "응급 카드",
     "NSHealthShareUsageDescription": "요청하면 Apple 건강에서 혈액형을 가져와 입력합니다. 읽기만 하며, 정보는 iPhone에만 남습니다.",
     "NSCameraUsageDescription": "라벨에서 약 이름을 읽기 위해 사용합니다. 사진은 iPhone에서 처리되며 저장되지 않습니다.",
     "NFCReaderUsageDescription": "iPhone에 가까이 댄 NFC 태그에 응급 정보를 기록합니다.",
-    "NSPhotoLibraryAddUsageDescription": "잠금 화면 카드와 QR 이미지를 사진 앱에 저장합니다."
+    "NSPhotoLibraryAddUsageDescription": "잠금 화면 카드와 QR 이미지를 사진 앱에 저장합니다.",
+    "NSHealthUpdateUsageDescription": "응급 카드는 Apple 건강에 어떤 데이터도 기록하지 않습니다."
   },
   "allergies": {
     "penicillin": "페니실린",

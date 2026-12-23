@@ -25,10 +25,12 @@ final class PlanRecorder: Sendable {
 /// exports because it needs no preference keys or second render pass.
 ///
 /// It can't shrink its blocks. The caller offers it at several sizes inside `ViewThatFits`, which asks
-/// for the ideal height: that is what the blocks that are never dropped need. If even the smallest size
-/// is too tall, `overflows` is reported so the UI can say so instead of silently clipping allergies.
+/// for the ideal height: what the blocks up to `mustKeep` need. If even the smallest size is too tall,
+/// `overflows` is reported so the UI can say so instead of silently clipping allergies.
 struct PlannedStack: Layout {
     var gap: CGFloat = 16
+    /// Blocks of this tier and above decide whether this size fits.
+    var mustKeep: BlockTier = .critical
     var recorder: PlanRecorder?
     var onPlan: (@MainActor @Sendable (LayoutPlan) -> Void)?
 
@@ -36,7 +38,7 @@ struct PlannedStack: Layout {
         let width = proposal.width ?? 320
         if let height = proposal.height { return CGSize(width: width, height: height) }
         let heights = subviews
-            .filter { view in view[CardBlockKey.self].map { CardBlock.defaultTier(for: $0) == .critical } ?? false }
+            .filter { view in view[CardBlockKey.self].map { CardBlock.defaultTier(for: $0) <= mustKeep } ?? false }
             .map { $0.sizeThatFits(ProposedViewSize(width: width, height: nil)).height }
         return CGSize(width: width, height: heights.reduce(0, +) + gap * CGFloat(max(0, heights.count - 1)))
     }

@@ -2,7 +2,6 @@
   "strings": {
     "Couldn't open your card": "无法打开你的急救卡",
     "Unlock your iPhone and open the app again. If this keeps happening, restart your iPhone.": "请解锁 iPhone，然后重新打开本 App。如果问题仍然出现，请重新启动 iPhone。",
-
     "White": "白色",
     "Black": "黑色",
     "Pine": "松绿色",
@@ -10,12 +9,11 @@
     "emergency numbers": "紧急电话",
     "allergies": "过敏",
     "blood type": "血型",
-    "conditions": "疾病",
+    "conditions": "医疗状况",
     "medicines": "药物",
     "contact": "紧急联系人",
     "notes": "备注",
     "organ donor": "器官捐献",
-
     "Hold the top of your iPhone near the tag.": "请将 iPhone 顶部靠近标签。",
     "Hold just one tag near the phone.": "请只让一个标签靠近手机。",
     "Couldn't connect to the tag.": "无法连接到标签。",
@@ -23,12 +21,17 @@
     "This tag is too small. Use a larger one, such as NTAG216.": "此标签容量太小。请换用容量更大的标签，例如 NTAG216。",
     "Writing failed. Try again.": "写入失败。请重试。",
     "Tag written.": "标签已写入。",
-
     "Is your emergency card still right?": "你的急救卡信息还准确吗？",
     "It has been six months. Check your allergies, medicines and contact.": "已经过去六个月了。请核对过敏、用药和紧急联系人。",
     "Show emergency card": "显示急救卡",
     "Open your emergency card.": "打开你的急救卡。",
-
+    "Add": "添加",
+    "Allergies: %@": "过敏：%@",
+    "Left off to fit: %@.": "因空间有限，未包含：%@。",
+    "Lock screen preview": "锁屏预览",
+    "Show on widgets and Watch": "在小组件和 Apple Watch 上显示",
+    "This iPhone has no voice for that language. Add one in Settings, Accessibility, Read & Speak.": "此 iPhone 没有该语言的语音。请在“设置”>“辅助功能”>“阅读与朗读”中添加。",
+    "Wrong one? Tap the right word.": "不对？请轻点正确的词。",
     "Camera is off": "相机已关闭",
     "Allow camera access for Emergency Card in iOS Settings.": "请在 iOS“设置”中允许“急救卡”访问相机。",
     "Scan a label": "扫描药品标签",
@@ -38,7 +41,6 @@
     "Add as written": "按原样添加",
     "Point at the medicine's name, or tap a word.": "将相机对准药品名称，或轻点某个词。",
     "Check the result with a pharmacist or doctor.": "请向药师或医生核实结果。",
-
     "Most useful to a stranger: your allergies and someone to call.": "对陌生人最有用的信息：你的过敏情况和一位可以联系的人。",
     "This card is for": "持卡人",
     "Me, Mum, Dad…": "我、妈妈、爸爸……",
@@ -46,7 +48,7 @@
     "Emergency contact": "紧急联系人",
     "Name": "姓名",
     "Phone, with country code": "电话号码（含国家/地区代码）",
-    "Medical conditions": "疾病",
+    "Medical conditions": "医疗状况",
     "Extras": "其他选项",
     "Organ donor": "器官捐献者",
     "Picture": "头像",
@@ -81,7 +83,6 @@
     "Scan a medicine label": "扫描药品标签",
     "Medicines": "药物",
     "Generic names are a draft reference, not medical advice. Check yours with a pharmacist or doctor.": "通用名仅为参考草稿，并非医疗建议。请向药师或医生核实你的药物。",
-
     "Lock screen picture": "锁屏图片",
     "Sized for this iPhone": "按此 iPhone 尺寸生成",
     "Save to Photos": "存储到“照片”",
@@ -104,7 +105,6 @@
     "Too much for a QR code. Shorten the allergy list.": "内容太多，二维码放不下。请缩短过敏列表。",
     "Allow adding to Photos in iOS Settings, then try again.": "请在 iOS“设置”中允许添加到“照片”，然后重试。",
     "That didn't work. Try again.": "操作未成功。请重试。",
-
     "Emergency Card": "急救卡",
     "Settings": "设置",
     "Delete this card?": "要删除此卡吗？",
@@ -125,8 +125,7 @@
     "Yes, it is": "仍然准确",
     "Update it": "更新",
     "Add an allergy, blood type or contact first.": "请先添加过敏、血型或紧急联系人。",
-    "This iPhone has no voice for that language. Add one in Settings, Accessibility, Spoken Content.": "此 iPhone 没有该语言的语音。请在“设置”>“无障碍”（或“辅助功能”）>“阅读与朗读”（或“朗读内容”）中添加。",
-
+    "This iPhone has no voice for that language. Add one in Settings, Accessibility, Spoken Content.": "此 iPhone 没有该语言的语音。请在“设置”>“辅助功能”>“朗读内容”中添加。",
     "EMERGENCY CARD": "急救卡",
     "Scan: works offline": "扫码可离线读取",
     "fold": "对折",
@@ -134,7 +133,6 @@
     "Plain-text medical details. Works offline. No app needed.": "纯文本医疗信息。可离线读取，无需 App。",
     "Never add a passport number, home address or insurance ID to a QR code on a locked screen.": "切勿在锁屏上的二维码中写入护照号码、家庭住址或保险号码。",
     "DRAFT TRANSLATION": "译文草稿",
-
     "This doesn't fit in the safe area. Use the compact clock, show fewer notifications, or shorten the allergy list.": "安全区域放不下这些内容。请改用紧凑时钟、减少显示的通知或缩短过敏列表。",
     "Left off the wallpaper to stay clear of the clock and notifications: %@. The QR card carries them too.": "为避开时钟和通知，墙纸上未显示：%@。二维码卡片中仍包含这些内容。",
     "Some wording is an unreviewed draft translation and is marked on the preview.": "部分文字是未经审核的译文草稿，已在预览中标出。",
@@ -149,7 +147,6 @@
     "Face": "头像",
     "Device": "设备",
     "Full screen": "全屏幕",
-
     "Your card, when you can't talk": "开不了口时，让急救卡替你说话",
     "Allergies, blood type and who to call, readable on your locked phone.": "过敏、血型和紧急联系人，手机锁定时也能看到。",
     "It becomes your lock screen": "让它成为你的锁屏",
@@ -159,7 +156,6 @@
     "Skip": "跳过",
     "Next": "下一步",
     "Leave a review": "撰写评论",
-
     "Once": "只需一次",
     "Save your lock screen picture and set it as a new lock screen.": "存储锁屏图片，并将它设为一个新的锁屏。",
     "Open Settings, then Focus, and add a custom Focus called Travel.": "打开“设置”>“专注模式”，添加一个名为“旅行”的自定义专注模式。",
@@ -167,7 +163,6 @@
     "When you travel": "旅行时",
     "Turn on Travel in Control Center. Your card is on the lock screen until you turn it off.": "在控制中心打开“旅行”专注模式。关闭之前，急救卡会一直显示在锁屏上。",
     "Travel Focus": "旅行专注模式",
-
     "Licences": "开源许可",
     "Contact support": "联系支持",
     "Emergency Card does not collect, send or sell any data. There are no accounts, servers, analytics or ads.": "“急救卡”不收集、发送或出售任何数据。没有账户、服务器、数据分析或广告。",
@@ -179,7 +174,6 @@
     "To delete everything, delete the app.": "删除本 App 即可删除所有内容。",
     "Read it online": "在线阅读",
     "Privacy": "隐私",
-
     "Show card in widgets and on Apple Watch": "在小组件和 Apple Watch 上显示急救卡",
     "Widgets can be read while your iPhone is locked. Turning this off deletes the shared summary.": "iPhone 锁定时也能看到小组件中的内容。关闭此选项会删除共享摘要。",
     "Widgets": "小组件",
@@ -192,14 +186,12 @@
     "Important": "重要提示",
     "Emergency Card is not a medical device and gives no medical advice. Check with a doctor or pharmacist before medical decisions. Emergency numbers, medicine names and translations are drafts: check them.": "“急救卡”不是医疗器械，也不提供医疗建议。做出医疗决定前，请咨询医生或药师。紧急电话、药品名称和译文均为草稿，请自行核实。",
     "Show the introduction again": "再次显示简介",
-
     "Allergies": "过敏",
-    "Conditions": "疾病",
+    "Conditions": "医疗状况",
     "Open Emergency Card on your iPhone.": "请在 iPhone 上打开“急救卡”。",
     "Allergies · %@": "过敏 · %@",
     "Emergency card": "急救卡",
     "Show blood type and allergies.": "显示血型和过敏信息。",
-
     "Open to set up": "打开以设置",
     "None listed": "未填写",
     "ALLERGIES · %@": "过敏 · %@",
@@ -207,14 +199,26 @@
     "CALL": "请致电",
     "No contact": "无联系人",
     "Show allergies, blood type and who to call.": "显示过敏、血型和紧急联系人。",
-    "Open your card from Control Center or the Lock Screen.": "从控制中心或锁屏打开急救卡。"
+    "Open your card from Control Center or the Lock Screen.": "从控制中心或锁屏打开急救卡。",
+    "This name can mean different medicines. Check the ingredient on your pack.": "这个名称可能指不同的药物。请核对药品包装上的成分。",
+    "Restricted in some countries. Check the rules before you travel.": "部分国家/地区对此药有限制。出行前请查询相关规定。",
+    "Not on the wallpaper or the QR card: %@. Shorten these to fit.": "墙纸和二维码卡片上均未包含：%@。请缩短这些内容。",
+    "This doesn't fit in the safe area. Use the compact clock or shorten the allergy list.": "安全区域放不下这些内容。请改用紧凑时钟或缩短过敏列表。",
+    "Shortened to fit: %@.": "因空间有限，已缩短：%@。",
+    "Not all in the QR code, but printed on the card: %@.": "二维码未包含全部内容，但卡片上已印出：%@。",
+    "The details are too long for a QR code, so the printed card has none.": "信息太长，二维码放不下，因此打印卡上没有二维码。",
+    "Too much for the front of a wallet card. Shorten the allergy or condition list.": "内容太多，钱包大小的卡片正面放不下。请缩短过敏列表或医疗状况列表。",
+    "Too much for the back of a wallet card. Shorten the notes or medicine list.": "内容太多，钱包大小的卡片背面放不下。请缩短备注或药物列表。",
+    "Its details are removed from this iPhone, and widgets and Apple Watch will show %@ instead. This can't be undone.": "卡中的信息将从此 iPhone 中移除，小组件和 Apple Watch 将改为显示“%@”。此操作无法撤销。",
+    "Cards are kept only on this iPhone and left out of backups. A new or restored iPhone starts empty.": "卡片仅存储在此 iPhone 上，不会包含在备份中。新 iPhone 或恢复后的 iPhone 上不会有任何卡片。"
   },
   "infoPlist": {
     "CFBundleDisplayName": "急救卡",
     "NSHealthShareUsageDescription": "应你的要求从“健康” App 填入血型。仅读取，且数据只保留在你的 iPhone 上。",
     "NSCameraUsageDescription": "用于读取药品标签上的药品名称。图片仅在你的 iPhone 上处理，不会存储。",
     "NFCReaderUsageDescription": "用于将你的紧急信息写入你贴近 iPhone 的 NFC 标签。",
-    "NSPhotoLibraryAddUsageDescription": "用于将锁屏卡片和二维码图片存储到“照片”。"
+    "NSPhotoLibraryAddUsageDescription": "用于将锁屏卡片和二维码图片存储到“照片”。",
+    "NSHealthUpdateUsageDescription": "“急救卡”绝不会向“健康” App 写入数据。"
   },
   "allergies": {
     "penicillin": "青霉素",
@@ -239,7 +243,7 @@
     "fish": "鱼类",
     "shellfish": "甲壳类和贝类",
     "sesame": "芝麻",
-    "mustard": "芥末",
+    "mustard": "芥末（芥菜籽）",
     "celery": "芹菜",
     "lupin": "羽扇豆",
     "sulfites": "亚硫酸盐",
@@ -261,7 +265,7 @@
     "copd": "慢阻肺（COPD）",
     "pacemaker": "心脏起搏器",
     "icd": "植入式除颤器（ICD）",
-    "anticoagulant": "正在服用抗凝药",
+    "anticoagulant": "正在使用抗凝药",
     "hemophilia": "血友病",
     "von_willebrand": "血管性血友病",
     "sickle_cell": "镰状细胞病",

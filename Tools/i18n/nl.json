@@ -25,6 +25,13 @@
     "It has been six months. Check your allergies, medicines and contact.": "Er zijn zes maanden voorbij. Controleer je allergieën, medicijnen en noodcontact.",
     "Show emergency card": "Toon noodkaart",
     "Open your emergency card.": "Open je noodkaart.",
+    "Add": "Voeg toe",
+    "Allergies: %@": "Allergieën: %@",
+    "Left off to fit: %@.": "Weggelaten wegens ruimtegebrek: %@.",
+    "Lock screen preview": "Voorbeeld van toegangsscherm",
+    "Show on widgets and Watch": "Toon in widgets en op Apple Watch",
+    "This iPhone has no voice for that language. Add one in Settings, Accessibility, Read & Speak.": "Deze iPhone heeft geen stem voor die taal. Voeg er een toe in de Instellingen-app, onder Toegankelijkheid, Lezen en spreken.",
+    "Wrong one? Tap the right word.": "Niet de juiste? Tik op het goede woord.",
     "Camera is off": "Camera staat uit",
     "Allow camera access for Emergency Card in iOS Settings.": "Geef Noodkaart toegang tot de camera in de Instellingen-app.",
     "Scan a label": "Scan een etiket",
@@ -192,14 +199,26 @@
     "CALL": "BEL",
     "No contact": "Geen contact",
     "Show allergies, blood type and who to call.": "Toon allergieën, bloedgroep en wie er gebeld moet worden.",
-    "Open your card from Control Center or the Lock Screen.": "Open je kaart via het bedieningspaneel of het toegangsscherm."
+    "Open your card from Control Center or the Lock Screen.": "Open je kaart via het bedieningspaneel of het toegangsscherm.",
+    "This name can mean different medicines. Check the ingredient on your pack.": "Deze naam kan voor verschillende medicijnen staan. Controleer de werkzame stof op je verpakking.",
+    "Restricted in some countries. Check the rules before you travel.": "In sommige landen gelden beperkingen. Controleer de regels voordat je op reis gaat.",
+    "Not on the wallpaper or the QR card: %@. Shorten these to fit.": "Niet op de achtergrond en niet op de QR-kaart: %@. Kort deze onderdelen in zodat ze passen.",
+    "This doesn't fit in the safe area. Use the compact clock or shorten the allergy list.": "Dit past niet in de veilige zone. Gebruik de compacte klok of maak de allergielijst korter.",
+    "Shortened to fit: %@.": "Ingekort om te passen: %@.",
+    "Not all in the QR code, but printed on the card: %@.": "Niet volledig in de QR-code, wel op de kaart geprint: %@.",
+    "The details are too long for a QR code, so the printed card has none.": "De gegevens zijn te lang voor een QR-code, dus op de geprinte kaart staat er geen.",
+    "Too much for the front of a wallet card. Shorten the allergy or condition list.": "Te veel voor de voorkant van een kaart in pasjesformaat. Maak de allergie- of aandoeningenlijst korter.",
+    "Too much for the back of a wallet card. Shorten the notes or medicine list.": "Te veel voor de achterkant van een kaart in pasjesformaat. Maak de opmerkingen of de medicijnlijst korter.",
+    "Its details are removed from this iPhone, and widgets and Apple Watch will show %@ instead. This can't be undone.": "De gegevens worden van deze iPhone verwijderd, en widgets en Apple Watch tonen dan ‘%@’. Dit kan niet ongedaan worden gemaakt.",
+    "Cards are kept only on this iPhone and left out of backups. A new or restored iPhone starts empty.": "Kaarten worden alleen op deze iPhone bewaard en komen niet in reservekopieën. Een nieuwe of herstelde iPhone begint leeg."
   },
   "infoPlist": {
     "CFBundleDisplayName": "Noodkaart",
     "NSHealthShareUsageDescription": "Om je bloedgroep uit Apple Gezondheid in te vullen wanneer jij daarom vraagt. De app leest alleen, en de gegevens blijven op je iPhone.",
     "NSCameraUsageDescription": "Om de naam van een medicijn van het etiket te lezen. Beelden worden op je iPhone verwerkt en niet bewaard.",
     "NFCReaderUsageDescription": "Om je noodgegevens op een NFC-tag te schrijven die je bij je iPhone houdt.",
-    "NSPhotoLibraryAddUsageDescription": "Om je kaart voor het toegangsscherm en de QR-afbeelding in Foto's te bewaren."
+    "NSPhotoLibraryAddUsageDescription": "Om je kaart voor het toegangsscherm en de QR-afbeelding in Foto's te bewaren.",
+    "NSHealthUpdateUsageDescription": "Noodkaart schrijft nooit gegevens naar Apple Gezondheid."
   },
   "allergies": {
     "penicillin": "Penicilline",

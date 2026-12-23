@@ -1,0 +1,1 @@
+Hätäkortin ensimmäinen versio. Tee korttisi, tallenna se lukitun näytön taustakuvaksi, tulosta se tai kirjoita se NFC-tunnisteeseen ja pidä se widgeteissä ja Apple Watchissa.

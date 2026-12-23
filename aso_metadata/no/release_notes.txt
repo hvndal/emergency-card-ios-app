@@ -1,0 +1,1 @@
+Første versjon av Nødkort. Lag kortet, lagre det som bakgrunn på låst skjerm, skriv det ut eller legg det på en NFC-brikke, og ha det i widgeter og på Apple Watch.

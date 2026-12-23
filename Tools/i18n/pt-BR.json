@@ -25,6 +25,13 @@
     "It has been six months. Check your allergies, medicines and contact.": "Já se passaram seis meses. Confira suas alergias, medicamentos e contato de emergência.",
     "Show emergency card": "Mostrar cartão de emergência",
     "Open your emergency card.": "Abre seu cartão de emergência.",
+    "Add": "Adicionar",
+    "Allergies: %@": "Alergias: %@",
+    "Left off to fit: %@.": "Deixado de fora por falta de espaço: %@.",
+    "Lock screen preview": "Prévia da Tela Bloqueada",
+    "Show on widgets and Watch": "Mostrar nos widgets e no Apple Watch",
+    "This iPhone has no voice for that language. Add one in Settings, Accessibility, Read & Speak.": "Este iPhone não tem voz para esse idioma. Adicione uma em Ajustes, Acessibilidade, Leitura e Fala.",
+    "Wrong one? Tap the right word.": "Não é esse? Toque na palavra certa.",
     "Camera is off": "Câmera desativada",
     "Allow camera access for Emergency Card in iOS Settings.": "Permita o acesso do Cartão SOS à câmera nos Ajustes do iOS.",
     "Scan a label": "Escanear rótulo",
@@ -192,14 +199,26 @@
     "CALL": "LIGUE PARA",
     "No contact": "Sem contato",
     "Show allergies, blood type and who to call.": "Mostra alergias, tipo sanguíneo e para quem ligar.",
-    "Open your card from Control Center or the Lock Screen.": "Abra seu cartão pela Central de Controle ou pela Tela Bloqueada."
+    "Open your card from Control Center or the Lock Screen.": "Abra seu cartão pela Central de Controle ou pela Tela Bloqueada.",
+    "This name can mean different medicines. Check the ingredient on your pack.": "Esse nome pode indicar medicamentos diferentes. Confira o princípio ativo na sua embalagem.",
+    "Restricted in some countries. Check the rules before you travel.": "Restrito em alguns países. Confira as regras antes de viajar.",
+    "Not on the wallpaper or the QR card: %@. Shorten these to fit.": "Fora da imagem de fundo e do cartão QR: %@. Encurte esses itens para caberem.",
+    "This doesn't fit in the safe area. Use the compact clock or shorten the allergy list.": "Não cabe na área segura. Use o relógio compacto ou encurte a lista de alergias.",
+    "Shortened to fit: %@.": "Encurtado por falta de espaço: %@.",
+    "Not all in the QR code, but printed on the card: %@.": "Nem tudo está no código QR, mas está impresso no cartão: %@.",
+    "The details are too long for a QR code, so the printed card has none.": "Os dados são longos demais para um código QR, então o cartão impresso não tem nenhum.",
+    "Too much for the front of a wallet card. Shorten the allergy or condition list.": "Informação demais para a frente de um cartão tamanho carteira. Encurte a lista de alergias ou de condições médicas.",
+    "Too much for the back of a wallet card. Shorten the notes or medicine list.": "Informação demais para o verso de um cartão tamanho carteira. Encurte as observações ou a lista de medicamentos.",
+    "Its details are removed from this iPhone, and widgets and Apple Watch will show %@ instead. This can't be undone.": "Os dados dele serão removidos deste iPhone, e os widgets e o Apple Watch vão mostrar “%@” no lugar. Não é possível desfazer.",
+    "Cards are kept only on this iPhone and left out of backups. A new or restored iPhone starts empty.": "Os cartões ficam somente neste iPhone e não entram em backups. Um iPhone novo ou restaurado começa vazio."
   },
   "infoPlist": {
     "CFBundleDisplayName": "Cartão SOS",
     "NSHealthShareUsageDescription": "Preencher seu tipo sanguíneo com o app Saúde quando você pedir. Somente leitura, e o dado fica no seu iPhone.",
     "NSCameraUsageDescription": "Ler o nome de um medicamento no rótulo. As imagens são processadas no seu iPhone e não são salvas.",
     "NFCReaderUsageDescription": "Gravar seus dados de emergência em uma etiqueta NFC que você aproximar do iPhone.",
-    "NSPhotoLibraryAddUsageDescription": "Salvar no app Fotos o cartão da Tela Bloqueada e a imagem do código QR."
+    "NSPhotoLibraryAddUsageDescription": "Salvar no app Fotos o cartão da Tela Bloqueada e a imagem do código QR.",
+    "NSHealthUpdateUsageDescription": "O Cartão SOS nunca grava dados no app Saúde."
   },
   "allergies": {
     "penicillin": "Penicilina",

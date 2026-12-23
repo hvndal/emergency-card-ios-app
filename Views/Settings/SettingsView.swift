@@ -35,6 +35,7 @@ struct SettingsView: View {
             }
             Section("Important") {
                 Text("Emergency Card is not a medical device and gives no medical advice. Check with a doctor or pharmacist before medical decisions. Emergency numbers, medicine names and translations are drafts: check them.")
+                Text("Cards are kept only on this iPhone and left out of backups. A new or restored iPhone starts empty.")
                 NavigationLink("Privacy") { PrivacyView() }
                 NavigationLink("Licences") { LicencesView() }
                 if let support = AppStoreInfo.supportURL { Link("Contact support", destination: support) }

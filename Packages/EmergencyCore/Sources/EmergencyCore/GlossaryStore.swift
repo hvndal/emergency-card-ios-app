@@ -94,6 +94,42 @@ public struct GlossaryStore: Sendable {
         return nil
     }
 
+    /// A curated term as a single-language card shows it. Until a translator signs a language off, the English
+    /// original sits beside an allergy or condition, so a wrong translation can't stand alone in an emergency.
+    public func cardText(_ section: Section, id: String, language: String) -> String? {
+        guard let local = term(section, id: id, language: language) else { return nil }
+        guard section == .allergy || section == .condition, !local.isReviewed, local.language != "en",
+              let english = term(section, id: id, language: "en")?.text,
+              english.caseInsensitiveCompare(local.text) != .orderedSame
+        else { return local.text }
+        return "\(local.text) (\(english))"
+    }
+
+    /// Picked and typed terms for widgets, the Watch, the QR code and tags. `full` is as the card shows them, with
+    /// the English original beside an unreviewed term; `short` is in the owner's language alone, for places with
+    /// no room. A typed copy of a picked term is dropped, in any of `aliasLanguages`.
+    public func summary(_ section: Section, ids: [String], typed: [String], language: String,
+                        aliasLanguages: [String] = []) -> (full: [String], short: [String]) {
+        var full: [String] = [], short: [String] = []
+        var picked = Set<String>(), shortSeen = Set<String>(), aliases = Set<String>()
+        for id in ids {
+            guard let text = cardText(section, id: id, language: language),
+                  picked.insert(text.lowercased()).inserted else { continue }
+            full.append(text)
+            let local = term(section, id: id, language: language)?.text ?? text
+            if shortSeen.insert(local.lowercased()).inserted { short.append(local) }
+            for code in [language, "en"] + aliasLanguages {
+                if let name = term(section, id: id, language: code)?.text { aliases.insert(name.lowercased()) }
+            }
+        }
+        var taken = picked.union(aliases)
+        for item in typed where taken.insert(item.lowercased()).inserted {
+            full.append(item)
+            short.append(item)
+        }
+        return (full, short)
+    }
+
     /// All glossary IDs in a section, sorted, for pickers.
     public func ids(_ section: Section) -> [String] {
         switch section {

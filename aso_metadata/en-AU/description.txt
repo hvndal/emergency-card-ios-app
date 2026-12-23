@@ -30,7 +30,7 @@ Make one for each person: your kids, your partner or the parent you're a carer f
 
 EASY TO FILL IN
 • Fill in your blood group from Apple Health if you like. The app only reads your blood group.
-• Scan a medicine label with your camera to add the generic name, and check it with your pharmacist.
+• Scan a medicine label with your camera: the app matches brand names it recognises to the generic name. Check it with your pharmacist.
 
 YOUR DETAILS STAY PRIVATE
 No account, no ads, no tracking. Everything is stored on your iPhone, encrypted by iOS and kept out of backups. Widgets and Apple Watch get a short summary so they can show it while your phone is locked, and you can turn that off. Anyone who can see your Lock Screen, card or tag can read what's on it.

@@ -1,0 +1,1 @@
+Första versionen av Nödkort. Skapa ditt kort, spara det som bakgrundsbild för låsskärmen, skriv ut det eller skriv det till en NFC-tagg, och ha det i widgetar och på Apple Watch.

@@ -42,6 +42,8 @@ struct HomeView: View {
     @State private var ring = 0
     @State private var speaker = CardSpeaker()
     @State private var speechMessage: LocalizedStringResource?
+    /// True when the card shown can't hold its allergies, blood type and numbers.
+    @State private var overflowing = false
 
     private static let glossary = try? GlossaryStore.bundled()
     private static let directory = try? EmergencyNumberDirectory.bundled()
@@ -69,16 +71,22 @@ struct HomeView: View {
                         .accessibilityIdentifier("settings")
                 }
             }
-            .sheet(item: $editing, onDismiss: { saved() }) { ProfileEditorView(profile: $0) }
-            .confirmationDialog("Delete this card?", isPresented: Binding(get: { deleting != nil },
-                                                                          set: { if !$0 { deleting = nil } })) {
-                Button("Delete", role: .destructive) { delete() }
-            } message: {
-                Text("Its details are removed from this iPhone. This can't be undone.")
-            }
         }
         // Opening "my card" from Siri or the Control pops whatever screen is showing.
         .id(CardRouter.shared.requests)
+        // Outside `.id`, so an open editor isn't torn down with typed text in it: it saves and closes itself.
+        .sheet(item: $editing, onDismiss: { saved() }) { ProfileEditorView(profile: $0) }
+        .confirmationDialog("Delete this card?", isPresented: Binding(get: { deleting != nil },
+                                                                      set: { if !$0 { deleting = nil } })) {
+            Button("Delete", role: .destructive) { delete() }
+        } message: {
+            if let deleting, let next = shownAfterDeleting(deleting) {
+                Text("Its details are removed from this iPhone, and widgets and Apple Watch will show \(next.displayName) instead. This can't be undone.")
+            } else {
+                Text("Its details are removed from this iPhone. This can't be undone.")
+            }
+        }
+        .onChange(of: CardRouter.shared.requests) { deleting = nil }
         .onChange(of: scenePhase) { _, phase in if phase != .active { speaker.stop() } }
         .task {
             WidgetSync.update(context)
@@ -144,10 +152,17 @@ struct HomeView: View {
             if let glossary = Self.glossary {
                 preview(CardContentBuilder.make(profile.cardInput, glossary: glossary, directory: Self.directory), profile)
                     .frame(height: previewHeight)
+                if overflowing {
+                    Label { Text(LockScreenChoices.overflowMessage(notifications: notifications)) } icon: {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                    }
+                    .font(.footnote)
+                    .foregroundStyle(.red)
+                }
             }
             row {
                 NavigationLink {
-                    LockScreenSimulatorView(input: profile.cardInput,
+                    LockScreenSimulatorView(input: profile.cardInput, code: code(for: profile),
                                             theme: Binding(get: { profile.theme }, set: { profile.theme = $0 }),
                                             face: Binding(get: { profile.face }, set: { profile.face = $0 }))
                 } label: {
@@ -186,9 +201,12 @@ struct HomeView: View {
             let scale = min(geo.size.width / size.width, geo.size.height / size.height)
             let plain = profile.theme == .oledObsidian || profile.theme == .paperWhite
             LockScreenCanvasView(content: content, theme: profile.theme,
-                                 zone: SafeZone.make(profile: size, clock: clock, notifications: max(2, notifications),
+                                 zone: SafeZone.make(profile: size, clock: clock,
+                                                     notifications: LockScreenChoices.effectiveNotifications(notifications),
                                                      widgetRow: widgetRow),
-                                 face: profile.face)
+                                 face: profile.face) { plan in
+                    if overflowing != plan.overflows { overflowing = plan.overflows }
+                }
                 .paperGrain(plain ? 0 : 0.05)
                 .clipShape(RoundedRectangle(cornerRadius: 44, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: 44, style: .continuous).strokeBorder(Color(.separator)))
@@ -229,11 +247,11 @@ struct HomeView: View {
         if let second = profile.destinationLanguage, ReleaseGate.isShippable(language: second, glossary: glossary) {
             language = second
         }
-        let lines = SpokenCard.sentences(for: profile.cardInput, language: language, glossary: glossary)
+        let lines = SpokenCard.lines(for: profile.cardInput, language: language, glossary: glossary)
         speechMessage = nil
         if lines.isEmpty {
             speechMessage = "Add an allergy, blood type or contact first."
-        } else if !speaker.speak(lines, voiceLanguage: SpokenCard.voiceLanguage(for: language)) {
+        } else if !speaker.speak(lines) {
             // iOS 26 renamed the settings screen.
             if #available(iOS 26, *) {
                 speechMessage = "This iPhone has no voice for that language. Add one in Settings, Accessibility, Read & Speak."
@@ -241,6 +259,11 @@ struct HomeView: View {
                 speechMessage = "This iPhone has no voice for that language. Add one in Settings, Accessibility, Spoken Content."
             }
         }
+    }
+
+    /// What this card's QR code would hold (English, like the saved one).
+    private func code(for profile: Profile) -> QRPayloadBuilder.Result? {
+        Self.glossary.map { QRPayloadBuilder.build(from: profile.triageSnapshot(glossary: $0)) }
     }
 
     private func add(name: String) {
@@ -267,8 +290,20 @@ struct HomeView: View {
         Task { await ReminderScheduler.schedule(profileID: id, anchor: anchor) }
     }
 
+    /// Who widgets and the Watch will show once this card is gone, if it is the one they show now.
+    private func shownAfterDeleting(_ profile: Profile) -> Profile? {
+        guard UserDefaults.standard.object(forKey: WidgetSync.enabledKey) as? Bool ?? true,
+              WidgetSync.shownProfile(in: profiles, chosen: widgetsProfileID)?.id == profile.id else { return nil }
+        return WidgetSync.shownProfile(in: profiles.filter { $0.id != profile.id }, chosen: widgetsProfileID)
+    }
+
     private func delete() {
         guard let profile = deleting else { return }
+        if let replacement = shownAfterDeleting(profile) {
+            // The name stays on widgets and the Watch, so nobody reads someone else's card as this one.
+            UserDefaults.standard.set(true, forKey: WidgetSync.namedKey)
+            widgetsProfileID = replacement.id.uuidString
+        }
         ReminderScheduler.cancel(profileIDs: [profile.id])
         let next = profiles.first { $0.id != profile.id }
         context.delete(profile)

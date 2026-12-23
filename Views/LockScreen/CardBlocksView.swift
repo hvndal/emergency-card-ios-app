@@ -42,9 +42,9 @@ struct BilingualLine: View {
                 .foregroundStyle(tone == .alert ? colors.alert : colors.ink)
                 .environment(\.layoutDirection, primary.layoutDirection)
                 .environment(\.locale, Locale(identifier: primary.language))
+                // Never cut short: the planner measures the whole entry and reports what doesn't fit.
+                .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .minimumScaleFactor(0.6)
-                .lineLimit(2)
             if let caption = text.secondary, let secondary {
                 Text(caption)
                     .font(DesignTokens.Typeface.ui(captionSize, weight: .medium))
@@ -126,6 +126,26 @@ struct NumbersBlock: View {
                 .padding(.horizontal, 14 * scale).padding(.vertical, 9 * scale)
                 .background(colors.surface, in: RoundedRectangle(cornerRadius: DesignTokens.Radius.chip))
                 .overlay(RoundedRectangle(cornerRadius: DesignTokens.Radius.chip).stroke(colors.hairline, lineWidth: DesignTokens.Stroke.hairline))
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+/// The emergency contact: name and number on one line when they fit, else the number on its own line.
+/// The number is isolated left-to-right, so an Arabic or Hebrew name can't reverse its digit groups.
+struct ContactLine: View {
+    let name: String?
+    let phone: String?
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            Text(verbatim: [name.map(BidiText.isolateAuto), phone.map(BidiText.isolateLTR)]
+                .compactMap { $0 }.joined(separator: "  ·  "))
+                .lineLimit(1)
+            VStack(alignment: .leading, spacing: 0) {
+                if let name { Text(verbatim: BidiText.isolateAuto(name)).fixedSize(horizontal: false, vertical: true) }
+                if let phone { Text(verbatim: BidiText.isolateLTR(phone)).lineLimit(1).minimumScaleFactor(0.6) }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

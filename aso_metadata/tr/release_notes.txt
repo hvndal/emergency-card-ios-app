@@ -1,0 +1,1 @@
+Acil Kart’ın ilk sürümü. Kartınızı oluşturun, kilitli ekran duvar kâğıdı olarak kaydedin, yazdırın veya NFC etiketine yazın; araç takımlarında ve Apple Watch’ta yanınızda olsun.

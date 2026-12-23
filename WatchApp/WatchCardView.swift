@@ -24,19 +24,13 @@ struct WatchCardView: View {
                     }
                     if !card.medications.isEmpty {
                         block("Medicines") {
-                            Text(verbatim: card.medications.map { $0.inn ?? $0.name }.joined(separator: ", "))
+                            Text(verbatim: card.medications.map(\.displayName).joined(separator: ", "))
                         }
                     }
                     if let notes = card.notes {
                         block("Notes") { Text(verbatim: notes) }
                     }
-                    if let phone = card.contactPhone,
-                       let url = URL(string: "tel:\(phone.filter { $0.isNumber || $0 == "+" })") {
-                        Button { WKApplication.shared().openSystemURL(url) } label: {
-                            Label { Text(verbatim: card.contactName ?? phone) } icon: { Image(systemName: "phone.fill") }
-                        }
-                        .tint(.green)
-                    }
+                    contact(card)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 4)
@@ -45,6 +39,27 @@ struct WatchCardView: View {
         } else {
             ContentUnavailableView("No card yet", systemImage: "cross.case",
                                    description: Text("Open Emergency Card on your iPhone."))
+        }
+    }
+
+    /// Name and number both, so someone else can dial it from their own phone if the Watch can't.
+    @ViewBuilder
+    private func contact(_ card: TriageSnapshot) -> some View {
+        let name = card.contactName ?? ""
+        let phone = card.contactPhone ?? ""
+        let digits = PhoneNumber.dialable(phone)
+        if !digits.isEmpty, let url = URL(string: "tel:\(digits)") {
+            Button { WKApplication.shared().openSystemURL(url) } label: {
+                Label {
+                    VStack(alignment: .leading) {
+                        if !name.isEmpty { Text(verbatim: name) }
+                        Text(verbatim: BidiText.isolateLTR(phone)).font(.footnote)
+                    }
+                } icon: { Image(systemName: "phone.fill") }
+            }
+            .tint(.green)
+        } else if !name.isEmpty {
+            block("Emergency contact") { Text(verbatim: name) }
         }
     }
 

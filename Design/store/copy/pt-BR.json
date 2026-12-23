@@ -1,10 +1,10 @@
 {
   "search_query": "cartão de emergência",
   "panels": [
-    {"headline": "Emergência na tela de bloqueio", "sub": "Alergias e tipo sanguíneo visíveis sem desbloquear o iPhone"},
+    {"headline": "Suas alergias na tela de bloqueio", "sub": "E seu tipo sanguíneo, à vista sem desbloquear o iPhone"},
     {"headline": "Preencha uma vez só", "sub": "Alergias, remédios, tipo sanguíneo e para quem ligar"},
     {"headline": "Vai para o exterior?", "sub": "O cartão mostra os números de emergência do seu destino"},
-    {"headline": "Salve, imprima ou aproxime", "sub": "Papel de parede, cartão QR, cartão impresso ou etiqueta NFC"},
+    {"headline": "Salve, imprima, leve com você", "sub": "Papel de parede, QR code, versão impressa ou etiqueta NFC"},
     {"headline": "No seu pulso também", "sub": "App para Apple Watch e widgets"},
     {"headline": "Seus dados são só seus", "sub": "Sem conta e sem anúncios. Tudo fica no seu iPhone."}
   ]

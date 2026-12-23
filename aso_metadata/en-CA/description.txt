@@ -30,7 +30,7 @@ Keep a card for each person you look after. An optional reminder every six month
 
 FILL IT IN FASTER
 • Fill in your blood type from Apple Health if you like. The app only reads your blood type.
-• Scan a medication label with your camera to add the generic name, and check it with your pharmacist.
+• Scan a medication label with your camera: for brand names it recognizes, the app suggests the generic name. Check it with your pharmacist.
 
 PRIVATE BY DESIGN
 No account, no ads, no tracking. Your details are stored on your iPhone, encrypted by iOS and kept out of backups. Widgets and Apple Watch get a short summary so they can show it while your phone is locked, and you can turn that off. Anyone who can see your Lock Screen, card or tag can read what's on it.

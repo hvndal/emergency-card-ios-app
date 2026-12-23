@@ -1,0 +1,43 @@
+Nødkort sætter dine allergier, din blodtype og din nødkontakt på låseskærmen på din iPhone.
+Den, der hjælper dig, kan læse det uden at låse telefonen op. Appen virker offline.
+
+[PÅ DIT KORT]
+• Alvorlige allergier
+• Blodtype
+• Sygdomme
+• Medicin (generiske navne)
+• Din nødkontakt (ICE)
+• Organdonor
+• Dine egne bemærkninger
+• Alarmnumre til ambulance, politi og brandvæsen i det land, du vælger
+
+[LAVET TIL LÅSESKÆRMEN]
+Gem kortet som et baggrundsbillede, der passer til din iPhone. Forhåndsvisningen viser, hvor uret og notifikationerne sidder, så de ikke dækker noget vigtigt. Vælg Hvid, Sort, Fyrregrøn eller Høj kontrast, se det i fuld skærm, og vælg det som baggrund i Fotos.
+
+[PRINT, VIS ELLER SKRIV TIL NFC]
+• Gem et QR-kort som billede, der kan læses med ethvert kamera, uden app
+• Lav en PDF i kreditkortstørrelse til pungen
+• Skriv kortet til et NFC-tag eller -armbånd (kræver et NFC-tag eller -armbånd)
+
+[ALTID LIGE VED HÅNDEN]
+Widgets til hjemmeskærmen og låseskærmen, en knap i Kontrolcenter og Siri. Der er også en app til Apple Watch med komplikationer, og appen kan læse kortet højt.
+
+[PÅ REJSE]
+Vælg det land, du rejser til, så viser kortet landets alarmnumre. En kort guide hjælper dig med at indstille en fokusfunktion til rejser, så kortet vises på låseskærmen, når du slår den til. Tjek de lokale numre, før du stoler på dem.
+
+[TIL HELE FAMILIEN]
+Lav et kort til hver person. Du kan få en påmindelse hver sjette måned om at tjekke, at oplysningerne stadig passer.
+
+[HURTIGERE AT UDFYLDE]
+• Hent din blodtype fra Apple Sundhed. Det er valgfrit, og appen læser kun blodtypen.
+• Scan en medicinetiket med kameraet for at tilføje det generiske navn. Få det tjekket på apoteket.
+
+[PRIVAT FRA STARTEN]
+Ingen konto, ingen reklamer, ingen sporing. Oplysningerne gemmes på din iPhone, krypteres af iOS og kommer ikke med i sikkerhedskopier. Widgets og Apple Watch får en kort oversigt, så de kan vise den, mens telefonen er låst, og det kan du slå fra. Alle, der kan se din låseskærm, dit kort eller dit tag, kan læse det, der står.
+
+[KØB ÉN GANG]
+Alt er med. Ingen køb i appen og intet abonnement.
+
+Appen findes på dansk, engelsk og 19 andre sprog. Til iPhone med iOS 18 eller nyere.
+
+Nødkort er ikke medicinsk udstyr og giver ikke lægelig rådgivning. Spørg en læge eller farmaceut, før du træffer medicinske beslutninger.

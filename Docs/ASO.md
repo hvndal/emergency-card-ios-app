@@ -56,10 +56,26 @@ panels 1–3 explain the app on their own: what it is, what to fill in, why trav
 - Name carries the most weight, then subtitle, then keywords. Never repeat a word across them.
 - Keywords: up to 100 characters, commas, no spaces, no plurals of words already used, no other apps' names,
   no trademarks (MedicAlert, ROAD iD, Smart911, Red Cross…), no prices.
+  [Apple's reference page](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/)
+  says the field holds 100 **bytes**, which is much less in Japanese, Chinese, Korean, Arabic, Hebrew and Hindi.
+  If App Store Connect refuses a list, `python3 -I Tools/check_aso.py` prints a shorter one to paste.
 - The niche is young (mostly new free apps with few ratings), so local-language terms are often open: German
   `Notfallpass`, French `fiche médicale`, Japanese `緊急カード`, Arabic and Hindi almost untouched.
 - Check the name in App Store Connect early: no app is called exactly "Emergency Card" today, but only App
   Store Connect can confirm it is free.
+
+## Before you submit the listing
+
+- **Medical ID wording.** Several names and keywords use Apple's local term for Medical ID, because that is what
+  people search for. App Review may object; the fallback is the plain app name.
+- **Turkish name.** A local app is called "Acil Kartım", close to "Acil Kart". Check it in App Store Connect.
+- **China mainland.** [Some apps need an ICP filing number](https://developer.apple.com/help/app-store-connect/reference/app-information/app-and-compliance-information/)
+  to be sold there. Check before selecting China, or leave it out.
+- **Data.** The listings promote local emergency numbers and generic medicine names, which are unreviewed drafts
+  until the checks in `Docs/data-review/` are done.
+- **Native readers.** The listings were written and reviewed by AI; a native speaker should still read them.
+- **The search preview** in `Design/store/search/` shows a price on the button; it is a mock-up, not a screenshot
+  to upload.
 
 ## After launch
 

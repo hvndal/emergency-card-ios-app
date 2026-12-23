@@ -1,1 +1,1 @@
-ficha,datos,identificación,grupo,sanguíneo,bloqueo,contacto,ICE,urgencias,viaje,NFC,pulsera,widget
+ficha,datos,médicos,grupo,sanguíneo,bloqueo,contacto,urgencias,112,viaje,pulsera,NFC,widget,fondo

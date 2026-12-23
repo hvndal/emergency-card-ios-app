@@ -1,0 +1,11 @@
+{
+  "search_query": "fiche médicale",
+  "panels": [
+    {"headline": "Vos allergies à l’écran verrouillé", "sub": "Et votre groupe sanguin, lisibles sans déverrouiller l’appareil"},
+    {"headline": "Votre fiche, remplie une seule fois", "sub": "Allergies, médicaments, groupe sanguin et personne à joindre"},
+    {"headline": "Vous partez à l’étranger?", "sub": "La carte affiche les numéros d’urgence de votre destination"},
+    {"headline": "À l’écran, sur papier ou par NFC", "sub": "Fond d’écran, image à code QR, carte à imprimer ou étiquette NFC"},
+    {"headline": "À votre poignet aussi", "sub": "Avec l’app Apple Watch, les widgets et les complications"},
+    {"headline": "Vos renseignements restent à vous", "sub": "Aucun compte, aucune pub, aucun pistage"}
+  ]
+}

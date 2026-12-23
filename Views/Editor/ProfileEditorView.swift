@@ -16,6 +16,8 @@ struct ProfileEditorView: View {
     @State private var healthMessage: LocalizedStringResource?
     @State private var translating = false
     @State private var draftTranslation: String?
+    /// The medical and contact details as the editor opened, to tell a real review from a look.
+    @State private var opened: CardInput?
 
     private static let glossary = try? GlossaryStore.bundled()
     private static let directory = try? EmergencyNumberDirectory.bundled()
@@ -63,16 +65,8 @@ struct ProfileEditorView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") {
-                        // Keep anything typed but not yet entered.
-                        addTyped($newAllergy, to: $profile.customAllergies)
-                        addTyped($newCondition, to: $profile.customConditions)
-                        addMedicine(inn: nil)
-                        profile.touch()
-                        try? context.save()
-                        dismiss()
-                    }
-                    .accessibilityIdentifier("done")
+                    Button("Done") { finish() }
+                        .accessibilityIdentifier("done")
                 }
             }
             .sheet(isPresented: $scanning) {
@@ -89,6 +83,30 @@ struct ProfileEditorView: View {
         }
         // Done is the only way out, so nothing typed is lost.
         .interactiveDismissDisabled()
+        .onAppear { if opened == nil { opened = medical(profile.cardInput) } }
+        // "Show my card" from Siri or the Control: save, close and show the card.
+        .onChange(of: CardRouter.shared.requests) { finish() }
+    }
+
+    private func finish() {
+        // Keep anything typed but not yet entered.
+        addTyped($newAllergy, to: $profile.customAllergies)
+        addTyped($newCondition, to: $profile.customConditions)
+        addMedicine()
+        // Only a change to what a responder reads restarts the six-month check.
+        if opened != medical(profile.cardInput) { profile.touch() }
+        try? context.save()
+        dismiss()
+    }
+
+    private func medical(_ input: CardInput) -> CardInput {
+        var input = input
+        input.homeLanguage = ""
+        input.destinationLanguage = nil
+        input.region = nil
+        input.confirmedNoteTranslation = nil
+        input.confirmedNoteTranslationLanguage = nil
+        return input
     }
 
     private var blood: some View {
@@ -224,7 +242,7 @@ struct ProfileEditorView: View {
         text.wrappedValue = ""
     }
 
-    private func addButton(_ action: @escaping () -> Void) -> some View {
+    private func addButton(_ action: @escaping @MainActor () -> Void) -> some View {
         Button("Add", systemImage: "plus.circle.fill", action: action)
             .labelStyle(.iconOnly)
             .buttonStyle(.borderless)
@@ -234,11 +252,7 @@ struct ProfileEditorView: View {
     /// translator signs a language off, the English original sits beside it, so a wrong translation
     /// can't quietly make someone pick the wrong allergy.
     private func termName(_ section: GlossaryStore.Section, _ id: String) -> String {
-        guard let local = Self.glossary?.term(section, id: id, language: profile.homeLanguage) else { return id }
-        guard !local.isReviewed, local.language != "en",
-              let english = Self.glossary?.term(section, id: id, language: "en")?.text, english != local.text
-        else { return local.text }
-        return "\(local.text) (\(english))"
+        Self.glossary?.cardText(section, id: id, language: profile.homeLanguage) ?? id
     }
 
     private var medicines: some View {
@@ -256,13 +270,13 @@ struct ProfileEditorView: View {
                 }
             }
             HStack {
-                TextField("Brand or medicine name", text: $newMedicine).onSubmit { addMedicine(inn: nil) }
+                TextField("Brand or medicine name", text: $newMedicine).onSubmit { addMedicine() }
                 if !newMedicine.trimmingCharacters(in: .whitespaces).isEmpty {
-                    addButton { addMedicine(inn: nil) }
+                    addButton { addMedicine() }
                 }
             }
-            ForEach(Self.drugs?.suggestions(for: newMedicine) ?? []) { drug in
-                Button { addMedicine(inn: drug.displayName) } label: {
+            ForEach(suggestions) { drug in
+                Button { add(drug) } label: {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("\(drug.brand) is \(drug.displayName)")
                         DrugNotes(drug: drug)
@@ -279,10 +293,22 @@ struct ProfileEditorView: View {
         }
     }
 
-    private func addMedicine(inn: String?) {
+    /// Only suggestions that honestly fit what was typed: "Tylenol 3" is kept exactly as written.
+    private var suggestions: [DrugEntry] {
+        guard let drugs = Self.drugs else { return [] }
+        return drugs.suggestions(for: newMedicine).filter { drugs.resolve($0, for: newMedicine).inn != nil }
+    }
+
+    private func add(_ drug: DrugEntry) {
+        guard let pick = Self.drugs?.resolve(drug, for: newMedicine) else { return }
+        profile.medications.append(MedicationItem(name: pick.name, confirmedINN: pick.inn))
+        newMedicine = ""
+    }
+
+    private func addMedicine() {
         let name = newMedicine.trimmingCharacters(in: .whitespaces)
         guard !name.isEmpty else { return }
-        profile.medications.append(MedicationItem(name: name, confirmedINN: inn))
+        profile.medications.append(MedicationItem(name: name, confirmedINN: nil))
         newMedicine = ""
     }
 }

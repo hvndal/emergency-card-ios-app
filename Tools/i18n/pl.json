@@ -2,7 +2,6 @@
   "strings": {
     "Couldn't open your card": "Nie udało się otworzyć karty",
     "Unlock your iPhone and open the app again. If this keeps happening, restart your iPhone.": "Odblokuj iPhone’a i ponownie otwórz aplikację. Jeśli problem się powtarza, uruchom iPhone’a ponownie.",
-
     "White": "Biały",
     "Black": "Czarny",
     "Pine": "Sosnowy",
@@ -15,7 +14,6 @@
     "contact": "kontakt alarmowy",
     "notes": "uwagi",
     "organ donor": "dawca narządów",
-
     "Hold the top of your iPhone near the tag.": "Przytrzymaj górną część iPhone’a blisko tagu.",
     "Hold just one tag near the phone.": "Zbliż do telefonu tylko jeden tag.",
     "Couldn't connect to the tag.": "Nie udało się połączyć z tagiem.",
@@ -23,12 +21,17 @@
     "This tag is too small. Use a larger one, such as NTAG216.": "Ten tag ma za małą pojemność. Użyj większego, np. NTAG216.",
     "Writing failed. Try again.": "Zapis się nie udał. Spróbuj ponownie.",
     "Tag written.": "Tag zapisany.",
-
     "Is your emergency card still right?": "Czy Twoja karta alarmowa jest nadal aktualna?",
     "It has been six months. Check your allergies, medicines and contact.": "Minęło sześć miesięcy. Sprawdź alergie, leki i kontakt alarmowy.",
     "Show emergency card": "Pokaż kartę alarmową",
     "Open your emergency card.": "Otwiera Twoją kartę alarmową.",
-
+    "Add": "Dodaj",
+    "Allergies: %@": "Alergie: %@",
+    "Left off to fit: %@.": "Pominięte z braku miejsca: %@.",
+    "Lock screen preview": "Podgląd ekranu blokady",
+    "Show on widgets and Watch": "Pokazuj w widżetach i na Apple Watch",
+    "This iPhone has no voice for that language. Add one in Settings, Accessibility, Read & Speak.": "Ten iPhone nie ma głosu dla tego języka. Dodaj go: Ustawienia > Dostępność > Czytaj i mów.",
+    "Wrong one? Tap the right word.": "Nie ten lek? Stuknij we właściwe słowo.",
     "Camera is off": "Aparat jest wyłączony",
     "Allow camera access for Emergency Card in iOS Settings.": "W Ustawieniach iOS zezwól aplikacji Karta alarmowa na dostęp do aparatu.",
     "Scan a label": "Skanuj etykietę",
@@ -38,7 +41,6 @@
     "Add as written": "Dodaj bez zmian",
     "Point at the medicine's name, or tap a word.": "Skieruj aparat na nazwę leku lub stuknij w słowo.",
     "Check the result with a pharmacist or doctor.": "Potwierdź wynik u farmaceuty lub lekarza.",
-
     "Most useful to a stranger: your allergies and someone to call.": "Obcej osobie najbardziej pomogą: Twoje alergie i ktoś, do kogo można zadzwonić.",
     "This card is for": "Dla kogo jest ta karta",
     "Me, Mum, Dad…": "Ja, Mama, Tata…",
@@ -81,7 +83,6 @@
     "Scan a medicine label": "Skanuj etykietę leku",
     "Medicines": "Leki",
     "Generic names are a draft reference, not medical advice. Check yours with a pharmacist or doctor.": "Nazwy substancji czynnych to wstępne informacje pomocnicze, a nie porada medyczna. Sprawdź swoje leki u farmaceuty lub lekarza.",
-
     "Lock screen picture": "Obraz na ekran blokady",
     "Sized for this iPhone": "Dopasowany do tego iPhone’a",
     "Save to Photos": "Zapisz w Zdjęciach",
@@ -104,7 +105,6 @@
     "Too much for a QR code. Shorten the allergy list.": "Za dużo danych jak na kod QR. Skróć listę alergii.",
     "Allow adding to Photos in iOS Settings, then try again.": "Zezwól w Ustawieniach iOS na dodawanie do Zdjęć i spróbuj ponownie.",
     "That didn't work. Try again.": "Nie udało się. Spróbuj ponownie.",
-
     "Emergency Card": "Karta alarmowa",
     "Settings": "Ustawienia",
     "Delete this card?": "Usunąć tę kartę?",
@@ -126,7 +126,6 @@
     "Update it": "Zaktualizuj",
     "Add an allergy, blood type or contact first.": "Najpierw dodaj alergię, grupę krwi lub kontakt.",
     "This iPhone has no voice for that language. Add one in Settings, Accessibility, Spoken Content.": "Ten iPhone nie ma głosu dla tego języka. Dodaj go: Ustawienia > Dostępność > Czytaj i mów (w iOS 18: Zawartość mówiona).",
-
     "EMERGENCY CARD": "KARTA ALARMOWA",
     "Scan: works offline": "Zeskanuj: działa offline",
     "fold": "zagnij",
@@ -134,7 +133,6 @@
     "Plain-text medical details. Works offline. No app needed.": "Dane medyczne zwykłym tekstem. Działa offline. Bez aplikacji.",
     "Never add a passport number, home address or insurance ID to a QR code on a locked screen.": "Nigdy nie dodawaj numeru paszportu, adresu domowego ani numeru polisy do kodu QR na zablokowanym ekranie.",
     "DRAFT TRANSLATION": "TŁUMACZENIE ROBOCZE",
-
     "This doesn't fit in the safe area. Use the compact clock, show fewer notifications, or shorten the allergy list.": "To się nie mieści w bezpiecznym obszarze. Użyj zegara kompaktowego, pokaż mniej powiadomień lub skróć listę alergii.",
     "Left off the wallpaper to stay clear of the clock and notifications: %@. The QR card carries them too.": "Pominięte na tapecie, aby nie zasłaniać zegara i powiadomień: %@. Karta z kodem QR też zawiera te dane.",
     "Some wording is an unreviewed draft translation and is marked on the preview.": "Część tekstów to niezweryfikowane tłumaczenie robocze – oznaczono je na podglądzie.",
@@ -149,7 +147,6 @@
     "Face": "Obrazek",
     "Device": "Urządzenie",
     "Full screen": "Pełny ekran",
-
     "Your card, when you can't talk": "Twoja karta, gdy nie możesz mówić",
     "Allergies, blood type and who to call, readable on your locked phone.": "Alergie, grupa krwi i do kogo dzwonić – widoczne na zablokowanym telefonie.",
     "It becomes your lock screen": "Staje się Twoim ekranem blokady",
@@ -159,7 +156,6 @@
     "Skip": "Pomiń",
     "Next": "Dalej",
     "Leave a review": "Napisz recenzję",
-
     "Once": "Jednorazowo",
     "Save your lock screen picture and set it as a new lock screen.": "Zapisz obraz na ekran blokady i ustaw go jako nowy ekran blokady.",
     "Open Settings, then Focus, and add a custom Focus called Travel.": "Otwórz Ustawienia, potem Tryb skupienia, i dodaj własny tryb skupienia o nazwie Podróż.",
@@ -167,7 +163,6 @@
     "When you travel": "W podróży",
     "Turn on Travel in Control Center. Your card is on the lock screen until you turn it off.": "Włącz tryb Podróż w centrum sterowania. Karta będzie na ekranie blokady, dopóki go nie wyłączysz.",
     "Travel Focus": "Tryb skupienia Podróż",
-
     "Licences": "Licencje",
     "Contact support": "Kontakt z pomocą techniczną",
     "Emergency Card does not collect, send or sell any data. There are no accounts, servers, analytics or ads.": "Aplikacja Karta alarmowa nie zbiera, nie wysyła ani nie sprzedaje żadnych danych. Nie ma w niej kont, serwerów, analityki ani reklam.",
@@ -179,7 +174,6 @@
     "To delete everything, delete the app.": "Aby usunąć wszystko, usuń aplikację.",
     "Read it online": "Przeczytaj online",
     "Privacy": "Prywatność",
-
     "Show card in widgets and on Apple Watch": "Pokazuj kartę w widżetach i na Apple Watch",
     "Widgets can be read while your iPhone is locked. Turning this off deletes the shared summary.": "Widżety można odczytać, gdy iPhone jest zablokowany. Wyłączenie tej opcji usuwa współdzielone podsumowanie.",
     "Widgets": "Widżety",
@@ -192,14 +186,12 @@
     "Important": "Ważne",
     "Emergency Card is not a medical device and gives no medical advice. Check with a doctor or pharmacist before medical decisions. Emergency numbers, medicine names and translations are drafts: check them.": "Karta alarmowa nie jest wyrobem medycznym i nie udziela porad medycznych. Przed decyzjami medycznymi skonsultuj się z lekarzem lub farmaceutą. Numery alarmowe, nazwy leków i tłumaczenia to wersje robocze: zweryfikuj je.",
     "Show the introduction again": "Pokaż ponownie wprowadzenie",
-
     "Allergies": "Alergie",
     "Conditions": "Schorzenia",
     "Open Emergency Card on your iPhone.": "Otwórz aplikację Karta alarmowa na iPhonie.",
     "Allergies · %@": "Alergie · %@",
     "Emergency card": "Karta alarmowa",
     "Show blood type and allergies.": "Wyświetlaj grupę krwi i alergie.",
-
     "Open to set up": "Otwórz i ustaw",
     "None listed": "Nie podano alergii",
     "ALLERGIES · %@": "ALERGIE · %@",
@@ -207,14 +199,26 @@
     "CALL": "ZADZWOŃ",
     "No contact": "Brak kontaktu",
     "Show allergies, blood type and who to call.": "Wyświetlaj alergie, grupę krwi i kontakt alarmowy.",
-    "Open your card from Control Center or the Lock Screen.": "Otwieraj kartę z centrum sterowania lub ekranu blokady."
+    "Open your card from Control Center or the Lock Screen.": "Otwieraj kartę z centrum sterowania lub ekranu blokady.",
+    "This name can mean different medicines. Check the ingredient on your pack.": "Ta nazwa może oznaczać różne leki. Sprawdź substancję czynną na swoim opakowaniu.",
+    "Restricted in some countries. Check the rules before you travel.": "W niektórych krajach obowiązują ograniczenia. Przed podróżą sprawdź przepisy.",
+    "Not on the wallpaper or the QR card: %@. Shorten these to fit.": "Brak na tapecie i na karcie z kodem QR: %@. Skróć te dane, aby się zmieściły.",
+    "This doesn't fit in the safe area. Use the compact clock or shorten the allergy list.": "To się nie mieści w bezpiecznym obszarze. Użyj zegara kompaktowego lub skróć listę alergii.",
+    "Shortened to fit: %@.": "Skrócone z braku miejsca: %@.",
+    "Not all in the QR code, but printed on the card: %@.": "Nie w całości w kodzie QR, ale wydrukowane na karcie: %@.",
+    "The details are too long for a QR code, so the printed card has none.": "Danych jest za dużo na kod QR, więc na wydrukowanej karcie go nie ma.",
+    "Too much for the front of a wallet card. Shorten the allergy or condition list.": "Za dużo danych jak na przód karty do portfela. Skróć listę alergii lub schorzeń.",
+    "Too much for the back of a wallet card. Shorten the notes or medicine list.": "Za dużo danych jak na tył karty do portfela. Skróć uwagi lub listę leków.",
+    "Its details are removed from this iPhone, and widgets and Apple Watch will show %@ instead. This can't be undone.": "Jej dane zostaną usunięte z tego iPhone’a, a w widżetach i na Apple Watch będzie wyświetlana karta „%@”. Nie można tego cofnąć.",
+    "Cards are kept only on this iPhone and left out of backups. A new or restored iPhone starts empty.": "Karty są przechowywane tylko na tym iPhonie i nie trafiają do kopii zapasowych. Na nowym lub przywróconym iPhonie nie będzie żadnych kart."
   },
   "infoPlist": {
     "CFBundleDisplayName": "Karta alarmowa",
     "NSHealthShareUsageDescription": "Pozwala uzupełnić grupę krwi z aplikacji Zdrowie, gdy o to poprosisz. Tylko odczyt, a dane zostają na Twoim iPhonie.",
     "NSCameraUsageDescription": "Pozwala odczytać nazwę leku z etykiety. Obraz jest przetwarzany na iPhonie i nie jest zapisywany.",
     "NFCReaderUsageDescription": "Pozwala zapisać Twoje dane alarmowe na tagu NFC przyłożonym do iPhone’a.",
-    "NSPhotoLibraryAddUsageDescription": "Pozwala zapisać w Zdjęciach kartę na ekran blokady i obraz z kodem QR."
+    "NSPhotoLibraryAddUsageDescription": "Pozwala zapisać w Zdjęciach kartę na ekran blokady i obraz z kodem QR.",
+    "NSHealthUpdateUsageDescription": "Karta alarmowa nigdy nie zapisuje danych w aplikacji Zdrowie."
   },
   "allergies": {
     "penicillin": "Penicylina",

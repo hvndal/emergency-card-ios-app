@@ -1,0 +1,48 @@
+Acil Kart, ciddi alerjilerinizi, kan grubunuzu ve aranacak kişiyi iPhone’unuzun kilitli ekranında gösterir.
+Size yardım eden kişi, telefonunuzun kilidini açmadan bunları görebilir. Çevrimdışı çalışır.
+
+KARTINIZDA NELER VAR
+• Ciddi alerjiler
+• Kan grubu
+• Tıbbi durumlar
+• İlaçlar (etken madde adlarıyla)
+• Acil durumda aranacak kişi (ICE)
+• Organ bağışçılığı bilgisi
+• Kendi notlarınız
+• Seçtiğiniz ülkenin ambulans, polis ve itfaiye numaraları
+
+KİLİTLİ EKRAN İÇİN TASARLANDI
+Kartınızı iPhone’unuza göre boyutlandırılmış bir duvar kâğıdı olarak kaydedin. Önizleme, saatin ve bildirimlerin yerini gösterir; böylece önemli bir bilginin üstü kapanmaz. Beyaz, Siyah, Çam Yeşili veya Yüksek Karşıtlık görünümünü seçin, tam ekranda kontrol edin, ardından Fotoğraflar’dan duvar kâğıdı yapın.
+
+YAZDIRIN, GÖSTERİN, OKUTUN
+• Her kameranın okuyabildiği QR kodlu kart görseli; uygulama gerekmez
+• Yazdırmak için cüzdan boyutunda PDF
+• Kartınızı NFC etiketine veya bilekliğe yazın (etiket ya da bileklik ayrıca gerekir)
+
+HEP ELİNİZİN ALTINDA
+• Ana Ekran ve Kilitli Ekran araç takımları (widget)
+• Denetim Merkezi düğmesi
+• Siri
+• Apple Watch uygulaması ve kadran komplikasyonları
+• Kartı sesli okuma
+
+SEYAHATTE
+Gideceğiniz ülkeyi seçin; kart o ülkenin acil durum numaralarını gösterir. Yola çıkmadan önce numaraları kontrol edin. Kısa bir rehber, Seyahat Odağı kurmanıza yardımcı olur: Odağı açtığınızda kartınız kilitli ekrana gelir.
+
+TÜM AİLE İÇİN
+• Ailedeki her kişi için ayrı kart
+• İsteğe bağlı hatırlatıcı: altı ayda bir bilgilerinizi kontrol edin
+
+DOLDURMASI KOLAY
+• Kan grubunuzu Apple Sağlık’tan alın: isteğe bağlıdır; uygulama yalnızca okur ve yalnızca kan grubunuzu alır
+• İlaç etiketini kamerayla tarayın: tanınan marka adları etken madde adıyla eşleştirilir. Sonucu eczacınıza doğrulatın
+
+GİZLİLİK
+Hesap yok, reklam yok, takip yok. Bilgileriniz iPhone’unuzda saklanır, iOS tarafından şifrelenir ve yedeklere dahil edilmez. Araç takımları ve Apple Watch, telefon kilitliyken gösterebilmek için kısa bir özet alır; bunu kapatabilirsiniz. Kilitli ekranınızı, basılı kartınızı veya etiketinizi gören herkes üzerindekileri okuyabilir.
+
+TEK SEFERLİK SATIN ALIM
+Her şey dahil. Uygulama içi satın alma yok, abonelik yok.
+
+Arayüz, Türkçe dahil 21 dilde. iOS 18 veya sonraki bir sürümü kullanan iPhone’lar içindir.
+
+Acil Kart tıbbi bir cihaz değildir ve tıbbi tavsiye vermez. Tıbbi kararlar vermeden önce bir doktora veya eczacıya danışın.

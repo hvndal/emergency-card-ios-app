@@ -1,0 +1,1 @@
+veriryhmä,ICE,hätätiedot,allergiakortti,lääkelista,lukitusnäyttö,matka,widget,NFC,QR-koodi,ranneke

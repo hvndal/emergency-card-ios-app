@@ -1,1 +1,1 @@
-blood,group,contact,widget,wallpaper,NFC,tag,qr code,abroad,travel,medicine,carer,wallet,organ,donor
+blood,group,contact,widget,wallpaper,NFC,qr code,abroad,travel,medicine,carer,wallet,bracelet,kids

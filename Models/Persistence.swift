@@ -5,7 +5,7 @@ import SwiftData
 ///  - Store directory is `.complete` protected: unreadable while the phone is locked.
 ///    Lock-screen surfaces (widgets, Control, Watch) read `TriageSnapshot` instead.
 ///  - Excluded from device backups, so health data never lands in an iCloud backup.
-///    Trade-off: a restored/new phone starts empty, so the app offers an AirDrop/file export.
+///    Trade-off: a restored or new phone starts empty. Settings says so; moving cards over is not built yet.
 enum Persistence {
 
     static func storeDirectory() throws -> URL {

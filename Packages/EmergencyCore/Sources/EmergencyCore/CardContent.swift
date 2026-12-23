@@ -87,7 +87,7 @@ public struct CardContent: Sendable, Equatable {
         if bloodType != nil { ids.append(.bloodType) }
         if !conditions.isEmpty { ids.append(.conditions) }
         if !medications.isEmpty { ids.append(.medications) }
-        if contactPhone != nil { ids.append(.contact) }
+        if contactPhone != nil || contactName != nil { ids.append(.contact) }
         if notes != nil { ids.append(.notes) }
         if donor != nil { ids.append(.donor) }
         return ids
@@ -100,9 +100,7 @@ extension CardContent {
         func line(_ label: LocalizedText, _ values: [String]) -> String? {
             values.isEmpty ? nil : "\(label.primary): \(values.joined(separator: ", "))"
         }
-        let contact = contactPhone.map { phone in
-            [contactName, SpokenCard.spokenDigits(phone)].compactMap { $0 }.filter { !$0.isEmpty }
-        } ?? []
+        let contact = [contactName, contactPhone.map(SpokenCard.spokenDigits)].compactMap { $0 }.filter { !$0.isEmpty }
         let parts: [String?] = numbers.map { "\($0.label.primary): \($0.number)" } + [
             line(allergyHeader, allergies.map(\.primary)),
             line(bloodHeader, bloodType.map { [SpokenCard.spokenBloodType($0)] } ?? []),
@@ -130,7 +128,8 @@ public enum CardContentBuilder {
                 secondary = h.text == p.text ? nil : h.text
                 secondaryDraft = h.isFallback
             }
-            return LocalizedText(primary: p.text, secondary: secondary,
+            let shown = plan.isDual ? p.text : glossary.cardText(section, id: id, language: primaryLang) ?? p.text
+            return LocalizedText(primary: shown, secondary: secondary,
                                  isDraft: p.isFallback || (plan.isDual && !p.isReviewed) || secondaryDraft)
         }
         func header(_ id: String) -> LocalizedText {
@@ -179,13 +178,11 @@ public enum CardContentBuilder {
         let allergies = items(.allergy, ids: input.allergyIDs, typed: input.customAllergies)
         let conditions = items(.condition, ids: input.conditionIDs, typed: input.customConditions)
 
-        let meds = input.medications.map { m -> String in
-            if let inn = m.inn, !inn.isEmpty, inn.lowercased() != m.name.lowercased() { return "\(inn) (\(m.name))" }
-            return m.name
-        }
+        let meds = input.medications.map(\.displayName)
 
         let blood = input.bloodType.flatMap { $0.trimmingCharacters(in: .whitespaces).isEmpty ? nil : $0 }
         let phone = input.contactPhone.flatMap { $0.trimmingCharacters(in: .whitespaces).isEmpty ? nil : $0 }
+        let name = input.contactName.flatMap { $0.trimmingCharacters(in: .whitespaces).isEmpty ? nil : $0 }
 
         let typed = input.notes?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         var notes: LocalizedText?
@@ -206,7 +203,7 @@ public enum CardContentBuilder {
                            conditionHeader: header("conditions"), conditions: conditions,
                            medicationHeader: header("medications"), medications: meds,
                            contactHeader: header("emergency_contact"),
-                           contactName: input.contactName, contactPhone: phone,
+                           contactName: name, contactPhone: phone,
                            donor: input.isOrganDonor ? localized(.ui, "organ_donor") : nil,
                            notesHeader: header("notes"), notes: notes, notesTranslationMarker: marker)
     }

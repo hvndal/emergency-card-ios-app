@@ -1,5 +1,5 @@
-Tarjeta SOS es tu tarjeta de emergencia en el iPhone: alergias graves, grupo sanguíneo y a quién llamar.
-Guárdala como fondo de la pantalla de bloqueo y se podrá leer sin desbloquear. Funciona sin conexión.
+Tarjeta SOS pone tus datos de emergencia en la pantalla del iPhone: alergias graves, grupo sanguíneo y a quién llamar.
+Guarda la tarjeta como fondo de la pantalla de bloqueo y se podrá leer sin desbloquear el móvil. Funciona sin conexión.
 
 QUÉ LLEVA TU TARJETA
 • Alergias graves
@@ -13,7 +13,7 @@ QUÉ LLEVA TU TARJETA
 EN LA PANTALLA DE BLOQUEO
 • Imagen a la medida de tu iPhone
 • La vista previa enseña dónde quedan el reloj y las notificaciones, para que no tapen nada importante
-• Cuatro estilos: Blanco, Negro, Pino y Alto contraste
+• Cuatro estilos: Blanco, Negro, Verde pino y Alto contraste
 • Vista previa a pantalla completa
 
 CÓDIGO QR, PAPEL Y NFC
@@ -29,23 +29,24 @@ SIEMPRE A MANO
 
 FAMILIA Y VIAJES
 • Tarjetas para varias personas: la tuya, la de tus hijos, la de tus padres
-• Elige el país al que viajas y la tarjeta muestra sus números de emergencia
+• Elige el país al que viajas y la tarjeta muestra sus números de emergencia (compruébalos antes de salir)
 • Guía para crear un modo de concentración de viaje
-• Borrador de traducción de tus notas con Traducir de Apple, para que lo revises antes de usarlo
 
 DETALLES QUE AYUDAN
 • Importa tu grupo sanguíneo desde la app Salud de Apple (opcional y de solo lectura)
-• Escanea la etiqueta de un medicamento con la cámara para obtener su nombre genérico y confírmalo con tu farmacéutico
+• Escanea la etiqueta de un medicamento con la cámara para buscar su nombre genérico y confírmalo con tu farmacéutico
 • La app puede leer la tarjeta en voz alta
 • Recordatorio cada seis meses para revisar que todo sigue al día
 
-PRIVADA POR DISEÑO
+PRIVACIDAD
 • Sin cuenta, sin anuncios y sin rastreo
-• Tus datos se quedan en tu iPhone, cifrados por iOS y fuera de las copias de seguridad
+• Tus datos se guardan en tu iPhone, cifrados por iOS y fuera de las copias de seguridad
+• Los widgets y el Apple Watch usan un resumen de la tarjeta que se ve con el móvil bloqueado; puedes desactivarlo
+• Quien vea tu pantalla de bloqueo, tu tarjeta o tu etiqueta podrá leer lo que pone
 
 UNA SOLA COMPRA
 Se compra una vez y lo incluye todo: sin compras dentro de la app y sin suscripciones.
 
 Para iPhone con iOS 18 o posterior. Interfaz en 21 idiomas.
 
-Tarjeta SOS no es un dispositivo médico ni ofrece consejo médico: consulta a un médico o farmacéutico.
+Tarjeta SOS no es un producto sanitario ni ofrece consejo médico: consulta a un médico o farmacéutico.

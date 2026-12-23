@@ -5,8 +5,11 @@ import EmergencyCore
 /// Everything is laid out in PDF points from real millimetres (85.6 x 53.98 mm per face).
 struct CR80SheetView: View {
     let content: CardContent
-    let payload: QRPayloadBuilder.Result
+    /// The QR picture for the back; nil when the details don't fit in one.
+    let code: UIImage?
     let theme: CardThemeID
+    /// Type size step, chosen by the exporter so that nothing is cut off either face.
+    var scale: CGFloat = 1
     var marginMM: Double = 10
 
     private var faceW: CGFloat { CGFloat(CR80.widthPoints) }
@@ -18,12 +21,12 @@ struct CR80SheetView: View {
         let sheet = CR80.foldSheetPoints(marginMM: marginMM)
         ZStack(alignment: .topLeading) {
             Color.white
-            Face(content: content, theme: theme, payload: nil)
+            Face(content: content, theme: theme, isBack: false, code: nil, scale: scale)
                 .frame(width: faceW, height: faceH)
                 .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
                 .offset(x: margin, y: margin)
             // Upside down on the sheet, so it reads upright once folded behind the front.
-            Face(content: content, theme: theme, payload: payload)
+            Face(content: content, theme: theme, isBack: true, code: code, scale: scale)
                 .frame(width: faceW, height: faceH)
                 .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
                 .rotationEffect(.degrees(180))
@@ -55,23 +58,28 @@ struct CR80SheetView: View {
         }
     }
 
-    /// Front (payload == nil): numbers, blood type, allergies, conditions. Back: meds, contact, QR, donor.
-    private struct Face: View {
+    /// Front: numbers, blood type, allergies, conditions. Back: meds, contact, notes, donor and the QR code.
+    /// Nothing has a line limit: the exporter measures each face and picks a type size at which all of it fits.
+    struct Face: View {
         let content: CardContent
         let theme: CardThemeID
-        let payload: QRPayloadBuilder.Result?
+        let isBack: Bool
+        let code: UIImage?
+        let scale: CGFloat
 
         var body: some View {
             let c = theme.colors
             let primary = ScriptStyle(language: content.plan.primaryLanguage)
             ZStack(alignment: .topLeading) {
                 c.background
-                if payload == nil { front(c, primary) } else { back(c, primary) }
+                if isBack { back(c, primary) } else { front(c, primary) }
             }
             .environment(\.cardTheme, theme)
         }
 
-        /// Every entry is printed: short lists one per line, long ones run together and shrink to fit.
+        private func size(_ points: CGFloat) -> CGFloat { max(5.5, points * scale) }
+
+        /// Short lists one per line, long ones run together.
         private func list(_ items: [String]) -> String {
             items.joined(separator: items.count <= 4 ? "\n" : " · ")
         }
@@ -94,19 +102,20 @@ struct CR80SheetView: View {
                 HStack(alignment: .top, spacing: 10) {
                     if let blood = content.bloodType {
                         VStack(alignment: .leading, spacing: 0) {
-                            Text(content.bloodHeader.primary).font(DesignTokens.Typeface.script(6.5, weight: .bold)).foregroundStyle(c.inkSecondary)
-                            Text(BidiText.isolateLTR(blood)).font(DesignTokens.Typeface.display(36, relativeTo: .largeTitle)).foregroundStyle(c.accent)
+                            Text(content.bloodHeader.primary).font(DesignTokens.Typeface.script(size(6.5), weight: .bold)).foregroundStyle(c.inkSecondary)
+                            Text(BidiText.isolateLTR(blood)).font(DesignTokens.Typeface.display(36 * scale, relativeTo: .largeTitle)).foregroundStyle(c.accent)
                         }
                     }
                     if !allergies.isEmpty {
                         VStack(alignment: .leading, spacing: 1) {
-                            Text(content.allergyHeader.primary).font(DesignTokens.Typeface.script(7.5, weight: .bold)).foregroundStyle(c.alert)
+                            Text(content.allergyHeader.primary).font(DesignTokens.Typeface.script(size(7.5), weight: .bold)).foregroundStyle(c.alert)
                             Text(list(allergies.map(\.primary)))
-                                .font(DesignTokens.Typeface.script(allergies.count <= 4 ? 13 : 11, weight: .bold))
-                                .foregroundStyle(c.ink).lineLimit(5).minimumScaleFactor(0.5)
+                                .font(DesignTokens.Typeface.script(size(allergies.count <= 4 ? 13 : 11), weight: .bold))
+                                .foregroundStyle(c.ink)
+                                .fixedSize(horizontal: false, vertical: true)
                             if let caption = captions.isEmpty ? content.allergyHeader.secondary : captions.joined(separator: " · ") {
-                                Text(caption).font(DesignTokens.Typeface.ui(6, weight: .medium)).foregroundStyle(c.inkSecondary)
-                                    .lineLimit(2).minimumScaleFactor(0.7)
+                                Text(caption).font(DesignTokens.Typeface.ui(size(6), weight: .medium)).foregroundStyle(c.inkSecondary)
+                                    .fixedSize(horizontal: false, vertical: true)
                             }
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -116,8 +125,8 @@ struct CR80SheetView: View {
                     Text(content.conditions.map { item in
                             ([item.primary] + [item.secondary].compactMap { $0 }).joined(separator: " / ")
                         }.joined(separator: "  ·  "))
-                        .font(DesignTokens.Typeface.script(8, weight: .bold)).foregroundStyle(c.ink)
-                        .lineLimit(3).minimumScaleFactor(0.6)
+                        .font(DesignTokens.Typeface.script(size(8), weight: .bold)).foregroundStyle(c.ink)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             .environment(\.layoutDirection, primary.layoutDirection)
@@ -127,30 +136,46 @@ struct CR80SheetView: View {
 
         private func back(_ c: ThemeColors, _ primary: ScriptStyle) -> some View {
             HStack(alignment: .top, spacing: 8) {
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: 3) {
                     if !content.medications.isEmpty {
-                        Text(content.medicationHeader.primary).font(DesignTokens.Typeface.script(6.5, weight: .bold)).foregroundStyle(c.inkSecondary)
+                        Text(content.medicationHeader.primary).font(DesignTokens.Typeface.script(size(6.5), weight: .bold)).foregroundStyle(c.inkSecondary)
                         Text(list(content.medications))
-                            .font(DesignTokens.Typeface.ui(7.5, weight: .semibold)).foregroundStyle(c.ink)
-                            .lineLimit(5).minimumScaleFactor(0.5)
+                            .font(DesignTokens.Typeface.ui(size(7.5), weight: .semibold)).foregroundStyle(c.ink)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
-                    if let phone = content.contactPhone {
-                        Text(content.contactHeader.primary).font(DesignTokens.Typeface.script(6.5, weight: .bold)).foregroundStyle(c.inkSecondary)
-                        Text(BidiText.isolateLTR([content.contactName, phone].compactMap { $0 }.joined(separator: " · ")))
-                            .font(DesignTokens.Typeface.ui(9, weight: .semibold)).foregroundStyle(c.ink).lineLimit(1).minimumScaleFactor(0.6)
+                    if content.contactName != nil || content.contactPhone != nil {
+                        Text(content.contactHeader.primary).font(DesignTokens.Typeface.script(size(6.5), weight: .bold)).foregroundStyle(c.inkSecondary)
+                        if let name = content.contactName {
+                            Text(verbatim: BidiText.isolateAuto(name))
+                                .font(DesignTokens.Typeface.ui(size(8), weight: .semibold)).foregroundStyle(c.ink)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        // Its own line, isolated: never cut off, never reordered by a right-to-left name.
+                        if let phone = content.contactPhone {
+                            Text(verbatim: BidiText.isolateLTR(phone))
+                                .font(DesignTokens.Typeface.ui(size(9), weight: .semibold)).foregroundStyle(c.ink)
+                                .lineLimit(1).minimumScaleFactor(0.7)
+                        }
                     }
                     if let notes = content.notes {
-                        Text(notes.primary).font(DesignTokens.Typeface.script(6.5, weight: .medium)).foregroundStyle(c.ink)
-                            .lineLimit(2).minimumScaleFactor(0.7)
+                        Text(notes.primary).font(DesignTokens.Typeface.script(size(6.5), weight: .medium)).foregroundStyle(c.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                        if let original = notes.secondary {
+                            Text(original).font(DesignTokens.Typeface.ui(size(6), weight: .medium)).foregroundStyle(c.inkSecondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        if let marker = content.notesTranslationMarker {
+                            Text(marker).font(.system(size: 5.5, weight: .bold, design: .monospaced)).foregroundStyle(c.inkSecondary)
+                        }
                     }
                     if let donor = content.donor {
-                        Text(donor.primary).font(DesignTokens.Typeface.script(7, weight: .medium)).foregroundStyle(c.inkSecondary)
+                        Text(donor.primary).font(DesignTokens.Typeface.script(size(7), weight: .medium)).foregroundStyle(c.inkSecondary)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                if let payload, let img = QRImage.make(text: payload.text, pixelSide: 600) {
+                if let code {
                     VStack(spacing: 2) {
-                        Image(uiImage: img).interpolation(.none).resizable().frame(width: 66, height: 66)
+                        Image(uiImage: code).interpolation(.none).resizable().frame(width: 66, height: 66)
                             .padding(3).background(Color.white)
                         Text("Scan: works offline").font(DesignTokens.Typeface.ui(5.5, weight: .medium)).foregroundStyle(c.inkSecondary)
                     }

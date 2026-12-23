@@ -56,12 +56,8 @@ final class NFCWriter: NSObject, NFCTagReaderSessionDelegate, @unchecked Sendabl
                 }
                 tag.writeNDEF(NFCNDEFMessage(records: [record])) { error in
                     guard error == nil else { return Self.fail(active, String(localized: "Writing failed. Try again.")) }
-                    var message = String(localized: "Tag written.")
-                    if !payload.droppedFields.isEmpty {
-                        let names = payload.droppedFields.map(QRPayloadBuilder.fieldName).formatted(.list(type: .and))
-                        message += " " + String(localized: "Left off to fit: \(names).")
-                    }
-                    active.alertMessage = message
+                    let lines = [String(localized: "Tag written.")] + payload.fitMessages.map { String(localized: $0) }
+                    active.alertMessage = lines.joined(separator: " ")
                     active.invalidate()
                 }
             }

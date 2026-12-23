@@ -1,1 +1,1 @@
-tipo,sangre,pantalla,bloqueo,contacto,identificación,viaje,NFC,pulsera,widget,medicamentos,niños
+tipo,sangre,pantalla,bloqueo,contacto,urgencias,911,viaje,pulsera,NFC,widget,niños,fondo,médicos,ICE

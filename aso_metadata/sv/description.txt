@@ -1,0 +1,43 @@
+Med Nödkort har du dina allergier, din blodgrupp och din nödkontakt på låsskärmen på din iPhone.
+Den som hjälper dig kan läsa det utan att låsa upp telefonen. Appen fungerar offline.
+
+[DET HÄR STÅR PÅ KORTET]
+• Allvarliga allergier
+• Blodgrupp
+• Sjukdomar
+• Läkemedel (substansnamn)
+• Din nödkontakt (ICE)
+• Organdonator
+• Dina egna anteckningar
+• Nödnummer till ambulans, polis och räddningstjänst i det land du väljer
+
+[ANPASSAT FÖR LÅSSKÄRMEN]
+Spara kortet som en bakgrundsbild i rätt storlek för din iPhone. Förhandsvisningen visar var klockan och notiserna hamnar, så att inget viktigt täcks. Välj Vit, Svart, Tallgrön eller Hög kontrast, titta i helskärm och ställ in den som bakgrundsbild från Bilder.
+
+[SKRIV UT, VISA ELLER BLIPPA]
+• Spara en bild med QR-kod som vilken kamera som helst kan läsa, utan app
+• Skapa en PDF i plånboksformat att skriva ut
+• Skriv kortet till en NFC-tagg eller ett NFC-armband (kräver NFC-tagg eller -armband)
+
+[ALLTID NÄRA TILL HANDS]
+Widgetar på hemskärmen och låsskärmen, en knapp i Kontrollcenter och Siri. Det finns också en app för Apple Watch med komplikationer, och appen kan läsa upp kortet.
+
+[PÅ RESA]
+Välj landet du reser till, så visar kortet nödnumren där. En kort guide hjälper dig att ställa in ett resefokus, så att kortet visas på låsskärmen när du slår på det. Kontrollera de lokala numren innan du litar på dem.
+
+[FÖR HELA FAMILJEN]
+Skapa ett kort för varje person. Du kan få en påminnelse var sjätte månad om att se över att uppgifterna fortfarande stämmer.
+
+[SNABBARE ATT FYLLA I]
+• Hämta din blodgrupp från Apple Hälsa. Det är valfritt, och appen läser bara blodgruppen.
+• Skanna en läkemedelsetikett med kameran för att lägga till substansnamnet. Stäm av med apoteket.
+
+[PRIVAT FRÅN GRUNDEN]
+Inget konto, ingen reklam, ingen spårning. Uppgifterna sparas på din iPhone, krypteras av iOS och tas inte med i säkerhetskopior. Widgetar och Apple Watch får en kort sammanfattning så att de kan visa den när telefonen är låst, och det kan du stänga av. Alla som ser din låsskärm, ditt kort eller din tagg kan läsa det som står där.
+
+[KÖP EN GÅNG]
+Allt ingår. Inga köp i appen och ingen prenumeration.
+
+Appen finns på svenska, engelska och 19 andra språk. För iPhone med iOS 18 eller senare.
+
+Nödkort är ingen medicinteknisk produkt och ger inga medicinska råd. Rådfråga läkare eller apotekspersonal innan du fattar medicinska beslut.

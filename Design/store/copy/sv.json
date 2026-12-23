@@ -1,0 +1,11 @@
+{
+  "search_query": "nödkort",
+  "panels": [
+    {"headline": "Nödinfo på låsskärmen", "sub": "Allergier och blodgrupp syns utan att låsa upp"},
+    {"headline": "Fyll i en gång", "sub": "Allergier, läkemedel, blodgrupp och vem man ska ringa"},
+    {"headline": "Ska du ut och resa?", "sub": "Kortet visar nödnumren i landet du väljer"},
+    {"headline": "Spara, skriv ut eller blippa", "sub": "Bakgrundsbild, QR-kort, plånbokskort eller NFC-tagg"},
+    {"headline": "Även på handleden", "sub": "App för Apple Watch och widgetar"},
+    {"headline": "Privat från grunden", "sub": "Inget konto, ingen reklam. Sparas på din iPhone."}
+  ]
+}

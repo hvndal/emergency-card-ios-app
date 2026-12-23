@@ -7,6 +7,8 @@ import EmergencyCore
 enum WidgetSync {
     static let enabledKey = "widgets.enabled"
     static let profileKey = "widgets.profileID"
+    /// Set when a deletion moved widgets to another person, so the card stays named even if only one is left.
+    static let namedKey = "widgets.named"
 
     static func shownProfile(in profiles: [Profile], chosen: String) -> Profile? {
         profiles.first { $0.id.uuidString == chosen } ?? profiles.min { $0.sortIndex < $1.sortIndex }
@@ -19,9 +21,10 @@ enum WidgetSync {
         let profiles = (try? context.fetch(FetchDescriptor<Profile>())) ?? []
         var snapshot: TriageSnapshot?
         if enabled, let profile = shownProfile(in: profiles, chosen: chosen), let glossary = try? GlossaryStore.bundled() {
-            // The name only matters once this iPhone holds more than one card.
+            // The name only matters once this iPhone holds, or has held, more than one person's card.
+            let named = profiles.count > 1 || UserDefaults.standard.bool(forKey: namedKey)
             snapshot = profile.triageSnapshot(glossary: glossary, language: profile.homeLanguage,
-                                              title: profiles.count > 1 ? profile.displayName : "")
+                                              title: named ? profile.displayName : "")
         }
         if let url = SnapshotStore.defaultFileURL() {
             if let snapshot {

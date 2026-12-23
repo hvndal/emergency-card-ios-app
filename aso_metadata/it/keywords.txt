@@ -1,1 +1,1 @@
-cartella,clinica,gruppo,sanguigno,contatto,numeri,ICE,carta,viaggio,farmaci,widget,NFC,bambini,tag
+cartella,clinica,gruppo,sanguigno,contatto,numeri,112,ICE,viaggio,farmaci,sfondo,widget,NFC,bambini

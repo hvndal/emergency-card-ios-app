@@ -529,6 +529,138 @@
         }
       }
     },
+    "NSHealthUpdateUsageDescription": {
+      "comment": "Health permission prompt for writing; the app never writes",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تطبيق «بطاقة الطوارئ» لا يكتب أي بيانات في تطبيق «صحتي» أبدًا."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nødkort skriver aldrig til Apple Sundhed."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Notfallkarte schreibt niemals Daten in Apple Health."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emergency Card never writes to Apple Health."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tarjeta SOS nunca escribe datos en la app Salud."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hätäkortti ei koskaan kirjoita tietoja Terveys-appiin."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Carte Urgence n’écrit jamais de données dans l’app Santé."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "האפליקציה ״כרטיס חירום״ לעולם לא כותבת נתונים ל״בריאות״."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "इमरजेंसी कार्ड Apple सेहत में कभी कुछ नहीं लिखता।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Scheda SOS non scrive mai dati nell'app Salute."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "「緊急カード」が「ヘルスケア」にデータを書き込むことはありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "응급 카드는 Apple 건강에 어떤 데이터도 기록하지 않습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "«Nødkort» skriver aldri til Apple Helse."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Noodkaart schrijft nooit gegevens naar Apple Gezondheid."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Karta alarmowa nigdy nie zapisuje danych w aplikacji Zdrowie."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O Cartão SOS nunca grava dados no app Saúde."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O Cartão SOS nunca escreve dados na app Saúde."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nödkort skriver aldrig till Apple Hälsa."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Acil Kart, Apple Sağlık’a asla veri yazmaz."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "“急救卡”绝不会向“健康” App 写入数据。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "「緊急醫療卡」絕不會將資料寫入「健康」App。"
+          }
+        }
+      }
+    },
     "NSPhotoLibraryAddUsageDescription": {
       "comment": "Photos permission prompt",
       "extractionState": "manual",

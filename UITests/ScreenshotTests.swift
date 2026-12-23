@@ -19,14 +19,11 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(app.buttons["edit"].waitForExistence(timeout: 20))
         capture(app, "home")
 
-        // The lock screen as a stranger sees it: black card, no notifications in the way.
+        // The lock screen as a stranger sees it: black card.
         app.buttons["simulator"].tap()
         XCTAssertTrue(app.buttons["fullscreen"].waitForExistence(timeout: 10))
         app.swipeUp()
         app.buttons["theme-oledObsidian"].tap()
-        let fewer = app.steppers.firstMatch.buttons.element(boundBy: 0)
-        fewer.tap()
-        fewer.tap()
         app.swipeDown()
         app.buttons["fullscreen"].tap()
         let fullScreen = app.descendants(matching: .any)["fullscreen-view"]

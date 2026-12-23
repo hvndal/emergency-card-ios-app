@@ -1,0 +1,11 @@
+{
+  "search_query": "hätäkortti",
+  "panels": [
+    {"headline": "Hätätiedot lukitulla näytöllä", "sub": "Allergiat ja veriryhmä näkyvät avaamatta lukitusta"},
+    {"headline": "Täytä kerran", "sub": "Allergiat, lääkkeet, veriryhmä ja kenelle soittaa"},
+    {"headline": "Lähdössä ulkomaille?", "sub": "Kortissa näkyvät valitsemasi maan hätänumerot"},
+    {"headline": "Tallenna, tulosta tai käytä NFC:tä", "sub": "Taustakuva, QR-kortti, lompakkokortti tai NFC-tunniste"},
+    {"headline": "Myös ranteessa", "sub": "Apple Watch -appi ja widgetit"},
+    {"headline": "Yksityisyys edellä", "sub": "Ei tiliä, ei mainoksia. Tiedot pysyvät iPhonessasi."}
+  ]
+}

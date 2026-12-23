@@ -26,6 +26,19 @@ final class WatchModel: NSObject, WCSessionDelegate {
         WCSession.default.activate()
     }
 
+    /// Runs when the system wakes the app with a new summary from the iPhone, so the complication never keeps
+    /// old or deleted details until someone happens to open the app.
+    func receivePending() async {
+        guard WCSession.isSupported() else { return }
+        // Delivery follows activation. Wait for both, but never hold the background task open for long.
+        var tries = 0
+        while tries < 50, WCSession.default.activationState != .activated || WCSession.default.hasContentPending {
+            try? await Task.sleep(for: .milliseconds(100))
+            tries += 1
+        }
+        if let data = WCSession.default.receivedApplicationContext["snapshot"] as? Data { apply(data) }
+    }
+
     private func apply(_ data: Data) {
         let received = SnapshotStore.decode(data)
         snapshot = received

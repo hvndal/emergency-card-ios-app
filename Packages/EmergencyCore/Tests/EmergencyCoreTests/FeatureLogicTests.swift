@@ -41,7 +41,7 @@ import Foundation
     @Test func readsAllergiesBloodAndContactInTheRequestedLanguage() {
         let input = CardInput(homeLanguage: "en", destinationLanguage: "ja", bloodType: "O-",
                               allergyIDs: ["penicillin"], contactName: "Sam", contactPhone: "+44 7700 900123")
-        let lines = SpokenCard.sentences(for: input, language: "ja", glossary: glossary)
+        let lines = SpokenCard.lines(for: input, language: "ja", glossary: glossary).map(\.text)
         #expect(lines.count == 3)
         #expect(lines[0].hasPrefix("重度のアレルギーがあります"))
         #expect(lines[1].contains("O \u{2212}"))
@@ -57,7 +57,18 @@ import Foundation
     }
 
     @Test func saysNothingForAnEmptyCard() {
-        #expect(SpokenCard.sentences(for: CardInput(homeLanguage: "en"), language: "en", glossary: glossary).isEmpty)
+        #expect(SpokenCard.lines(for: CardInput(homeLanguage: "en"), language: "en", glossary: glossary).isEmpty)
+    }
+
+    @Test func readsMedicinesAndNotesWithTheRightVoice() {
+        let input = CardInput(homeLanguage: "en", destinationLanguage: "ja",
+                              medications: [.init(name: "Lantus", inn: "Insulin glargine")], notes: "I am deaf.")
+        let lines = SpokenCard.lines(for: input, language: "ja", glossary: glossary)
+        #expect(lines.contains { $0.text.contains("Insulin glargine (Lantus)") && $0.language == "ja" })
+        #expect(lines.contains { $0.text == "I am deaf." && $0.language == "en" })
+        let home = SpokenCard.lines(for: input, language: "en", glossary: glossary)
+        #expect(home.allSatisfy { $0.language == "en" })
+        #expect(home.last?.text.hasSuffix("I am deaf.") == true)
     }
 }
 

@@ -1,2 +1,2 @@
-"Show my ${applicationName}" = "Näytä sovellus ${applicationName}";
-"Open my ${applicationName}" = "Avaa sovellus ${applicationName}";
+"Show my ${applicationName}" = "Näytä ${applicationName}";
+"Open my ${applicationName}" = "Avaa ${applicationName}";
