@@ -16,6 +16,8 @@ public struct DrugEntry: Codable, Sendable, Hashable, Identifiable {
     public let controlled: Bool
     /// Brand text can mean different formulations by country: UI must warn, not auto-trust.
     public let ambiguous: Bool
+    /// The same name is a different medicine in another country (Benadryl, Flomax): no generic name is added.
+    public let variesByMarket: Bool
 
     public var id: String { INNIndex.normalize(brand) }
 
@@ -25,12 +27,13 @@ public struct DrugEntry: Codable, Sendable, Hashable, Identifiable {
         return "\(inn) (\(alt))"
     }
 
-    enum CodingKeys: String, CodingKey { case brand, inn, alt, combo, controlled, ambiguous }
+    enum CodingKeys: String, CodingKey { case brand, inn, alt, combo, controlled, ambiguous, variesByMarket }
 
-    public init(brand: String, inn: String, alt: String? = nil,
-                combo: Bool = false, controlled: Bool = false, ambiguous: Bool = false) {
+    public init(brand: String, inn: String, alt: String? = nil, combo: Bool = false,
+                controlled: Bool = false, ambiguous: Bool = false, variesByMarket: Bool = false) {
         self.brand = brand; self.inn = inn; self.alt = alt
         self.combo = combo; self.controlled = controlled; self.ambiguous = ambiguous
+        self.variesByMarket = variesByMarket
     }
 
     public init(from decoder: Decoder) throws {
@@ -41,6 +44,7 @@ public struct DrugEntry: Codable, Sendable, Hashable, Identifiable {
         combo = try c.decodeIfPresent(Bool.self, forKey: .combo) ?? false
         controlled = try c.decodeIfPresent(Bool.self, forKey: .controlled) ?? false
         ambiguous = try c.decodeIfPresent(Bool.self, forKey: .ambiguous) ?? false
+        variesByMarket = try c.decodeIfPresent(Bool.self, forKey: .variesByMarket) ?? false
     }
 }
 
@@ -75,17 +79,19 @@ public struct INNIndex: Sendable {
         try INNIndex(data: CoreResources.data(named: "inn_drugs"))
     }
 
+    /// Without case, accents or full-width forms (a Japanese or Chinese keyboard's "Ｔｙｌｅｎｏｌ" and "＋").
+    private static func folded(_ text: String) -> String {
+        text.folding(options: [.diacriticInsensitive, .caseInsensitive, .widthInsensitive], locale: nil)
+    }
+
     /// Lowercase, diacritics folded, letters only: "Toprol-XL" -> "toprolxl", "Z-Pak" -> "zpak".
     public static func normalize(_ text: String) -> String {
-        let folded = text.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil)
-        return String(folded.filter { $0.isLetter })
+        String(folded(text).filter { $0.isLetter })
     }
 
     /// Words in the typed text, split on anything that is not a letter, so doses ("500mg", "20 mg") drop out.
     private static func tokens(_ text: String) -> [String] {
-        text.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil)
-            .split(whereSeparator: { !$0.isLetter })
-            .map(String.init)
+        folded(text).split(whereSeparator: { !$0.isLetter }).map(String.init)
     }
 
     /// Exact brand match anywhere in the text, longest word-run first.
@@ -110,19 +116,51 @@ public struct INNIndex: Sendable {
         let typed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         let brand = Self.normalize(entry.brand)
         let letters = Self.normalize(typed)
+        let generic = entry.variesByMarket ? nil : entry.displayName
         // Still typing the name ("Lo" picked as Lomotil): keep the full brand name.
         if typed.isEmpty || (!letters.isEmpty && letters != brand && brand.hasPrefix(letters)
                              && !typed.contains(where: \.isNumber)) {
-            return (entry.brand, entry.displayName)
+            return (entry.brand, generic)
         }
-        return (typed, Self.onlyDose(besides: entry, in: typed) ? entry.displayName : nil)
+        return (typed, Self.onlyDose(besides: entry, in: typed) ? generic : nil)
+    }
+
+    /// The same for a scanned box: words seen anywhere else on it ("PM", "+ codeine") count too.
+    public func resolve(_ entry: DrugEntry, for text: String, alsoSeen: some Sequence<String>)
+        -> (name: String, inn: String?) {
+        let pick = resolve(entry, for: text)
+        if !entry.combo, alsoSeen.contains(where: Self.hintsAtAnotherIngredient) { return (pick.name, nil) }
+        return pick
+    }
+
+    private static let otherIngredientWords: Set<String> = [
+        "+", "pm", "plus", "extra", "cold", "flu", "sinus", "night", "nighttime", "codeine", "codein", "codeina",
+        "caffeine", "cafeine", "cafeina", "coffein", "d", "hct", "hctz", "comp", "duo",
+    ]
+
+    /// Words on a pack that point at a second ingredient or another version of a brand.
+    static func hintsAtAnotherIngredient(_ text: String) -> Bool {
+        // "d'ibuprofène" is French grammar, not a "-D" version.
+        let list = words(of: text.replacingOccurrences(of: #"d['’]"#, with: " ", options: [.regularExpression, .caseInsensitive]))
+        return list.indices.contains { i in
+            let word = list[i].word
+            guard otherIngredientWords.contains(word) else { return false }
+            let before = i > 0 ? list[i - 1].word : "", after = i + 1 < list.count ? list[i + 1].word : ""
+            switch word {
+            case "extra": return !["strength", "dose", "doses"].contains(after)   // "Extra Strength"
+            case "night", "cold": return !["at", "every", "each", "per", "the", "a", "in"].contains(before)
+            default: return true
+            }
+        }
     }
 
     private static let massUnits: Set<String> = ["mg", "mcg", "µg", "μg", "ug", "g", "iu", "ui", "unit", "units",
-                                                 "u", "mmol", "meq", "%"]
+                                                 "u", "mmol", "meq", "%", "microgram", "micrograms", "milligram",
+                                                 "milligrams", "gram", "grams", "мг", "мкг"]
     private static let volumeUnits: Set<String> = ["ml", "l"]
     private static let timeUnits: Set<String> = ["h", "hr", "hrs", "hour", "hours"]
-    private static let units = massUnits.union(volumeUnits).union(timeUnits).union(["x"])
+    /// What one strength can be given per: "mcg/dose", "mg/day".
+    private static let perDose: Set<String> = ["dose", "actuation", "puff", "spray", "inhalation", "tab", "tablet", "day"]
     /// How a medicine is packed: a number before one of these counts items and is not a strength.
     private static let packWords: Set<String> = [
         "tablet", "tablets", "tab", "tabs", "capsule", "capsules", "cap", "caps", "caplet", "caplets", "softgel",
@@ -132,35 +170,64 @@ public struct INNIndex: Sendable {
     private static let neutralWords: Set<String> = packWords.union([
         "liqui", "film", "coated", "oral", "daily", "once", "twice", "weekly", "morning", "xr", "xl", "sr", "er",
         "cr", "la", "mr", "ec", "odt", "jr", "junior", "kwikpen", "flexpen", "flextouch", "solostar", "penfill",
-        "inhaler", "evohaler", "accuhaler", "diskus", "turbuhaler", "respimat",
+        "inhaler", "evohaler", "accuhaler", "diskus", "turbuhaler", "respimat", "hfa",
     ])
 
+    /// Arabic, Persian and Devanagari digits read like ASCII ones; "²" or "½" are not digits.
+    private static func decimalDigit(_ character: Character) -> Character? {
+        guard character.unicodeScalars.count == 1,
+              character.unicodeScalars.first?.properties.generalCategory == .decimalNumber,
+              let value = character.wholeNumberValue else { return nil }
+        return Character(String(value))
+    }
+
+    /// Letters and figures, plus the signs that can join a second ingredient ("+", "&", "/", "➕").
     private static func words(of text: String) -> [(word: String, isNumber: Bool)] {
         var out: [(word: String, isNumber: Bool)] = []
         var current = "", numeric = false
         func flush() {
+            guard !current.isEmpty else { return }
             // "500," in a list is 500.
             while numeric, let last = current.last, last == "." || last == "," { current.removeLast() }
-            if !current.isEmpty { out.append((current, numeric)); current = "" }
+            if numeric, current == "000", let last = out.last, last.isNumber, last.word.count <= 3 {
+                out[out.count - 1].word += current          // "1 000" is one figure
+            } else {
+                out.append((current, numeric))
+            }
+            current = ""
         }
-        // Width folding: a Japanese or Chinese keyboard's "＋" and "／" mean the same as "+" and "/".
-        for character in text.folding(options: [.diacriticInsensitive, .caseInsensitive, .widthInsensitive],
-                                      locale: nil) {
+        for character in folded(text) {
             if character.isLetter {
                 if numeric { flush() }
                 numeric = false
                 current.append(character)
-            } else if character.isNumber || (numeric && !current.isEmpty && (character == "." || character == ",")) {
+            } else if let digit = decimalDigit(character) {
                 if !numeric { flush() }
                 numeric = true
-                current.append(character)
+                current.append(digit)
+            } else if numeric, !current.isEmpty, ".,٫٬".contains(character) {
+                current.append(character == "٫" ? "." : character == "٬" ? "," : character)
             } else {
                 flush()
-                if "%/+#&".contains(character) { out.append((String(character), false)) }
+                if character == "×" {
+                    out.append(("x", false))
+                } else if "%/+#&*".contains(character) || character.isNumber
+                            || (character.isSymbol && !"®©™℠".contains(character)) {
+                    out.append((String(character), false))
+                }
             }
         }
         flush()
         return out
+    }
+
+    /// "2,5" is 2.5; "1,000" and "1.000" are a thousand.
+    private static func figure(_ word: String) -> (value: Double, decimal: Bool)? {
+        let parts = word.split(whereSeparator: { $0 == "." || $0 == "," })
+        if parts.count > 1, parts[0].count <= 3, parts.dropFirst().allSatisfy({ $0 == "000" }) {
+            return Double(parts.joined()).map { ($0, false) }
+        }
+        return Double(word.replacingOccurrences(of: ",", with: ".")).map { ($0, parts.count > 1) }
     }
 
     /// True when the words around the brand can only be a dose, a pack size or a description. A single-ingredient
@@ -185,56 +252,87 @@ public struct INNIndex: Sendable {
         let ingredients = Set((tokens(entry.inn) + tokens(entry.alt ?? "")))
         let insulin = ingredients.contains("insulin")
         let severalStrengths = entry.combo || insulin
+        func word(_ i: Int) -> String? { i >= 0 && i < rest.count && !rest[i].isNumber ? rest[i].word : nil }
+        func isNumber(_ i: Int) -> Bool { i >= 0 && i < rest.count && rest[i].isNumber }
+        func packFollows(_ i: Int) -> Bool {     // "30 film-coated tablets"
+            var next = i
+            while let w = word(next), w == "film" || w == "coated" { next += 1 }
+            return word(next).map(packWords.contains) ?? false
+        }
+
+        // "Tylenol with Codeine #3" or "No. 3" is how that combination is written.
+        if ingredients.contains("codeine") {
+            var at = afterBrand
+            if word(at) == "#" || word(at) == "no" { at += 1 }
+            if isNumber(at), let mark = figure(rest[at].word), !mark.decimal, (1...4).contains(mark.value),
+               !massUnits.contains(word(at + 1) ?? "") {
+                rest.removeSubrange(afterBrand...at)
+            }
+        }
+
         var strengths = 0
+        var measured = false        // the last figure had a unit, so "/dose" or "/5 ml" may follow it
         var index = 0
-        func word(_ i: Int) -> String? { i < rest.count && !rest[i].isNumber ? rest[i].word : nil }
-        func isNumber(_ i: Int) -> Bool { i < rest.count && rest[i].isNumber }
         while index < rest.count {
             let item = rest[index]
             if item.isNumber {
-                guard let value = Double(item.word.replacingOccurrences(of: ",", with: ".")) else { return false }
-                let following = word(index + 1)
+                guard let number = figure(item.word) else { return false }
+                let following = word(index + 1), preceding = word(index - 1)
                 // 1 to 4 straight after the name marks codeine versions ("Tylenol 3"), unless it has a unit.
-                if index == afterBrand, value < 5, !massUnits.contains(following ?? ""),
+                if index == afterBrand, number.value < 5, !number.decimal, !massUnits.contains(following ?? ""),
                    !volumeUnits.contains(following ?? ""), !(severalStrengths && following == "/") {
                     return false
                 }
+                measured = false
                 if let following, massUnits.contains(following) {
                     strengths += 1
+                    measured = true
                     index += 2
-                } else if let following, volumeUnits.contains(following) || timeUnits.contains(following)
-                            || packWords.contains(following) {
-                    index += 2                       // a volume, "8 hour" or "100 tablets"
-                } else if following == "x" {
-                    index += 1                       // "2 x daily": a count
-                } else if index > 0, word(index - 1) == "x" {
-                    index += 1                       // "x 30": a pack size
+                } else if let following, volumeUnits.contains(following)
+                            || (timeUnits.contains(following) && number.value <= 24) {
+                    index += 2                       // a volume, or "8 hour"
+                } else if packFollows(index + 1) || following == "x" || preceding == "x" || preceding == "qty" {
+                    index += 1                       // "30 tablets", "2 x daily", "x 30", "Qty 30"
+                } else if let preceding, preceding == "#" || preceding == "*" || packWords.contains(preceding),
+                          number.value >= 10, !number.decimal {
+                    index += 1                       // "#30", "Tablets 28"
                 } else {
-                    // On its own, a strength without its unit. 1 to 4 are never one.
-                    guard following == "/" || value >= 5 else { return false }
+                    // On its own, a strength without its unit. Whole numbers from 1 to 4 never are.
+                    guard number.decimal || following == "/" || number.value >= 5 else { return false }
                     strengths += 1
                     index += 1
                 }
             } else if item.word == "/" {
-                if let unit = word(index + 1), volumeUnits.contains(unit) || timeUnits.contains(unit) {
-                    index += 2                       // "mcg/h"
-                } else if isNumber(index + 1), let unit = word(index + 2),
+                let after = word(index + 1) ?? ""
+                if measured, volumeUnits.contains(after) || timeUnits.contains(after) || perDose.contains(after) {
+                    index += 2                       // "mcg/h", "mcg/dose"
+                } else if measured, isNumber(index + 1), let unit = word(index + 2),
                           volumeUnits.contains(unit) || timeUnits.contains(unit) {
                     index += 3                       // "mg/5 ml"
                 } else {
-                    // A second strength ("875/125"): only a combination or an insulin mix has one.
-                    guard severalStrengths, isNumber(index + 1) || units.contains(word(index + 1) ?? "") else {
-                        return false
-                    }
-                    index += isNumber(index + 1) ? 2 : 1   // the second figure can be small: "160/4.5"
+                    // A second strength ("875/125 mg"): only a combination or an insulin mix has one.
+                    guard severalStrengths, isNumber(index + 1) else { return false }
+                    index += 2                       // the second figure can be small: "160/4.5"
+                    if massUnits.contains(word(index) ?? "") { index += 1; measured = true }
                 }
             } else if item.word == "+" {
                 guard entry.combo else { return false }
                 index += 1
+            } else if item.word == "x" {
+                guard isNumber(index - 1) || isNumber(index + 1) else { return false }
+                index += 1
+            } else if item.word == "#" || item.word == "*" || item.word == "qty" {
+                // Only as the mark of a pack size; "#3" is a codeine version.
+                guard isNumber(index + 1), item.word == "qty" || (figure(rest[index + 1].word)?.value ?? 0) >= 10
+                else { return false }
+                index += 1
             } else if (item.word == "extra" || item.word == "regular"), word(index + 1) == "strength" {
                 index += 2
+            } else if insulin, item.word == "u", isNumber(index + 1) {
+                index += 2                           // "U-100", the insulin's concentration
             } else {
-                guard units.contains(item.word) || neutralWords.contains(item.word) || ingredients.contains(item.word)
+                // A unit or a letter on its own ("Micardis H") is not a dose.
+                guard neutralWords.contains(item.word) || ingredients.contains(item.word)
                         || (insulin && ["r", "n", "nph", "mix"].contains(item.word))
                 else { return false }
                 index += 1

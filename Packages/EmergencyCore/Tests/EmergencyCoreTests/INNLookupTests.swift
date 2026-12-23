@@ -108,6 +108,52 @@ import Foundation
         #expect(index.resolve(entry, for: typed).inn == entry.displayName, "\(typed)")
     }
 
+    @Test(arguments: ["Micardis H", "Micardis 80 H", "Panadol X", "Advil G", "Panadol ➕", "Panadol ⊕",
+                      "Panadol ⁺", "Tylenol 300/30 ml", "Advil 200/30 h", "Tylenol ½", "Tylenol #30 #3"])
+    func loneLettersAndJoiningSignsNeverGetAGenericName(typed: String) throws {
+        let entry = try #require(index.lookup(typed))
+        #expect(index.resolve(entry, for: typed).inn == nil, "\(typed)")
+    }
+
+    @Test(arguments: ["Ventolin 100 mcg/dose", "Ventolin HFA 90 mcg", "Eltroxin 50 micrograms", "Lipitor 20 mg/day",
+                      "Lipitor 20mg Tablets 28", "Lipitor 20 mg 30 film-coated tablets", "Lipitor 20 mg × 30",
+                      "Lipitor 20 mg *30", "Lipitor 20 mg #30", "Lipitor 20 mg, Qty 30", "Panadol ٥٠٠ mg",
+                      "Crocin ५०० mg", "Ｔｙｌｅｎｏｌ 500", "Concor 2.5", "Xanax 0.5", "Glucophage 1,000",
+                      "Glucophage 1 000 mg"])
+    func ordinaryLabelWritingKeepsTheGenericName(typed: String) throws {
+        let entry = try #require(index.lookup(typed))
+        #expect(index.resolve(entry, for: typed).inn == entry.displayName, "\(typed)")
+    }
+
+    @Test(arguments: ["Tylenol with Codeine #3", "Tylenol with Codeine No. 3", "Tylenol with Codeine 3",
+                      "Symbicort 160/4.5 mcg/dose", "Seretide 25/250 mcg/actuation", "Augmentin 875/125 mg",
+                      "Augmentin 400/57 mg/5 ml", "Percocet 5/325 mg", "Humulin R U-100"])
+    func combinationAndInsulinNotationKeepsTheGenericName(typed: String) throws {
+        let entry = try #require(index.lookup(typed))
+        #expect(index.resolve(entry, for: typed).inn == entry.displayName, "\(typed)")
+    }
+
+    @Test(arguments: ["Benadryl", "Benadryl 8 mg capsules", "Benadryl Once Daily 10mg Tablets", "Flomax 0.4 mg",
+                      "Bena"])
+    func aNameThatMeansOtherMedicinesAbroadGetsNoGenericName(typed: String) throws {
+        let entry = try #require(index.suggestions(for: typed).first)
+        #expect(entry.variesByMarket)
+        #expect(index.resolve(entry, for: typed).inn == nil, "\(typed)")
+    }
+
+    @Test(arguments: ["PM", "+ codeine", "EXTRA", "Cold & Flu", "with Caffeine", "Night", "-D"])
+    func wordsElsewhereOnTheBoxCount(other: String) throws {
+        let entry = try #require(index.lookup("Panadol"))
+        #expect(index.resolve(entry, for: "Panadol 500 mg", alsoSeen: ["Panadol", other]).inn == nil, "\(other)")
+    }
+
+    @Test(arguments: ["Extra Strength", "Take 1 tablet at night", "Keep in a cold place", "Comprimés D'ibuprofène",
+                      "Do not take extra doses", "500 mg"])
+    func ordinaryBoxTextKeepsTheGenericName(other: String) throws {
+        let entry = try #require(index.lookup("Panadol"))
+        #expect(index.resolve(entry, for: "Panadol 500 mg", alsoSeen: [other]).inn != nil, "\(other)")
+    }
+
     @Test func aHalfTypedBrandIsCompleted() throws {
         let entry = try #require(index.lookup("Lomotil"))
         let pick = index.resolve(entry, for: "Lom")

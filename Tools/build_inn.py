@@ -464,6 +464,9 @@ CONTROLLED = {"Tylenol with Codeine",
 # Same brand text can mean a different formulation by country; UI must warn, never auto-trust.
 AMBIGUOUS = {"Benadryl", "Mucinex", "Panadeine", "Buscopan", "Pepto-Bismol", "Plan B",
              "Dolo", "Tylenol", "Dramamine", "Dulcolax", "Flomax", "Aldactone"}
+# A different medicine under the same name in another country (UK Benadryl is acrivastine or cetirizine, Italian
+# Flomax is morniflumate): the app adds no generic name for these.
+VARIES_BY_MARKET = {"Benadryl", "Flomax"}
 
 entries, seen = [], set()
 for line in RAW.strip().splitlines():
@@ -484,6 +487,8 @@ for line in RAW.strip().splitlines():
         e["controlled"] = True
     if brand in AMBIGUOUS:
         e["ambiguous"] = True
+    if brand in VARIES_BY_MARKET:
+        e["variesByMarket"] = True
     entries.append(e)
 
 if len(entries) < 250:

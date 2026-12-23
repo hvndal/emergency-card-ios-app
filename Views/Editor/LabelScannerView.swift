@@ -12,6 +12,8 @@ struct LabelScannerView: View {
     @Environment(\.dismiss) private var dismiss
     /// The medicine recognised and the text it was found in.
     @State private var match: (drug: DrugEntry, line: String)?
+    /// Everything read since that medicine was first seen, so a "PM" or "+ codeine" elsewhere on the box counts.
+    @State private var seen: Set<String> = []
     @State private var tapped: String?
     /// nil until the camera permission is answered.
     @State private var camera: Bool?
@@ -26,10 +28,12 @@ struct LabelScannerView: View {
                 if camera == true && DataScannerViewController.isAvailable {
                     LiveText { transcripts in
                         // A word the user tapped beats anything found automatically.
-                        guard tapped == nil else { return }
-                        if let hit = transcripts.lazy.compactMap({ line in Self.drugs?.lookup(line).map { ($0, line) } }).first {
+                        if tapped == nil,
+                           let hit = transcripts.lazy.compactMap({ line in Self.drugs?.lookup(line).map { ($0, line) } }).first {
+                            if hit.0 != match?.drug { seen = [] }
                             match = hit
                         }
+                        seen.formUnion(transcripts)
                     } onTap: { word in
                         tapped = word
                         match = Self.drugs?.lookup(word).map { ($0, word) }
@@ -54,7 +58,7 @@ struct LabelScannerView: View {
         text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
     }
 
-    /// A long block of label text is cut at a word, after it has been checked as a whole.
+    /// A long block of label text is cut at a word, once it is known to hold only the name and a dose.
     private func shortened(_ name: String) -> String {
         guard name.count > 60 else { return name }
         let cut = name.prefix(60)
@@ -65,8 +69,8 @@ struct LabelScannerView: View {
     private var result: some View {
         VStack(spacing: DesignTokens.Space.x1) {
             if let match, let drugs = Self.drugs {
-                // The whole line is checked: "Tylenol PM" keeps its name and gets no generic name.
-                let pick = drugs.resolve(match.drug, for: oneLine(match.line))
+                // The whole line and everything else in view are checked: "Tylenol PM" gets no generic name.
+                let pick = drugs.resolve(match.drug, for: oneLine(match.line), alsoSeen: seen.map { oneLine($0) })
                 if let inn = pick.inn {
                     Text("\(pick.name) is \(inn)").font(DesignTokens.Typeface.ui(17, weight: .bold)).lineLimit(3)
                     DrugNotes(drug: match.drug)
@@ -74,7 +78,8 @@ struct LabelScannerView: View {
                     Text(verbatim: pick.name).font(DesignTokens.Typeface.ui(17, weight: .bold)).lineLimit(3)
                     DrugNotes.unclear
                 }
-                Button("Add this medicine") { onPick(shortened(pick.name), pick.inn); dismiss() }
+                // Without a generic name the pack's own words are all there is, so none are cut off.
+                Button("Add this medicine") { onPick(pick.inn == nil ? pick.name : shortened(pick.name), pick.inn); dismiss() }
                     .buttonStyle(SquishButtonStyle(fill: .brandGreen))
                 if let tapped {
                     Button("Add as written") { onPick(tapped, nil); dismiss() }

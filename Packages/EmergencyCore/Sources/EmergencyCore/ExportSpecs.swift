@@ -97,7 +97,8 @@ public enum QRPayloadBuilder {
     }
 
     /// The start of a note in at most `maxBytes` of UTF-8, ending where the cut can't mislead: not inside a word
-    /// or a number, and not on a figure whose unit was cut off ("Take 15 mg" never becomes "Take 1").
+    /// or a number, and not on a dose, range, ratio or time whose other half was cut off ("Take 15 mg" never
+    /// becomes "Take 1", nor "5-10 mg" "5-").
     static func excerpt(of note: String, maxBytes: Int) -> String {
         var end = note.startIndex
         var used = 0
@@ -111,10 +112,26 @@ public enum QRPayloadBuilder {
             note.formIndex(before: &end)
         }
         var kept = note[..<end]
-        while let last = kept.last, last.isWhitespace || last.isNumber || last == "." || last == "," {
-            // A full stop or comma that ends a sentence stays; only figures are taken off.
-            if last == "." || last == ",", kept.dropLast().last?.isNumber != true { break }
-            kept = kept.dropLast()
+        // A cut inside text written without spaces may split a unit ("15ミリ|グラム"): take the whole dose off.
+        let stops = "。、，；！？;!?"
+        if let last = kept.last, !last.isWhitespace, !note[end].isWhitespace, !stops.contains(last),
+           let figure = kept.suffix(6).lastIndex(where: \.isNumber),
+           !kept[figure...].contains(where: { $0.isWhitespace || stops.contains($0) }) {
+            kept = kept[..<figure]
+        }
+        let joiners = "-‐–—−－/／:：×~〜～٫", separators = ".,．٬"
+        while true {
+            while let last = kept.last,
+                  last.isWhitespace || last.isNumber || joiners.contains(last) || separators.contains(last) {
+                // A full stop or comma that ends a sentence stays; only figures are taken off.
+                if separators.contains(last), kept.dropLast().last?.isNumber != true { break }
+                kept = kept.dropLast()
+            }
+            // The "to" of "5 to 10 mg" or the "x" of "2 x 500 mg" goes too.
+            let words = kept.split(whereSeparator: \.isWhitespace)
+            guard words.count >= 2, let word = words.last, word.count <= 3, words[words.count - 2].contains(where: \.isNumber),
+                  note[kept.endIndex...].first(where: { !$0.isWhitespace })?.isNumber == true else { break }
+            kept = kept[..<word.startIndex]
         }
         return kept.trimmingCharacters(in: .whitespaces)
     }

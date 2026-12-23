@@ -254,7 +254,8 @@
    "brand": "Benadryl",
    "inn": "Diphenhydramine",
    "combo": false,
-   "ambiguous": true
+   "ambiguous": true,
+   "variesByMarket": true
   },
   {
    "brand": "Benefix",
@@ -824,7 +825,8 @@
    "brand": "Flomax",
    "inn": "Tamsulosin",
    "combo": false,
-   "ambiguous": true
+   "ambiguous": true,
+   "variesByMarket": true
   },
   {
    "brand": "Flonase",

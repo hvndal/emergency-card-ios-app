@@ -154,7 +154,7 @@ struct CR80SheetView: View {
                         if let phone = content.contactPhone {
                             Text(verbatim: BidiText.isolateLTR(phone))
                                 .font(DesignTokens.Typeface.ui(size(9), weight: .semibold)).foregroundStyle(c.ink)
-                                .lineLimit(1).minimumScaleFactor(0.7)
+                                .fixedSize(horizontal: false, vertical: true)   // wraps and is measured
                         }
                     }
                     if let notes = content.notes {

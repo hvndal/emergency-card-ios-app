@@ -272,6 +272,27 @@ import Foundation
         #expect(QRPayloadBuilder.excerpt(of: "Deaf. Lip-reads well", maxBytes: 7) == "Deaf.")
     }
 
+    @Test(arguments: [("Give 5-10 mg", "Give"), ("Give 5 - 10 mg", "Give"), ("Give 5 to 10 mg", "Give"),
+                      ("Take 1/2 tablet", "Take"), ("Dose at 8:30 pm", "Dose at"), ("BP 120/80 mmHg", "BP"),
+                      ("INR target 2.0-3.0 daily", "INR target"), ("Take 2 x 500 mg", "Take")])
+    func excerptsNeverEndOnHalfARangeRatioOrTime(note: String, safe: String) {
+        for limit in 0..<note.utf8.count {
+            let kept = QRPayloadBuilder.excerpt(of: note, maxBytes: limit)
+            // Either nothing that could mislead, or the note cut after a whole dose.
+            #expect(safe.hasPrefix(kept) || kept.hasSuffix("mg") || kept.hasSuffix("tablet") || kept.hasSuffix("pm"),
+                    "\(limit): \(kept)")
+        }
+    }
+
+    @Test(arguments: ["每天服用15毫克华法林", "毎日15ミリグラム", "خذ ٢٫٥ ملغ", "服用１．５毫克"])
+    func excerptsInOtherScriptsNeverSplitADose(note: String) {
+        for limit in 0..<note.utf8.count {
+            let kept = QRPayloadBuilder.excerpt(of: note, maxBytes: limit)
+            #expect(kept.last?.isNumber != true && !["毫", "ミリ", "．", "٫"].contains { kept.hasSuffix($0) },
+                    "\(limit): \(kept)")
+        }
+    }
+
     /// Guard: the QR can only ever carry what `TriageSnapshot` holds. If someone adds an address,
     /// passport or insurance field to the snapshot, this fails and forces a deliberate review.
     @Test func snapshotFieldAllowlistIsExactlyTheSafeTriageSet() {

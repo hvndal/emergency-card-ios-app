@@ -278,7 +278,11 @@ struct ProfileEditorView: View {
             ForEach(suggestions) { drug in
                 Button { add(drug) } label: {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("\(drug.brand) is \(drug.displayName)")
+                        if drug.variesByMarket {
+                            Text(verbatim: drug.brand)
+                        } else {
+                            Text("\(drug.brand) is \(drug.displayName)")
+                        }
                         DrugNotes(drug: drug)
                     }
                 }
@@ -293,10 +297,12 @@ struct ProfileEditorView: View {
         }
     }
 
-    /// Only suggestions that honestly fit what was typed: "Tylenol 3" is kept exactly as written.
+    /// Only suggestions that honestly fit what was typed: "Tylenol 3" is kept exactly as written. A name that
+    /// means different medicines abroad is offered for its warning, and added without a generic name.
     private var suggestions: [DrugEntry] {
         guard let drugs = Self.drugs else { return [] }
-        return drugs.suggestions(for: newMedicine).filter { drugs.resolve($0, for: newMedicine).inn != nil }
+        return drugs.suggestions(for: newMedicine)
+            .filter { $0.variesByMarket || drugs.resolve($0, for: newMedicine).inn != nil }
     }
 
     private func add(_ drug: DrugEntry) {
