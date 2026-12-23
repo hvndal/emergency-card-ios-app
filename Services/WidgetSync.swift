@@ -1,17 +1,27 @@
 import WidgetKit
+import SwiftData
 import EmergencyCore
 
-/// Keeps the lock-screen-readable summary (widgets, Control, Watch) in step with the active profile,
-/// and deletes it when the user turns that off.
+/// Keeps the lock-screen-readable summary (widgets, Control, Watch) in step with one card: the one
+/// chosen for this iPhone, else the first. Looking at someone else's card never changes it.
 enum WidgetSync {
     static let enabledKey = "widgets.enabled"
+    static let profileKey = "widgets.profileID"
+
+    static func shownProfile(in profiles: [Profile], chosen: String) -> Profile? {
+        profiles.first { $0.id.uuidString == chosen } ?? profiles.min { $0.sortIndex < $1.sortIndex }
+    }
 
     @MainActor
-    static func update(_ profile: Profile?) {
+    static func update(_ context: ModelContext) {
         let enabled = UserDefaults.standard.object(forKey: enabledKey) as? Bool ?? true
+        let chosen = UserDefaults.standard.string(forKey: profileKey) ?? ""
+        let profiles = (try? context.fetch(FetchDescriptor<Profile>())) ?? []
         var snapshot: TriageSnapshot?
-        if enabled, let profile, let glossary = try? GlossaryStore.bundled() {
-            snapshot = profile.triageSnapshot(glossary: glossary)
+        if enabled, let profile = shownProfile(in: profiles, chosen: chosen), let glossary = try? GlossaryStore.bundled() {
+            // The name only matters once this iPhone holds more than one card.
+            snapshot = profile.triageSnapshot(glossary: glossary, language: profile.homeLanguage,
+                                              title: profiles.count > 1 ? profile.displayName : "")
         }
         if let url = SnapshotStore.defaultFileURL() {
             if let snapshot {

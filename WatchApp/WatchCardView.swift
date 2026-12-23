@@ -41,7 +41,7 @@ struct WatchCardView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 4)
             }
-            .navigationTitle(Text(verbatim: card.title))
+            .navigationTitle(Text(verbatim: card.title.isEmpty ? String(localized: "Emergency card") : card.title))
         } else {
             ContentUnavailableView("No card yet", systemImage: "cross.case",
                                    description: Text("Open Emergency Card on your iPhone."))

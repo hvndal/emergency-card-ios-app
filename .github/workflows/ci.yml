@@ -17,17 +17,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: swift test --package-path Packages/EmergencyCore
-      - name: Translations are complete
-        run: |
-          apt-get update -qq && apt-get install -qq -y python3 >/dev/null
-          python3 -I Tools/check_i18n.py
 
-  # Separate job, so a listing that needs work never hides whether the app builds.
-  listing:
-    name: Store listing limits
+  # Separate from the build, so text that needs work never hides whether the app compiles.
+  text:
+    name: Translations and store listing
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - run: python3 -I Tools/check_i18n.py
       - run: python3 -I Tools/check_aso.py
 
   ios:

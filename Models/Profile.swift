@@ -93,8 +93,8 @@ final class Profile {
 
     var isDualLanguage: Bool { destinationLanguage != nil }
 
-    /// The date the 6-month "Still accurate?" reminder counts from.
-    var freshnessAnchor: Date { lastConfirmedAccurateAt ?? lastEditedAt }
+    /// The date the 6-month "Still accurate?" reminder counts from: the last edit or confirmation.
+    var freshnessAnchor: Date { max(lastEditedAt, lastConfirmedAccurateAt ?? .distantPast) }
 
     func touch() { lastEditedAt = Date() }
 }

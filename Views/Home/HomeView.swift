@@ -4,28 +4,39 @@ import EmergencyCore
 
 struct RootView: View {
     @AppStorage("onboarding.seen") private var seenOnboarding = false
+    @State private var makeFirstCard = false
 
     var body: some View {
         Group {
             if seenOnboarding {
-                HomeView()
+                HomeView(makeFirstCard: $makeFirstCard)
             } else {
-                OnboardingView { withAnimation(DesignTokens.Motion.reveal) { seenOnboarding = true } }
-                    .transition(.opacity)
+                OnboardingView { wantsCard in
+                    makeFirstCard = wantsCard
+                    withAnimation(DesignTokens.Motion.reveal) { seenOnboarding = true }
+                }
+                .transition(.opacity)
             }
         }
-        .tint(.brand)
+        .tint(.brandText)
     }
 }
 
 /// The card is the home screen: see it, change it, save it.
 struct HomeView: View {
+    /// Set by the introduction's "Make my card".
+    @Binding var makeFirstCard: Bool
     @Environment(\.modelContext) private var context
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.scenePhase) private var scenePhase
     @Query(sort: \Profile.sortIndex) private var profiles: [Profile]
     @AppStorage("profiles.activeID") private var activeID = ""
     @AppStorage(ReminderScheduler.enabledKey) private var remindersOn = false
+    @AppStorage(WidgetSync.profileKey) private var widgetsProfileID = ""
+    @AppStorage(LockScreenChoices.clock) private var clock: ClockStyle = .standard
+    @AppStorage(LockScreenChoices.notifications) private var notifications = 2
+    @AppStorage(LockScreenChoices.widgetRow) private var widgetRow = false
     @State private var editing: Profile?
     @State private var deleting: Profile?
     @State private var ring = 0
@@ -66,9 +77,16 @@ struct HomeView: View {
                 Text("Its details are removed from this iPhone. This can't be undone.")
             }
         }
-        .onChange(of: activeID) { WidgetSync.update(active) }
+        // Opening "my card" from Siri or the Control pops whatever screen is showing.
+        .id(CardRouter.shared.requests)
         .onChange(of: scenePhase) { _, phase in if phase != .active { speaker.stop() } }
-        .task { WidgetSync.update(active) }
+        .task {
+            WidgetSync.update(context)
+            if makeFirstCard {
+                makeFirstCard = false
+                if profiles.isEmpty { add(name: String(localized: "Me")) }
+            }
+        }
     }
 
     private var empty: some View {
@@ -92,26 +110,50 @@ struct HomeView: View {
             }
             Button("Add a person", systemImage: "person.badge.plus") { add(name: "") }
             if profiles.count > 1 {
+                let isShown = WidgetSync.shownProfile(in: profiles, chosen: widgetsProfileID)?.id == current.id
+                Button("Show on widgets and Watch", systemImage: isShown ? "checkmark" : "applewatch") {
+                    widgetsProfileID = current.id.uuidString
+                    WidgetSync.update(context)
+                }
+                .disabled(isShown)
                 Button("Delete this card", systemImage: "trash", role: .destructive) { deleting = current }
             }
         } label: {
+            // The name stays visible, so nobody edits or saves the wrong person's card.
             Label { Text(verbatim: current.displayName) } icon: { Image(systemName: "person.2") }
+                .labelStyle(.titleAndIcon)
         }
     }
 
+    @ViewBuilder
     private func card(_ profile: Profile) -> some View {
-        VStack(spacing: DesignTokens.Space.x2) {
+        if typeSize.isAccessibilitySize {
+            // Large text doesn't fit one screen: scroll, with the picture at a fixed height.
+            ScrollView { cardStack(profile, previewHeight: 460) }
+        } else {
+            cardStack(profile, previewHeight: nil)
+        }
+    }
+
+    private func cardStack(_ profile: Profile, previewHeight: CGFloat?) -> some View {
+        let row = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: DesignTokens.Space.x2))
+            : AnyLayout(HStackLayout(spacing: DesignTokens.Space.x3))
+        return VStack(spacing: DesignTokens.Space.x2) {
             if FreshnessPolicy.isDue(anchor: profile.freshnessAnchor, now: .now) { stillRight(profile) }
             if let glossary = Self.glossary {
                 preview(CardContentBuilder.make(profile.cardInput, glossary: glossary, directory: Self.directory), profile)
+                    .frame(height: previewHeight)
             }
-            HStack(spacing: DesignTokens.Space.x3) {
+            row {
                 NavigationLink {
                     LockScreenSimulatorView(input: profile.cardInput,
                                             theme: Binding(get: { profile.theme }, set: { profile.theme = $0 }),
                                             face: Binding(get: { profile.face }, set: { profile.face = $0 }))
                 } label: {
                     Label("Try it on a lock screen", systemImage: "iphone")
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
                 }
                 .accessibilityIdentifier("simulator")
                 Button {
@@ -119,12 +161,14 @@ struct HomeView: View {
                 } label: {
                     Label(speaker.isSpeaking ? LocalizedStringKey("Stop") : LocalizedStringKey("Read aloud"),
                           systemImage: speaker.isSpeaking ? "stop.fill" : "speaker.wave.2.fill")
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
                 }
                 .symbolEffect(.variableColor.iterative, isActive: speaker.isSpeaking)
             }
             .font(DesignTokens.Typeface.ui(15, weight: .semibold))
             if let speechMessage { Text(speechMessage).font(.footnote).foregroundStyle(.secondary) }
-            HStack(spacing: DesignTokens.Space.x2) {
+            row {
                 Button("Edit") { editing = profile }
                     .buttonStyle(SquishButtonStyle(fill: .brandGreen))
                     .accessibilityIdentifier("edit")
@@ -138,11 +182,13 @@ struct HomeView: View {
 
     private func preview(_ content: CardContent, _ profile: Profile) -> some View {
         GeometryReader { geo in
-            let size = LockScreenProfile.standard
+            let size = LockScreenProfile.thisDevice
             let scale = min(geo.size.width / size.width, geo.size.height / size.height)
             let plain = profile.theme == .oledObsidian || profile.theme == .paperWhite
             LockScreenCanvasView(content: content, theme: profile.theme,
-                                 zone: SafeZone.make(profile: size), face: profile.face)
+                                 zone: SafeZone.make(profile: size, clock: clock, notifications: max(2, notifications),
+                                                     widgetRow: widgetRow),
+                                 face: profile.face)
                 .paperGrain(plain ? 0 : 0.05)
                 .clipShape(RoundedRectangle(cornerRadius: 44, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: 44, style: .continuous).strokeBorder(Color(.separator)))
@@ -153,12 +199,7 @@ struct HomeView: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Your card")
-        .accessibilityValue(Text(verbatim: spoken(content)))
-    }
-
-    private func spoken(_ content: CardContent) -> String {
-        ((content.allergies.map(\.primary)) + [content.bloodType, content.contactName, content.contactPhone]
-            .compactMap { $0 }).joined(separator: ", ")
+        .accessibilityValue(Text(verbatim: content.accessibilitySummary))
     }
 
     private func stillRight(_ profile: Profile) -> some View {
@@ -193,7 +234,12 @@ struct HomeView: View {
         if lines.isEmpty {
             speechMessage = "Add an allergy, blood type or contact first."
         } else if !speaker.speak(lines, voiceLanguage: SpokenCard.voiceLanguage(for: language)) {
-            speechMessage = "This iPhone has no voice for that language. Add one in Settings, Accessibility, Spoken Content."
+            // iOS 26 renamed the settings screen.
+            if #available(iOS 26, *) {
+                speechMessage = "This iPhone has no voice for that language. Add one in Settings, Accessibility, Read & Speak."
+            } else {
+                speechMessage = "This iPhone has no voice for that language. Add one in Settings, Accessibility, Spoken Content."
+            }
         }
     }
 
@@ -211,7 +257,7 @@ struct HomeView: View {
             profile.displayName = String(localized: "Me")
         }
         try? context.save()
-        WidgetSync.update(profile)
+        WidgetSync.update(context)
         reschedule(profile)
     }
 
@@ -229,6 +275,6 @@ struct HomeView: View {
         try? context.save()
         activeID = next?.id.uuidString ?? ""
         deleting = nil
-        WidgetSync.update(next)
+        WidgetSync.update(context)
     }
 }

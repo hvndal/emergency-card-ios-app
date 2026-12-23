@@ -18,19 +18,19 @@ extension Profile {
                   confirmedNoteTranslationLanguage: confirmedNoteTranslationLanguage)
     }
 
-    /// Safe triage subset for the QR card, the NFC tag, widgets and the Watch. QR text is English because
-    /// it is read by responders anywhere, and English glossary terms are the curated source.
+    /// Safe triage subset for the QR card, the NFC tag, widgets and the Watch. QR and NFC text is English
+    /// because responders anywhere read it; widgets and the Watch use the owner's language, like the card.
     /// Deliberately omits date of birth, address, passport and insurance IDs: the snapshot has no such fields.
-    func triageSnapshot(glossary: GlossaryStore) -> TriageSnapshot {
-        func english(_ section: GlossaryStore.Section, _ ids: [String], custom: [String]) -> [String] {
+    func triageSnapshot(glossary: GlossaryStore, language: String = "en", title: String? = nil) -> TriageSnapshot {
+        func terms(_ section: GlossaryStore.Section, _ ids: [String], custom: [String]) -> [String] {
             var seen = Set<String>()
-            return (ids.compactMap { glossary.term(section, id: $0, language: "en")?.text } + custom)
+            return (ids.compactMap { glossary.term(section, id: $0, language: language)?.text } + custom)
                 .filter { seen.insert($0.lowercased()).inserted }
         }
         return TriageSnapshot(
-            profileID: id, title: displayName, bloodType: bloodType,
-            allergies: english(.allergy, allergyIDs, custom: customAllergies),
-            conditions: english(.condition, conditionIDs, custom: customConditions),
+            profileID: id, title: title ?? displayName, bloodType: bloodType,
+            allergies: terms(.allergy, allergyIDs, custom: customAllergies),
+            conditions: terms(.condition, conditionIDs, custom: customConditions),
             medications: cardInput.medications,
             contactName: contactName, contactPhone: contactPhone,
             destinationRegion: destinationRegion, isOrganDonor: isOrganDonor,

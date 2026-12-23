@@ -39,6 +39,11 @@ extension Color {
     /// The logo's coral and sage: the only two brand colours. Everything else is white, black or system greys.
     static let brand = Color(hex: 0xD9694F)
     static let brandGreen = Color(hex: 0x6F9462)
+    /// The coral for small text and links: darker on white and lighter on black, for 4.5:1 contrast.
+    static let brandText = Color(uiColor: UIColor { traits in
+        traits.userInterfaceStyle == .dark ? UIColor(red: 0.91, green: 0.51, blue: 0.42, alpha: 1)
+                                           : UIColor(red: 0.70, green: 0.30, blue: 0.21, alpha: 1)
+    })
 }
 
 extension CardThemeID {

@@ -1,4 +1,5 @@
 import SwiftUI
+import AVFoundation
 import VisionKit
 import EmergencyCore
 
@@ -11,6 +12,8 @@ struct LabelScannerView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var match: DrugEntry?
     @State private var tapped: String?
+    /// nil until the camera permission is answered.
+    @State private var camera: Bool?
 
     private static let drugs = try? INNIndex.bundled()
 
@@ -19,17 +22,25 @@ struct LabelScannerView: View {
     var body: some View {
         NavigationStack {
             Group {
-                if DataScannerViewController.isAvailable {
+                if camera == true && DataScannerViewController.isAvailable {
                     LiveText { transcripts in
+                        // A word the user tapped beats anything found automatically.
+                        guard tapped == nil else { return }
                         if let hit = transcripts.lazy.compactMap({ Self.drugs?.lookup($0) }).first { match = hit }
-                    } onTap: { tapped = $0 }
+                    } onTap: { word in
+                        tapped = word
+                        match = Self.drugs?.lookup(word)
+                    }
                     .ignoresSafeArea(edges: .bottom)
+                } else if camera == nil {
+                    ProgressView()
                 } else {
                     ContentUnavailableView("Camera is off", systemImage: "camera",
                                            description: Text("Allow camera access for Emergency Card in iOS Settings."))
                 }
             }
             .safeAreaInset(edge: .bottom) { result }
+            .task { camera = await AVCaptureDevice.requestAccess(for: .video) }
             .navigationTitle("Scan a label")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
@@ -43,6 +54,11 @@ struct LabelScannerView: View {
                 Text("\(match.brand) is \(match.displayName)").font(DesignTokens.Typeface.ui(17, weight: .bold))
                 Button("Add this medicine") { onPick(match.brand, match.displayName); dismiss() }
                     .buttonStyle(SquishButtonStyle(fill: .brandGreen))
+                if let tapped {
+                    Button("Add as written") { onPick(tapped, nil); dismiss() }
+                } else {
+                    Text("Wrong one? Tap the right word.").font(.footnote).foregroundStyle(.secondary)
+                }
             } else if let tapped {
                 Text(tapped).font(DesignTokens.Typeface.ui(17, weight: .bold)).lineLimit(2)
                 Button("Add as written") { onPick(tapped, nil); dismiss() }

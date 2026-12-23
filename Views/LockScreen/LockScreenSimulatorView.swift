@@ -7,10 +7,11 @@ struct LockScreenSimulatorView: View {
     @Binding var theme: CardThemeID
     @Binding var face: CardFace
 
-    @State private var profile: LockScreenProfile = .standard
-    @State private var clock: ClockStyle = .standard
-    @State private var notifications = 2
-    @State private var widgetRow = false
+    @State private var chosenDevice: LockScreenProfile?
+    // Saved, because the exported picture follows them.
+    @AppStorage(LockScreenChoices.clock) private var clock: ClockStyle = .standard
+    @AppStorage(LockScreenChoices.notifications) private var notifications = 2
+    @AppStorage(LockScreenChoices.widgetRow) private var widgetRow = false
     @State private var showSystemUI = true
     @State private var showZones = false
     @State private var dimmed = false
@@ -25,6 +26,8 @@ struct LockScreenSimulatorView: View {
         return CardContentBuilder.make(input, glossary: glossary, directory: Self.directory)
     }
 
+    private var profile: LockScreenProfile { chosenDevice ?? .thisDevice }
+
     private var zone: SafeZone {
         SafeZone.make(profile: profile, clock: clock, notifications: notifications, widgetRow: widgetRow)
     }
@@ -38,6 +41,8 @@ struct LockScreenSimulatorView: View {
             }
             .padding(DesignTokens.Grid.margin)
         }
+        .navigationTitle("Lock screen preview")
+        .navigationBarTitleDisplayMode(.inline)
         .sensoryFeedback(DesignTokens.Haptic.themeSwitch.feedback, trigger: theme)
         .sensoryFeedback(.selection, trigger: clock)
         .sensoryFeedback(.selection, trigger: notifications)
@@ -60,9 +65,8 @@ struct LockScreenSimulatorView: View {
                         if plan != newPlan { plan = newPlan }
                     }
                     if showSystemUI || showZones || dimmed {
-                        SystemUIOverlay(zone: zone, showsZoneTints: showZones, dimmed: dimmed,
-                                        onLightBackground: theme.isLight)
-                            .opacity(showSystemUI ? 1 : (dimmed || showZones ? 1 : 0))
+                        SystemUIOverlay(zone: zone, showsFurniture: showSystemUI, showsZoneTints: showZones,
+                                        dimmed: dimmed, onLightBackground: theme.isLight)
                     }
                 }
             }
@@ -126,7 +130,8 @@ struct LockScreenSimulatorView: View {
             }
             .pickerStyle(.segmented)
 
-            Picker("Device", selection: $profile) {
+            Picker("Device", selection: Binding(get: { profile }, set: { chosenDevice = $0 })) {
+                Text("This iPhone").tag(LockScreenProfile.thisDevice)
                 ForEach(LockScreenProfile.all) { Text(verbatim: $0.name).tag($0) }
             }
 
@@ -188,6 +193,7 @@ struct LockScreenFullScreenView: View {
         .onTapGesture { dismiss() }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Your card")
+        .accessibilityValue(Text(verbatim: content.accessibilitySummary))
         .accessibilityAddTraits(.isButton)
         .accessibilityAction { dismiss() }
         .accessibilityAction(.escape) { dismiss() }

@@ -20,6 +20,10 @@ struct ProfileEditorView: View {
     private static let glossary = try? GlossaryStore.bundled()
     private static let directory = try? EmergencyNumberDirectory.bundled()
     private static let drugs = try? INNIndex.bundled()
+    /// Sorted by the names shown, in the owner's language.
+    private static let countries: [(code: String, name: String)] = (directory?.allCountries ?? [])
+        .map { ($0.code, Locale.current.localizedString(forRegionCode: $0.code) ?? $0.name) }
+        .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
     private let bloodTypes = ["O+", "O-", "A+", "A-", "B+", "B-", "AB+", "AB-"]
 
     var body: some View {
@@ -59,8 +63,16 @@ struct ProfileEditorView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { profile.touch(); try? context.save(); dismiss() }
-                        .accessibilityIdentifier("done")
+                    Button("Done") {
+                        // Keep anything typed but not yet entered.
+                        addTyped($newAllergy, to: $profile.customAllergies)
+                        addTyped($newCondition, to: $profile.customConditions)
+                        addMedicine(inn: nil)
+                        profile.touch()
+                        try? context.save()
+                        dismiss()
+                    }
+                    .accessibilityIdentifier("done")
                 }
             }
             .sheet(isPresented: $scanning) {
@@ -75,6 +87,8 @@ struct ProfileEditorView: View {
                 draftTranslation = nil
             }
         }
+        // Done is the only way out, so nothing typed is lost.
+        .interactiveDismissDisabled()
     }
 
     private var blood: some View {
@@ -117,8 +131,8 @@ struct ProfileEditorView: View {
             Picker("Country", selection: Binding(get: { profile.destinationRegion ?? "" },
                                                  set: { profile.destinationRegion = $0.isEmpty ? nil : $0 })) {
                 Text("None").tag("")
-                ForEach(Self.directory?.allCountries ?? []) { c in
-                    Text(verbatim: Locale.current.localizedString(forRegionCode: c.code) ?? c.name).tag(c.code)
+                ForEach(Self.countries, id: \.code) { country in
+                    Text(verbatim: country.name).tag(country.code)
                 }
             }
             .pickerStyle(.navigationLink)
@@ -195,12 +209,25 @@ struct ProfileEditorView: View {
                     Button(termName(section, id)) { ids.wrappedValue.append(id) }
                 }
             }
-            TextField("Or type another", text: text).onSubmit {
-                let value = text.wrappedValue.trimmingCharacters(in: .whitespaces)
-                if !value.isEmpty && !custom.wrappedValue.contains(value) { custom.wrappedValue.append(value) }
-                text.wrappedValue = ""
+            HStack {
+                TextField("Or type another", text: text).onSubmit { addTyped(text, to: custom) }
+                if !text.wrappedValue.trimmingCharacters(in: .whitespaces).isEmpty {
+                    addButton { addTyped(text, to: custom) }
+                }
             }
         }
+    }
+
+    private func addTyped(_ text: Binding<String>, to list: Binding<[String]>) {
+        let value = text.wrappedValue.trimmingCharacters(in: .whitespaces)
+        if !value.isEmpty && !list.wrappedValue.contains(value) { list.wrappedValue.append(value) }
+        text.wrappedValue = ""
+    }
+
+    private func addButton(_ action: @escaping () -> Void) -> some View {
+        Button("Add", systemImage: "plus.circle.fill", action: action)
+            .labelStyle(.iconOnly)
+            .buttonStyle(.borderless)
     }
 
     /// Terms are listed in the owner's language where the glossary has it, English otherwise. Until a
@@ -228,7 +255,12 @@ struct ProfileEditorView: View {
                     }
                 }
             }
-            TextField("Brand or medicine name", text: $newMedicine).onSubmit { addMedicine(inn: nil) }
+            HStack {
+                TextField("Brand or medicine name", text: $newMedicine).onSubmit { addMedicine(inn: nil) }
+                if !newMedicine.trimmingCharacters(in: .whitespaces).isEmpty {
+                    addButton { addMedicine(inn: nil) }
+                }
+            }
             ForEach(Self.drugs?.suggestions(for: newMedicine) ?? []) { drug in
                 Button("\(drug.brand) is \(drug.displayName)") { addMedicine(inn: drug.displayName) }
             }

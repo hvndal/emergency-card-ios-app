@@ -22,9 +22,11 @@ struct CR80SheetView: View {
                 .frame(width: faceW, height: faceH)
                 .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
                 .offset(x: margin, y: margin)
+            // Upside down on the sheet, so it reads upright once folded behind the front.
             Face(content: content, theme: theme, payload: payload)
                 .frame(width: faceW, height: faceH)
                 .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
+                .rotationEffect(.degrees(180))
                 .offset(x: margin, y: margin + faceH)
             Path { p in
                 p.move(to: CGPoint(x: margin - 12, y: margin + faceH))
@@ -36,6 +38,7 @@ struct CR80SheetView: View {
             CutMarks(left: margin, top: margin, width: faceW, height: faceH * 2)
         }
         .frame(width: CGFloat(sheet.width), height: CGFloat(sheet.height), alignment: .topLeading)
+        .dynamicTypeSize(.large)     // printed size is fixed, whatever the owner's text-size setting
     }
 
     private struct CutMarks: View {
@@ -68,57 +71,77 @@ struct CR80SheetView: View {
             .environment(\.cardTheme, theme)
         }
 
+        /// Every entry is printed: short lists one per line, long ones run together and shrink to fit.
+        private func list(_ items: [String]) -> String {
+            items.joined(separator: items.count <= 4 ? "\n" : " · ")
+        }
+
         private func front(_ c: ThemeColors, _ primary: ScriptStyle) -> some View {
-            VStack(alignment: .leading, spacing: 5) {
+            let allergies = content.allergies
+            let captions = allergies.compactMap(\.secondary)
+            let uiScript = ScriptFamily.resolve(Bundle.main.preferredLocalizations.first ?? "en")
+            return VStack(alignment: .leading, spacing: 4) {
                 HStack {
-                    Text("EMERGENCY CARD").font(DesignTokens.Typeface.display(8, relativeTo: .caption)).tracking(1).foregroundStyle(c.ink)
+                    Text("EMERGENCY CARD").font(DesignTokens.Typeface.display(8, relativeTo: .caption))
+                        .tracking(uiScript.allowsTracking ? 1 : 0).foregroundStyle(c.ink)
                     Spacer()
                     ForEach(content.numbers) { chip in
                         Text(verbatim: "\(BidiText.isolateLTR(chip.number)) \(chip.label.primary)")
                             .font(DesignTokens.Typeface.script(7.5, weight: .bold)).foregroundStyle(c.accent)
+                            .lineLimit(1).minimumScaleFactor(0.7)
                     }
                 }
                 HStack(alignment: .top, spacing: 10) {
                     if let blood = content.bloodType {
                         VStack(alignment: .leading, spacing: 0) {
                             Text(content.bloodHeader.primary).font(DesignTokens.Typeface.script(6.5, weight: .bold)).foregroundStyle(c.inkSecondary)
-                            Text(BidiText.isolateLTR(blood)).font(DesignTokens.Typeface.display(40, relativeTo: .largeTitle)).foregroundStyle(c.accent)
+                            Text(BidiText.isolateLTR(blood)).font(DesignTokens.Typeface.display(36, relativeTo: .largeTitle)).foregroundStyle(c.accent)
                         }
                     }
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text(content.allergyHeader.primary).font(DesignTokens.Typeface.script(7.5, weight: .bold)).foregroundStyle(c.alert)
-                        ForEach(Array(content.allergies.prefix(4).enumerated()), id: \.offset) { _, a in
-                            Text(a.primary).font(DesignTokens.Typeface.script(15, weight: .bold)).foregroundStyle(c.ink)
-                                .minimumScaleFactor(0.6).lineLimit(1)
+                    if !allergies.isEmpty {
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(content.allergyHeader.primary).font(DesignTokens.Typeface.script(7.5, weight: .bold)).foregroundStyle(c.alert)
+                            Text(list(allergies.map(\.primary)))
+                                .font(DesignTokens.Typeface.script(allergies.count <= 4 ? 13 : 11, weight: .bold))
+                                .foregroundStyle(c.ink).lineLimit(5).minimumScaleFactor(0.5)
+                            if let caption = captions.isEmpty ? content.allergyHeader.secondary : captions.joined(separator: " · ") {
+                                Text(caption).font(DesignTokens.Typeface.ui(6, weight: .medium)).foregroundStyle(c.inkSecondary)
+                                    .lineLimit(2).minimumScaleFactor(0.7)
+                            }
                         }
-                        if let caption = content.allergies.first?.secondary ?? content.allergyHeader.secondary {
-                            Text(caption).font(DesignTokens.Typeface.ui(6, weight: .medium)).foregroundStyle(c.inkSecondary)
-                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                if let cond = content.conditions.first {
-                    Text(([cond.primary] + [cond.secondary].compactMap { $0 }).joined(separator: "  ·  "))
-                        .font(DesignTokens.Typeface.script(8, weight: .bold)).foregroundStyle(c.ink).lineLimit(1).minimumScaleFactor(0.6)
+                if !content.conditions.isEmpty {
+                    Text(content.conditions.map { item in
+                            ([item.primary] + [item.secondary].compactMap { $0 }).joined(separator: " / ")
+                        }.joined(separator: "  ·  "))
+                        .font(DesignTokens.Typeface.script(8, weight: .bold)).foregroundStyle(c.ink)
+                        .lineLimit(3).minimumScaleFactor(0.6)
                 }
             }
             .environment(\.layoutDirection, primary.layoutDirection)
             .padding(12)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
 
         private func back(_ c: ThemeColors, _ primary: ScriptStyle) -> some View {
             HStack(alignment: .top, spacing: 8) {
-                VStack(alignment: .leading, spacing: 5) {
+                VStack(alignment: .leading, spacing: 4) {
                     if !content.medications.isEmpty {
                         Text(content.medicationHeader.primary).font(DesignTokens.Typeface.script(6.5, weight: .bold)).foregroundStyle(c.inkSecondary)
-                        ForEach(content.medications.prefix(4), id: \.self) {
-                            Text($0).font(DesignTokens.Typeface.ui(7.5, weight: .semibold)).foregroundStyle(c.ink).lineLimit(1)
-                        }
+                        Text(list(content.medications))
+                            .font(DesignTokens.Typeface.ui(7.5, weight: .semibold)).foregroundStyle(c.ink)
+                            .lineLimit(5).minimumScaleFactor(0.5)
                     }
                     if let phone = content.contactPhone {
                         Text(content.contactHeader.primary).font(DesignTokens.Typeface.script(6.5, weight: .bold)).foregroundStyle(c.inkSecondary)
                         Text(BidiText.isolateLTR([content.contactName, phone].compactMap { $0 }.joined(separator: " · ")))
                             .font(DesignTokens.Typeface.ui(9, weight: .semibold)).foregroundStyle(c.ink).lineLimit(1).minimumScaleFactor(0.6)
+                    }
+                    if let notes = content.notes {
+                        Text(notes.primary).font(DesignTokens.Typeface.script(6.5, weight: .medium)).foregroundStyle(c.ink)
+                            .lineLimit(2).minimumScaleFactor(0.7)
                     }
                     if let donor = content.donor {
                         Text(donor.primary).font(DesignTokens.Typeface.script(7, weight: .medium)).foregroundStyle(c.inkSecondary)
@@ -135,6 +158,7 @@ struct CR80SheetView: View {
             }
             .environment(\.layoutDirection, primary.layoutDirection)
             .padding(12)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
     }
 }

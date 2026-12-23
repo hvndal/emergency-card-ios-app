@@ -49,24 +49,35 @@ struct CardWidgetView: View {
     @ViewBuilder
     private func content(_ s: TriageSnapshot) -> some View {
         let allergies = s.allergies.isEmpty ? String(localized: "None listed") : s.allergies.joined(separator: ", ")
+        let line: String = [allergies, s.bloodType ?? ""].filter { !$0.isEmpty }.joined(separator: " · ")
         switch family {
         case .accessoryCircular:
             VStack(spacing: 0) {
                 Image(systemName: "cross.fill").font(.caption2)
                 Text(s.bloodType ?? "–").font(.headline)
             }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Blood type")
+            .accessibilityValue(Text(verbatim: SpokenCard.spokenBloodType(s.bloodType ?? "–")))
             .containerBackground(.clear, for: .widget)
         case .accessoryInline:
-            Text(verbatim: "\(s.bloodType ?? "") \(allergies)").containerBackground(.clear, for: .widget)
+            Text("Allergies: \(line)").containerBackground(.clear, for: .widget)
         case .accessoryRectangular:
             VStack(alignment: .leading, spacing: 1) {
-                Text("ALLERGIES · \(s.bloodType ?? "")").font(.caption2.bold()).widgetAccentable()
+                HStack(spacing: 0) {
+                    Text("ALLERGIES · \(s.bloodType ?? "")")
+                    if !s.title.isEmpty { Text(verbatim: " · \(s.title)") }
+                }
+                .font(.caption2.bold()).lineLimit(1).widgetAccentable()
                 Text(allergies).font(.headline).lineLimit(2).minimumScaleFactor(0.8)
             }
             .containerBackground(.clear, for: .widget)
         default:
             HStack(alignment: .top, spacing: 14) {
                 VStack(alignment: .leading, spacing: 4) {
+                    if !s.title.isEmpty {
+                        Text(verbatim: s.title).font(.caption2.bold()).foregroundStyle(.secondary).lineLimit(1)
+                    }
                     Text("ALLERGIES").font(.caption2.bold()).foregroundStyle(coral).widgetAccentable()
                     Text(allergies).font(.headline).foregroundStyle(.primary).lineLimit(3).minimumScaleFactor(0.75)
                     Spacer(minLength: 0)

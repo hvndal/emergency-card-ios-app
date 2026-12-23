@@ -23,6 +23,15 @@ STRINGS = {
     "Is your emergency card still right?": "Notification title",
     "It has been six months. Check your allergies, medicines and contact.": "Notification body",
     "Show emergency card": "Name of a Shortcuts action", "Open your emergency card.": "Description of that action",
+    # Added after the first audit
+    "Add": "Button (icon only) that adds the typed allergy or medicine; read by VoiceOver",
+    "Allergies: %@": "Small lock-screen or Watch line: %@ = allergy names, then blood type",
+    "Left off to fit: %@.": "After saving a QR code or writing a tag: %@ = list of parts left out, e.g. Notes and Medicines",
+    "Lock screen preview": "Screen title",
+    "Show on widgets and Watch": "Menu item: use this person's card for the widgets and Apple Watch",
+    "This iPhone has no voice for that language. Add one in Settings, Accessibility, Read & Speak.":
+        "Status on iOS 26 and later; use Apple's localized menu names (the older string names 'Spoken Content')",
+    "Wrong one? Tap the right word.": "Label scanner: the medicine found automatically may be wrong",
     # Label scanner
     "Camera is off": "Scanner error title", "Allow camera access for Emergency Card in iOS Settings.": "Scanner error body",
     "Scan a label": "Screen title", "Cancel": "Button, short",

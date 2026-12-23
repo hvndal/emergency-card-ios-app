@@ -35,6 +35,7 @@ struct WatchComplicationView: View {
     var body: some View {
         let blood = entry.snapshot?.bloodType ?? "–"
         let allergies = entry.snapshot?.allergies.joined(separator: ", ") ?? ""
+        let line: String = [allergies.isEmpty ? "–" : allergies, blood].joined(separator: " · ")
         Group {
             switch family {
             case .accessoryRectangular:
@@ -43,7 +44,7 @@ struct WatchComplicationView: View {
                     Text(verbatim: allergies.isEmpty ? "–" : allergies).font(.headline).lineLimit(2)
                 }
             case .accessoryInline:
-                Text(verbatim: "\(blood) \(allergies)")
+                Text("Allergies: \(line)")
             case .accessoryCorner:
                 Image(systemName: "cross.fill").font(.title3).widgetAccentable()
                     .widgetLabel { Text(verbatim: blood) }
@@ -52,6 +53,9 @@ struct WatchComplicationView: View {
                     Image(systemName: "cross.fill").font(.caption2).widgetAccentable()
                     Text(verbatim: blood).font(.headline)
                 }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("Blood type")
+                .accessibilityValue(Text(verbatim: SpokenCard.spokenBloodType(blood)))
             }
         }
         .containerBackground(.clear, for: .widget)

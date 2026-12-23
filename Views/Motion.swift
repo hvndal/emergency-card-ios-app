@@ -31,8 +31,9 @@ struct Ring: ViewModifier {
     let trigger: Int
 
     func body(content: Content) -> some View {
-        content.keyframeAnimator(initialValue: 0.0, trigger: trigger) { view, angle in
-            view.rotationEffect(.degrees(reduceMotion ? 0 : angle))
+        let still = reduceMotion      // read here: the animator's closure isn't on the main actor
+        return content.keyframeAnimator(initialValue: 0.0, trigger: trigger) { view, angle in
+            view.rotationEffect(.degrees(still ? 0 : angle))
         } keyframes: { _ in
             SpringKeyframe(-7, duration: 0.12)
             SpringKeyframe(6, duration: 0.12)

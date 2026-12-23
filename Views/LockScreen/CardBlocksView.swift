@@ -51,7 +51,8 @@ struct BilingualLine: View {
                     .foregroundStyle(colors.inkSecondary)
                     .environment(\.layoutDirection, secondary.layoutDirection)
                     .environment(\.locale, Locale(identifier: secondary.language))
-                    .frame(maxWidth: .infinity, alignment: primary.direction == .rightToLeft ? .trailing : .leading)
+                    // Leading of the card, so it lines up under the text in both directions.
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
             if showsDraftMarker && text.isDraft {
                 Text("DRAFT TRANSLATION")
@@ -80,7 +81,8 @@ struct SectionLabel: View {
                 .environment(\.layoutDirection, primary.layoutDirection)
                 .environment(\.locale, Locale(identifier: primary.language))
             if let caption = text.secondary, let secondary {
-                Text(secondary.script.allowsTracking ? caption.uppercased() : caption)
+                Text(secondary.script.allowsTracking
+                     ? caption.uppercased(with: Locale(identifier: secondary.language)) : caption)
                     .font(.system(size: 10, weight: .medium, design: .monospaced))
                     .tracking(secondary.script.allowsTracking ? 0.8 : 0)
                     .foregroundStyle(colors.inkSecondary)
@@ -96,30 +98,32 @@ struct NumbersBlock: View {
     let chips: [CardContent.NumberChip]
     let primary: ScriptStyle
     let secondary: ScriptStyle?
+    var scale: CGFloat = 1
 
     var body: some View {
         let colors = theme.colors
+        let tracked = secondary?.script.allowsTracking ?? true
         HStack(spacing: DesignTokens.Space.x1 + 2) {
             ForEach(chips) { chip in
-                HStack(spacing: 10) {
+                HStack(spacing: 10 * scale) {
                     // Digits stay left-to-right in every script.
                     Text(BidiText.isolateLTR(chip.number))
-                        .font(DesignTokens.Typeface.display(30, relativeTo: .title))
+                        .font(DesignTokens.Typeface.display(30 * scale, relativeTo: .title))
                         .foregroundStyle(colors.accent)
                     VStack(alignment: .leading, spacing: 0) {
                         Text(chip.label.primary)
-                            .font(DesignTokens.Typeface.script(13, weight: .bold))
+                            .font(DesignTokens.Typeface.script(13 * scale, weight: .bold))
                             .foregroundStyle(colors.ink)
                             .environment(\.locale, Locale(identifier: primary.language))
                         if let caption = chip.label.secondary {
-                            Text(caption.uppercased())
-                                .font(.system(size: 10, weight: .medium, design: .monospaced))
-                                .tracking(0.8)
+                            Text(tracked ? caption.uppercased(with: secondary.map { Locale(identifier: $0.language) }) : caption)
+                                .font(.system(size: 10 * scale, weight: .medium, design: .monospaced))
+                                .tracking(tracked ? 0.8 : 0)
                                 .foregroundStyle(colors.inkSecondary)
                         }
                     }
                 }
-                .padding(.horizontal, 14).padding(.vertical, 9)
+                .padding(.horizontal, 14 * scale).padding(.vertical, 9 * scale)
                 .background(colors.surface, in: RoundedRectangle(cornerRadius: DesignTokens.Radius.chip))
                 .overlay(RoundedRectangle(cornerRadius: DesignTokens.Radius.chip).stroke(colors.hairline, lineWidth: DesignTokens.Stroke.hairline))
             }

@@ -24,6 +24,7 @@ struct EmergencyCardApp: App {
             container = nil
         }
         WatchSync.shared.activate()
+        ExportEngine.removeTemporaryFiles()
     }
 
     var body: some Scene {

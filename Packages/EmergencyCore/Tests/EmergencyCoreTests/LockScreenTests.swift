@@ -71,6 +71,11 @@ import Foundation
             .map { CardBlock(id: $0.0, height: $0.1, tier: CardBlock.defaultTier(for: $0.0)) }
     }
 
+    @Test func withoutShrinkingTheLeftoverIsReportedAsOverflow() {
+        let plan = CardLayoutPlanner.plan(blocks: Self.sample(), available: 100, minimumScale: 1)
+        #expect(plan.scale == 1 && plan.overflows)
+    }
+
     @Test func everythingFitsWhenThereIsRoom() {
         let plan = CardLayoutPlanner.plan(blocks: Self.sample(), available: 700)
         #expect(plan.dropped.isEmpty && plan.scale == 1 && !plan.overflows)

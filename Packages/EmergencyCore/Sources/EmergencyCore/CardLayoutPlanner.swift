@@ -52,8 +52,11 @@ public enum CardLayoutPlanner {
     public static let defaultDropOrder: [CardBlockID] = [.notes, .donor, .medications, .conditions, .contact]
 
     /// Pure fitting function. Heights are measured by the UI layer; this decides what survives.
+    /// `minimumScale: 1` asks for an honest answer from a view that cannot shrink its blocks: what
+    /// is left over is then reported as `overflows`.
     public static func plan(blocks: [CardBlock], available: Double, gap: Double = 16,
-                            dropOrder: [CardBlockID] = defaultDropOrder) -> LayoutPlan {
+                            dropOrder: [CardBlockID] = defaultDropOrder,
+                            minimumScale: Double = CardLayoutPlanner.minimumScale) -> LayoutPlan {
         var kept = blocks
         var dropped: [CardBlockID] = []
 

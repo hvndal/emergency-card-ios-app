@@ -2,20 +2,18 @@ import SwiftUI
 import SwiftData
 
 struct SettingsView: View {
+    @Environment(\.modelContext) private var context
     @Query(sort: \Profile.sortIndex) private var profiles: [Profile]
     @AppStorage(WidgetSync.enabledKey) private var widgetsOn = true
     @AppStorage(ReminderScheduler.enabledKey) private var remindersOn = false
-    @AppStorage("profiles.activeID") private var activeID = ""
     @AppStorage("onboarding.seen") private var seenOnboarding = true
     @State private var reminderDenied = false
-
-    private var active: Profile? { profiles.first { $0.id.uuidString == activeID } ?? profiles.first }
 
     var body: some View {
         Form {
             Section {
                 Toggle("Show card in widgets and on Apple Watch", isOn: $widgetsOn)
-                    .onChange(of: widgetsOn) { WidgetSync.update(active) }
+                    .onChange(of: widgetsOn) { WidgetSync.update(context) }
             } footer: {
                 Text("Widgets can be read while your iPhone is locked. Turning this off deletes the shared summary.")
             }
@@ -50,11 +48,12 @@ struct SettingsView: View {
     }
 
     private func setReminders(_ on: Bool) async {
-        reminderDenied = false
         guard on else {
+            // Also runs when a refused permission flips the switch back, so keep that explanation.
             ReminderScheduler.cancel(profileIDs: profiles.map(\.id))
             return
         }
+        reminderDenied = false
         guard await ReminderScheduler.requestPermission() else {
             reminderDenied = true
             remindersOn = false

@@ -6,6 +6,7 @@ import EmergencyCore
 /// unverified and live in `SafeZone`.
 struct SystemUIOverlay: View {
     let zone: SafeZone
+    var showsFurniture = true
     var showsZoneTints = false
     var dimmed = false
     var onLightBackground = false
@@ -14,8 +15,10 @@ struct SystemUIOverlay: View {
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            ForEach(Array(zone.occupied.enumerated()), id: \.offset) { _, occupied in
-                shape(for: occupied)
+            if showsFurniture {
+                ForEach(Array(zone.occupied.enumerated()), id: \.offset) { _, occupied in
+                    shape(for: occupied)
+                }
             }
             if showsZoneTints {
                 RoundedRectangle(cornerRadius: 10)

@@ -61,6 +61,18 @@ import Foundation
         #expect(c.allergies.map(\.primary) == [penicillin, "Peanuts"], "typed English copy of a picked term collapses")
     }
 
+    @Test func accessibilitySummaryLabelsEveryBlock() {
+        let c = CardContentBuilder.make(CardInput(homeLanguage: "en-US", region: "US", bloodType: "O-",
+                                                  allergyIDs: ["latex"], contactName: "Sam", contactPhone: "555 0100",
+                                                  notes: "Deaf in left ear"),
+                                        glossary: glossary, directory: directory)
+        let text = c.accessibilitySummary
+        for expected in ["Police: 911", "Severe Allergies: Latex", "Blood Type: O \u{2212}",
+                         "Emergency Contact: Sam, 5 5 5 0 1 0 0", "Notes: Deaf in left ear"] {
+            #expect(text.contains(expected), "\(expected) missing from: \(text)")
+        }
+    }
+
     @Test func presentBlocksSkipEmptyOnes() {
         let bare = CardInput(homeLanguage: "en", bloodType: "  ", contactPhone: "")
         let c = CardContentBuilder.make(bare, glossary: glossary, directory: nil)

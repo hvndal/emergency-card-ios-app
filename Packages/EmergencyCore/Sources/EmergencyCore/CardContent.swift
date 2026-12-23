@@ -94,6 +94,28 @@ public struct CardContent: Sendable, Equatable {
     }
 }
 
+extension CardContent {
+    /// What VoiceOver reads for the card picture: every block, labelled, in card order.
+    public var accessibilitySummary: String {
+        func line(_ label: LocalizedText, _ values: [String]) -> String? {
+            values.isEmpty ? nil : "\(label.primary): \(values.joined(separator: ", "))"
+        }
+        let contact = contactPhone.map { phone in
+            [contactName, SpokenCard.spokenDigits(phone)].compactMap { $0 }.filter { !$0.isEmpty }
+        } ?? []
+        let parts: [String?] = numbers.map { "\($0.label.primary): \($0.number)" } + [
+            line(allergyHeader, allergies.map(\.primary)),
+            line(bloodHeader, bloodType.map { [SpokenCard.spokenBloodType($0)] } ?? []),
+            line(conditionHeader, conditions.map(\.primary)),
+            line(medicationHeader, medications),
+            line(contactHeader, contact),
+            line(notesHeader, notes.map { [$0.primary] } ?? []),
+            donor?.primary,
+        ]
+        return parts.compactMap { $0 }.joined(separator: ". ")
+    }
+}
+
 public enum CardContentBuilder {
     public static func make(_ input: CardInput, glossary: GlossaryStore,
                             directory: EmergencyNumberDirectory?) -> CardContent {
