@@ -54,7 +54,6 @@ struct OnboardingView: View {
                     }
                 }
                 .tabViewStyle(.page(indexDisplayMode: .always))
-                .indexViewStyle(.page(backgroundDisplayMode: .always))   // dots visible on white
 
                 Button {
                     if page == pages.count - 1 { onDone(true) } else { withAnimation(DesignTokens.Motion.reveal) { page += 1 } }

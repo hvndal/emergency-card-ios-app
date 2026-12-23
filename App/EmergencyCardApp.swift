@@ -23,6 +23,9 @@ struct EmergencyCardApp: App {
         } catch {
             container = nil
         }
+        // The default page dots are white, which the onboarding's light background hides.
+        UIPageControl.appearance().currentPageIndicatorTintColor = UIColor(Color.brand)
+        UIPageControl.appearance().pageIndicatorTintColor = .tertiaryLabel
         WatchSync.shared.activate()
         ExportEngine.removeTemporaryFiles()
     }
