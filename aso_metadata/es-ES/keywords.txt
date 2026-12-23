@@ -1,0 +1,1 @@
+ficha,datos,identificación,grupo,sanguíneo,bloqueo,contacto,ICE,urgencias,viaje,NFC,pulsera,widget

@@ -1,0 +1,11 @@
+{
+  "search_query": "tarjeta de emergencia",
+  "panels": [
+    {"headline": "Tus alergias, en la pantalla de bloqueo", "sub": "Y tu grupo sanguíneo, a la vista sin desbloquear el móvil"},
+    {"headline": "Rellénala una sola vez", "sub": "Alergias, medicamentos, grupo sanguíneo y a quién llamar"},
+    {"headline": "¿Viajas al extranjero?", "sub": "La tarjeta muestra los números de emergencia de tu destino"},
+    {"headline": "Guárdala, imprímela o grábala", "sub": "Fondo de pantalla, código QR, tarjeta de cartera o etiqueta NFC"},
+    {"headline": "También en tu muñeca", "sub": "App para Apple Watch y widgets"},
+    {"headline": "Privada por diseño", "sub": "Sin cuenta ni anuncios. Tus datos se quedan en tu iPhone."}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "search_query": "emergency medical id",
+  "panels": [
+    {"headline": "Your card, right on the Lock Screen", "sub": "Allergies and blood type, visible without unlocking"},
+    {"headline": "Fill it in once", "sub": "Allergies, medications, blood type and who to call"},
+    {"headline": "Travelling?", "sub": "The card shows emergency numbers for where you're headed"},
+    {"headline": "Save it, print it, tap it", "sub": "Wallpaper, QR card, wallet card or NFC tag"},
+    {"headline": "Right on your wrist", "sub": "Apple Watch app, plus iPhone widgets"},
+    {"headline": "Private by design", "sub": "No account, no ads. Your details stay on your iPhone."}
+  ]
+}

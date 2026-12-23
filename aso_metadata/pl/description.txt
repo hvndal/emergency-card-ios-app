@@ -1,0 +1,40 @@
+Karta alarmowa pokazuje na ekranie blokady iPhone’a Twoje alergie, grupę krwi i kontakt do bliskiej osoby.
+Gdy nie możesz mówić, ktoś obok może je odczytać bez odblokowywania telefonu. Działa offline.
+
+CO ZNAJDZIE SIĘ NA KARCIE
+• ciężkie alergie i grupa krwi
+• choroby i przyjmowane leki
+• kontakt alarmowy
+• dawca narządów i Twoje uwagi
+• numery pogotowia, policji i straży pożarnej w kraju, który wybierzesz – przydatne w podróży
+
+NA EKRANIE BLOKADY
+Zapisz obraz z kartą, dopasowany do Twojego iPhone’a, i ustaw go jako tapetę ekranu blokady. Podgląd pokazuje, gdzie będą zegar i powiadomienia, żeby nie zasłoniły niczego ważnego. Do wyboru są cztery wyglądy: Biały, Czarny, Sosnowy i Wysoki kontrast. Jest też podgląd na pełnym ekranie.
+
+KOD QR, WYDRUK I NFC
+• obraz z kodem QR – odczyta go każdy aparat w telefonie, bez instalowania aplikacji
+• PDF z kartą w rozmiarze do portfela, gotowy do wydrukowania
+• zapis danych na własnym tagu lub opasce NFC
+
+WIDŻETY I APPLE WATCH
+• widżety na ekranie początkowym i ekranie blokady
+• przycisk w centrum sterowania
+• aplikacja na Apple Watch i komplikacje na tarczy zegarka
+
+DLA CIEBIE I BLISKICH
+• osobne karty dla kilku osób, np. dziecka lub rodzica
+• czytanie karty na głos
+• przypomnienie co sześć miesięcy, żeby sprawdzić, czy dane są aktualne
+• instrukcja, jak ustawić tryb skupienia na czas podróży
+
+WYGODNE UZUPEŁNIANIE
+• grupę krwi możesz uzupełnić z aplikacji Zdrowie (Apple Health). To opcja: aplikacja odczytuje tylko tę jedną informację i tylko wtedy, gdy stukniesz w przycisk
+• etykietę leku możesz zeskanować aparatem. Jeśli aplikacja rozpozna nazwę handlową, podpowie substancję czynną
+
+PRYWATNOŚĆ
+Bez konta, bez reklam, bez śledzenia. Twoje dane zostają na iPhonie: są szyfrowane przez iOS i nie trafiają do kopii zapasowych. Widżety i Apple Watch pokazują krótkie podsumowanie karty także przy zablokowanym telefonie – możesz to wyłączyć w ustawieniach. Pamiętaj, że to, co widać na ekranie blokady, może przeczytać każdy, kto trzyma Twój telefon.
+
+KUPUJESZ RAZ
+Wszystko jest w środku: bez subskrypcji i bez zakupów w aplikacji. Interfejs po polsku i w 20 innych językach. Wymaga iOS 18 lub nowszego.
+
+Karta alarmowa nie jest wyrobem medycznym i nie udziela porad medycznych. W sprawach zdrowia i leków skonsultuj się z lekarzem lub farmaceutą.

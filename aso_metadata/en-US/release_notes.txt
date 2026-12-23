@@ -1,0 +1,1 @@
+The first release of Emergency Card. Make your card, save it as a lock screen wallpaper, print it or write it to an NFC tag, and keep it on your widgets and Apple Watch.

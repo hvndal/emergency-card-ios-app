@@ -1,0 +1,2266 @@
+{
+ "schemaVersion": 1,
+ "reviewStatus": "unreviewed",
+ "reviewNote": "Draft. Each brand->INN row must be checked by a pharmacist against WHO INN lists and national registers before release.",
+ "entries": [
+  {
+   "brand": "Abilify",
+   "inn": "Aripiprazole",
+   "combo": false
+  },
+  {
+   "brand": "Accutane",
+   "inn": "Isotretinoin",
+   "combo": false
+  },
+  {
+   "brand": "Aciphex",
+   "inn": "Rabeprazole",
+   "combo": false
+  },
+  {
+   "brand": "Actonel",
+   "inn": "Risedronic acid",
+   "alt": "Risedronate",
+   "combo": false
+  },
+  {
+   "brand": "Actos",
+   "inn": "Pioglitazone",
+   "combo": false
+  },
+  {
+   "brand": "Actrapid",
+   "inn": "Human insulin",
+   "combo": false
+  },
+  {
+   "brand": "Adalat",
+   "inn": "Nifedipine",
+   "combo": false
+  },
+  {
+   "brand": "Adcirca",
+   "inn": "Tadalafil",
+   "combo": false
+  },
+  {
+   "brand": "Adderall",
+   "inn": "Amfetamine + Dexamfetamine",
+   "alt": "Amphetamine + Dextroamphetamine",
+   "combo": true,
+   "controlled": true
+  },
+  {
+   "brand": "Advair",
+   "inn": "Salmeterol + Fluticasone",
+   "combo": true
+  },
+  {
+   "brand": "Advate",
+   "inn": "Octocog alfa",
+   "combo": false
+  },
+  {
+   "brand": "Advil",
+   "inn": "Ibuprofen",
+   "combo": false
+  },
+  {
+   "brand": "Aerius",
+   "inn": "Desloratadine",
+   "combo": false
+  },
+  {
+   "brand": "Aggrenox",
+   "inn": "Acetylsalicylic acid + Dipyridamole",
+   "combo": true
+  },
+  {
+   "brand": "Aldactone",
+   "inn": "Spironolactone",
+   "combo": false
+  },
+  {
+   "brand": "Aleve",
+   "inn": "Naproxen",
+   "combo": false
+  },
+  {
+   "brand": "Allegra",
+   "inn": "Fexofenadine",
+   "combo": false
+  },
+  {
+   "brand": "Altace",
+   "inn": "Ramipril",
+   "combo": false
+  },
+  {
+   "brand": "Amaryl",
+   "inn": "Glimepiride",
+   "combo": false
+  },
+  {
+   "brand": "Ambien",
+   "inn": "Zolpidem",
+   "combo": false,
+   "controlled": true
+  },
+  {
+   "brand": "Amoxil",
+   "inn": "Amoxicillin",
+   "combo": false
+  },
+  {
+   "brand": "Anapen",
+   "inn": "Epinephrine",
+   "alt": "Adrenaline",
+   "combo": false
+  },
+  {
+   "brand": "Antabuse",
+   "inn": "Disulfiram",
+   "combo": false
+  },
+  {
+   "brand": "Apidra",
+   "inn": "Insulin glulisine",
+   "combo": false
+  },
+  {
+   "brand": "Aranesp",
+   "inn": "Darbepoetin alfa",
+   "combo": false
+  },
+  {
+   "brand": "Arava",
+   "inn": "Leflunomide",
+   "combo": false
+  },
+  {
+   "brand": "Arcoxia",
+   "inn": "Etoricoxib",
+   "combo": false
+  },
+  {
+   "brand": "Aricept",
+   "inn": "Donepezil",
+   "combo": false
+  },
+  {
+   "brand": "Arimidex",
+   "inn": "Anastrozole",
+   "combo": false
+  },
+  {
+   "brand": "Asacol",
+   "inn": "Mesalazine",
+   "alt": "Mesalamine",
+   "combo": false
+  },
+  {
+   "brand": "Asmol",
+   "inn": "Salbutamol",
+   "alt": "Albuterol",
+   "combo": false
+  },
+  {
+   "brand": "Aspirin",
+   "inn": "Acetylsalicylic acid",
+   "combo": false
+  },
+  {
+   "brand": "Atacand",
+   "inn": "Candesartan",
+   "combo": false
+  },
+  {
+   "brand": "Ativan",
+   "inn": "Lorazepam",
+   "combo": false,
+   "controlled": true
+  },
+  {
+   "brand": "Atocor",
+   "inn": "Atorvastatin",
+   "combo": false
+  },
+  {
+   "brand": "Atrovent",
+   "inn": "Ipratropium bromide",
+   "combo": false
+  },
+  {
+   "brand": "Augmentin",
+   "inn": "Amoxicillin + Clavulanic acid",
+   "combo": true
+  },
+  {
+   "brand": "Auvi-Q",
+   "inn": "Epinephrine",
+   "alt": "Adrenaline",
+   "combo": false
+  },
+  {
+   "brand": "Avapro",
+   "inn": "Irbesartan",
+   "combo": false
+  },
+  {
+   "brand": "Avastin",
+   "inn": "Bevacizumab",
+   "combo": false
+  },
+  {
+   "brand": "Avelox",
+   "inn": "Moxifloxacin",
+   "combo": false
+  },
+  {
+   "brand": "Avodart",
+   "inn": "Dutasteride",
+   "combo": false
+  },
+  {
+   "brand": "Azilect",
+   "inn": "Rasagiline",
+   "combo": false
+  },
+  {
+   "brand": "Bactrim",
+   "inn": "Sulfamethoxazole + Trimethoprim",
+   "alt": "Co-trimoxazole",
+   "combo": true
+  },
+  {
+   "brand": "Baqsimi",
+   "inn": "Glucagon",
+   "combo": false
+  },
+  {
+   "brand": "Basaglar",
+   "inn": "Insulin glargine",
+   "combo": false
+  },
+  {
+   "brand": "Benadryl",
+   "inn": "Diphenhydramine",
+   "combo": false,
+   "ambiguous": true
+  },
+  {
+   "brand": "Benefix",
+   "inn": "Nonacog alfa",
+   "combo": false
+  },
+  {
+   "brand": "Benicar",
+   "inn": "Olmesartan",
+   "combo": false
+  },
+  {
+   "brand": "Bentyl",
+   "inn": "Dicycloverine",
+   "alt": "Dicyclomine",
+   "combo": false
+  },
+  {
+   "brand": "Betaloc",
+   "inn": "Metoprolol",
+   "combo": false
+  },
+  {
+   "brand": "Betmiga",
+   "inn": "Mirabegron",
+   "combo": false
+  },
+  {
+   "brand": "Biaxin",
+   "inn": "Clarithromycin",
+   "combo": false
+  },
+  {
+   "brand": "Biktarvy",
+   "inn": "Bictegravir + Emtricitabine + Tenofovir alafenamide",
+   "combo": true
+  },
+  {
+   "brand": "Bonine",
+   "inn": "Meclozine",
+   "alt": "Meclizine",
+   "combo": false
+  },
+  {
+   "brand": "Boniva",
+   "inn": "Ibandronic acid",
+   "alt": "Ibandronate",
+   "combo": false
+  },
+  {
+   "brand": "Brilinta",
+   "inn": "Ticagrelor",
+   "combo": false
+  },
+  {
+   "brand": "Brufen",
+   "inn": "Ibuprofen",
+   "combo": false
+  },
+  {
+   "brand": "Buccolam",
+   "inn": "Midazolam",
+   "combo": false,
+   "controlled": true
+  },
+  {
+   "brand": "Buscopan",
+   "inn": "Hyoscine butylbromide",
+   "alt": "Scopolamine butylbromide",
+   "combo": false,
+   "ambiguous": true
+  },
+  {
+   "brand": "Byetta",
+   "inn": "Exenatide",
+   "combo": false
+  },
+  {
+   "brand": "Calan",
+   "inn": "Verapamil",
+   "combo": false
+  },
+  {
+   "brand": "Calpol",
+   "inn": "Paracetamol",
+   "alt": "Acetaminophen",
+   "combo": false
+  },
+  {
+   "brand": "Camcolit",
+   "inn": "Lithium carbonate",
+   "combo": false
+  },
+  {
+   "brand": "Capoten",
+   "inn": "Captopril",
+   "combo": false
+  },
+  {
+   "brand": "Cardizem",
+   "inn": "Diltiazem",
+   "combo": false
+  },
+  {
+   "brand": "Cataflam",
+   "inn": "Diclofenac",
+   "combo": false
+  },
+  {
+   "brand": "Catapres",
+   "inn": "Clonidine",
+   "combo": false
+  },
+  {
+   "brand": "Ceftin",
+   "inn": "Cefuroxime",
+   "combo": false
+  },
+  {
+   "brand": "Celebrex",
+   "inn": "Celecoxib",
+   "combo": false
+  },
+  {
+   "brand": "Celexa",
+   "inn": "Citalopram",
+   "combo": false
+  },
+  {
+   "brand": "CellCept",
+   "inn": "Mycophenolate mofetil",
+   "combo": false
+  },
+  {
+   "brand": "Cerazette",
+   "inn": "Desogestrel",
+   "combo": false
+  },
+  {
+   "brand": "Champix",
+   "inn": "Varenicline",
+   "combo": false
+  },
+  {
+   "brand": "Chantix",
+   "inn": "Varenicline",
+   "combo": false
+  },
+  {
+   "brand": "Cialis",
+   "inn": "Tadalafil",
+   "combo": false
+  },
+  {
+   "brand": "Cipralex",
+   "inn": "Escitalopram",
+   "combo": false
+  },
+  {
+   "brand": "Cipro",
+   "inn": "Ciprofloxacin",
+   "combo": false
+  },
+  {
+   "brand": "Ciproxin",
+   "inn": "Ciprofloxacin",
+   "combo": false
+  },
+  {
+   "brand": "Circadin",
+   "inn": "Melatonin",
+   "combo": false
+  },
+  {
+   "brand": "Claritin",
+   "inn": "Loratadine",
+   "combo": false
+  },
+  {
+   "brand": "Cleocin",
+   "inn": "Clindamycin",
+   "combo": false
+  },
+  {
+   "brand": "Clexane",
+   "inn": "Enoxaparin",
+   "combo": false
+  },
+  {
+   "brand": "Clomid",
+   "inn": "Clomifene",
+   "alt": "Clomiphene",
+   "combo": false
+  },
+  {
+   "brand": "Clozaril",
+   "inn": "Clozapine",
+   "combo": false
+  },
+  {
+   "brand": "Coartem",
+   "inn": "Artemether + Lumefantrine",
+   "combo": true
+  },
+  {
+   "brand": "Colcrys",
+   "inn": "Colchicine",
+   "combo": false
+  },
+  {
+   "brand": "Colofac",
+   "inn": "Mebeverine",
+   "combo": false
+  },
+  {
+   "brand": "Concerta",
+   "inn": "Methylphenidate",
+   "combo": false,
+   "controlled": true
+  },
+  {
+   "brand": "Concor",
+   "inn": "Bisoprolol",
+   "combo": false
+  },
+  {
+   "brand": "Controloc",
+   "inn": "Pantoprazole",
+   "combo": false
+  },
+  {
+   "brand": "Copaxone",
+   "inn": "Glatiramer acetate",
+   "combo": false
+  },
+  {
+   "brand": "Cordarone",
+   "inn": "Amiodarone",
+   "combo": false
+  },
+  {
+   "brand": "Coreg",
+   "inn": "Carvedilol",
+   "combo": false
+  },
+  {
+   "brand": "Cortef",
+   "inn": "Hydrocortisone",
+   "combo": false
+  },
+  {
+   "brand": "Coumadin",
+   "inn": "Warfarin",
+   "combo": false
+  },
+  {
+   "brand": "Cozaar",
+   "inn": "Losartan",
+   "combo": false
+  },
+  {
+   "brand": "Creon",
+   "inn": "Pancreatin",
+   "alt": "Pancrelipase",
+   "combo": false
+  },
+  {
+   "brand": "Crestor",
+   "inn": "Rosuvastatin",
+   "combo": false
+  },
+  {
+   "brand": "Crocin",
+   "inn": "Paracetamol",
+   "alt": "Acetaminophen",
+   "combo": false
+  },
+  {
+   "brand": "Cymbalta",
+   "inn": "Duloxetine",
+   "combo": false
+  },
+  {
+   "brand": "Cytomel",
+   "inn": "Liothyronine",
+   "combo": false
+  },
+  {
+   "brand": "Dalacin",
+   "inn": "Clindamycin",
+   "combo": false
+  },
+  {
+   "brand": "Dantrium",
+   "inn": "Dantrolene",
+   "combo": false
+  },
+  {
+   "brand": "Depakote",
+   "inn": "Valproic acid",
+   "alt": "Divalproex",
+   "combo": false
+  },
+  {
+   "brand": "Depo-Provera",
+   "inn": "Medroxyprogesterone acetate",
+   "combo": false
+  },
+  {
+   "brand": "Descovy",
+   "inn": "Emtricitabine + Tenofovir alafenamide",
+   "combo": true
+  },
+  {
+   "brand": "Detrol",
+   "inn": "Tolterodine",
+   "combo": false
+  },
+  {
+   "brand": "Diamicron",
+   "inn": "Gliclazide",
+   "combo": false
+  },
+  {
+   "brand": "Diamox",
+   "inn": "Acetazolamide",
+   "combo": false
+  },
+  {
+   "brand": "Diflucan",
+   "inn": "Fluconazole",
+   "combo": false
+  },
+  {
+   "brand": "Dilantin",
+   "inn": "Phenytoin",
+   "combo": false
+  },
+  {
+   "brand": "Diovan",
+   "inn": "Valsartan",
+   "combo": false
+  },
+  {
+   "brand": "Disprin",
+   "inn": "Acetylsalicylic acid",
+   "combo": false
+  },
+  {
+   "brand": "Ditropan",
+   "inn": "Oxybutynin",
+   "combo": false
+  },
+  {
+   "brand": "Doliprane",
+   "inn": "Paracetamol",
+   "alt": "Acetaminophen",
+   "combo": false
+  },
+  {
+   "brand": "Dolo",
+   "inn": "Paracetamol",
+   "alt": "Acetaminophen",
+   "combo": false
+  },
+  {
+   "brand": "Dramamine",
+   "inn": "Dimenhydrinate",
+   "combo": false
+  },
+  {
+   "brand": "Dulcolax",
+   "inn": "Bisacodyl",
+   "combo": false
+  },
+  {
+   "brand": "Duphalac",
+   "inn": "Lactulose",
+   "combo": false
+  },
+  {
+   "brand": "Dupixent",
+   "inn": "Dupilumab",
+   "combo": false
+  },
+  {
+   "brand": "Duragesic",
+   "inn": "Fentanyl",
+   "combo": false,
+   "controlled": true
+  },
+  {
+   "brand": "Durogesic",
+   "inn": "Fentanyl",
+   "combo": false,
+   "controlled": true
+  },
+  {
+   "brand": "Ecotrin",
+   "inn": "Acetylsalicylic acid",
+   "combo": false
+  },
+  {
+   "brand": "Efferalgan",
+   "inn": "Paracetamol",
+   "alt": "Acetaminophen",
+   "combo": false
+  },
+  {
+   "brand": "Effexor",
+   "inn": "Venlafaxine",
+   "combo": false
+  },
+  {
+   "brand": "Effient",
+   "inn": "Prasugrel",
+   "combo": false
+  },
+  {
+   "brand": "Elavil",
+   "inn": "Amitriptyline",
+   "combo": false
+  },
+  {
+   "brand": "Elidel",
+   "inn": "Pimecrolimus",
+   "combo": false
+  },
+  {
+   "brand": "Eliquis",
+   "inn": "Apixaban",
+   "combo": false
+  },
+  {
+   "brand": "Eltroxin",
+   "inn": "Levothyroxine",
+   "combo": false
+  },
+  {
+   "brand": "Emerade",
+   "inn": "Epinephrine",
+   "alt": "Adrenaline",
+   "combo": false
+  },
+  {
+   "brand": "Enbrel",
+   "inn": "Etanercept",
+   "combo": false
+  },
+  {
+   "brand": "Entresto",
+   "inn": "Sacubitril + Valsartan",
+   "combo": true
+  },
+  {
+   "brand": "Epanutin",
+   "inn": "Phenytoin",
+   "combo": false
+  },
+  {
+   "brand": "Epilim",
+   "inn": "Valproic acid",
+   "alt": "Valproate",
+   "combo": false
+  },
+  {
+   "brand": "EpiPen",
+   "inn": "Epinephrine",
+   "alt": "Adrenaline",
+   "combo": false
+  },
+  {
+   "brand": "Epogen",
+   "inn": "Epoetin alfa",
+   "combo": false
+  },
+  {
+   "brand": "Eprex",
+   "inn": "Epoetin alfa",
+   "combo": false
+  },
+  {
+   "brand": "Euthyrox",
+   "inn": "Levothyroxine",
+   "combo": false
+  },
+  {
+   "brand": "Evista",
+   "inn": "Raloxifene",
+   "combo": false
+  },
+  {
+   "brand": "Exelon",
+   "inn": "Rivastigmine",
+   "combo": false
+  },
+  {
+   "brand": "Exjade",
+   "inn": "Deferasirox",
+   "combo": false
+  },
+  {
+   "brand": "Eylea",
+   "inn": "Aflibercept",
+   "combo": false
+  },
+  {
+   "brand": "Farxiga",
+   "inn": "Dapagliflozin",
+   "combo": false
+  },
+  {
+   "brand": "Feldene",
+   "inn": "Piroxicam",
+   "combo": false
+  },
+  {
+   "brand": "Femara",
+   "inn": "Letrozole",
+   "combo": false
+  },
+  {
+   "brand": "Flagyl",
+   "inn": "Metronidazole",
+   "combo": false
+  },
+  {
+   "brand": "Flexeril",
+   "inn": "Cyclobenzaprine",
+   "combo": false
+  },
+  {
+   "brand": "Flixotide",
+   "inn": "Fluticasone",
+   "combo": false
+  },
+  {
+   "brand": "Flomax",
+   "inn": "Tamsulosin",
+   "combo": false
+  },
+  {
+   "brand": "Flonase",
+   "inn": "Fluticasone",
+   "combo": false
+  },
+  {
+   "brand": "Florinef",
+   "inn": "Fludrocortisone",
+   "combo": false
+  },
+  {
+   "brand": "Flovent",
+   "inn": "Fluticasone",
+   "combo": false
+  },
+  {
+   "brand": "Foradil",
+   "inn": "Formoterol",
+   "combo": false
+  },
+  {
+   "brand": "Forteo",
+   "inn": "Teriparatide",
+   "combo": false
+  },
+  {
+   "brand": "Forxiga",
+   "inn": "Dapagliflozin",
+   "combo": false
+  },
+  {
+   "brand": "Fosamax",
+   "inn": "Alendronic acid",
+   "alt": "Alendronate",
+   "combo": false
+  },
+  {
+   "brand": "Fragmin",
+   "inn": "Dalteparin",
+   "combo": false
+  },
+  {
+   "brand": "Genotropin",
+   "inn": "Somatropin",
+   "combo": false
+  },
+  {
+   "brand": "Gilenya",
+   "inn": "Fingolimod",
+   "combo": false
+  },
+  {
+   "brand": "Gleevec",
+   "inn": "Imatinib",
+   "combo": false
+  },
+  {
+   "brand": "Glivec",
+   "inn": "Imatinib",
+   "combo": false
+  },
+  {
+   "brand": "GlucaGen",
+   "inn": "Glucagon",
+   "combo": false
+  },
+  {
+   "brand": "Glucophage",
+   "inn": "Metformin",
+   "combo": false
+  },
+  {
+   "brand": "Glucotrol",
+   "inn": "Glipizide",
+   "combo": false
+  },
+  {
+   "brand": "Glycomet",
+   "inn": "Metformin",
+   "combo": false
+  },
+  {
+   "brand": "Hemlibra",
+   "inn": "Emicizumab",
+   "combo": false
+  },
+  {
+   "brand": "Herceptin",
+   "inn": "Trastuzumab",
+   "combo": false
+  },
+  {
+   "brand": "Humalog",
+   "inn": "Insulin lispro",
+   "combo": false
+  },
+  {
+   "brand": "Humira",
+   "inn": "Adalimumab",
+   "combo": false
+  },
+  {
+   "brand": "Humulin",
+   "inn": "Human insulin",
+   "combo": false
+  },
+  {
+   "brand": "Hydrea",
+   "inn": "Hydroxycarbamide",
+   "alt": "Hydroxyurea",
+   "combo": false
+  },
+  {
+   "brand": "Imdur",
+   "inn": "Isosorbide mononitrate",
+   "combo": false
+  },
+  {
+   "brand": "Imitrex",
+   "inn": "Sumatriptan",
+   "combo": false
+  },
+  {
+   "brand": "Imodium",
+   "inn": "Loperamide",
+   "combo": false
+  },
+  {
+   "brand": "Imovane",
+   "inn": "Zopiclone",
+   "combo": false,
+   "controlled": true
+  },
+  {
+   "brand": "Imuran",
+   "inn": "Azathioprine",
+   "combo": false
+  },
+  {
+   "brand": "Inderal",
+   "inn": "Propranolol",
+   "combo": false
+  },
+  {
+   "brand": "Indocin",
+   "inn": "Indometacin",
+   "alt": "Indomethacin",
+   "combo": false
+  },
+  {
+   "brand": "Invega",
+   "inn": "Paliperidone",
+   "combo": false
+  },
+  {
+   "brand": "Invokana",
+   "inn": "Canagliflozin",
+   "combo": false
+  },
+  {
+   "brand": "Isoptin",
+   "inn": "Verapamil",
+   "combo": false
+  },
+  {
+   "brand": "Isordil",
+   "inn": "Isosorbide dinitrate",
+   "combo": false
+  },
+  {
+   "brand": "Istin",
+   "inn": "Amlodipine",
+   "combo": false
+  },
+  {
+   "brand": "Jantoven",
+   "inn": "Warfarin",
+   "combo": false
+  },
+  {
+   "brand": "Janumet",
+   "inn": "Sitagliptin + Metformin",
+   "combo": true
+  },
+  {
+   "brand": "Januvia",
+   "inn": "Sitagliptin",
+   "combo": false
+  },
+  {
+   "brand": "Jardiance",
+   "inn": "Empagliflozin",
+   "combo": false
+  },
+  {
+   "brand": "Jext",
+   "inn": "Epinephrine",
+   "alt": "Adrenaline",
+   "combo": false
+  },
+  {
+   "brand": "K-Dur",
+   "inn": "Potassium chloride",
+   "combo": false
+  },
+  {
+   "brand": "Kalydeco",
+   "inn": "Ivacaftor",
+   "combo": false
+  },
+  {
+   "brand": "Keflex",
+   "inn": "Cefalexin",
+   "alt": "Cephalexin",
+   "combo": false
+  },
+  {
+   "brand": "Keppra",
+   "inn": "Levetiracetam",
+   "combo": false
+  },
+  {
+   "brand": "Keytruda",
+   "inn": "Pembrolizumab",
+   "combo": false
+  },
+  {
+   "brand": "Klacid",
+   "inn": "Clarithromycin",
+   "combo": false
+  },
+  {
+   "brand": "Klonopin",
+   "inn": "Clonazepam",
+   "combo": false,
+   "controlled": true
+  },
+  {
+   "brand": "Lamictal",
+   "inn": "Lamotrigine",
+   "combo": false
+  },
+  {
+   "brand": "Lamisil",
+   "inn": "Terbinafine",
+   "combo": false
+  },
+  {
+   "brand": "Lanoxin",
+   "inn": "Digoxin",
+   "combo": false
+  },
+  {
+   "brand": "Lantus",
+   "inn": "Insulin glargine",
+   "combo": false
+  },
+  {
+   "brand": "Lariam",
+   "inn": "Mefloquine",
+   "combo": false
+  },
+  {
+   "brand": "Lasix",
+   "inn": "Furosemide",
+   "alt": "Frusemide",
+   "combo": false
+  },
+  {
+   "brand": "Latuda",
+   "inn": "Lurasidone",
+   "combo": false
+  },
+  {
+   "brand": "Letairis",
+   "inn": "Ambrisentan",
+   "combo": false
+  },
+  {
+   "brand": "Levaquin",
+   "inn": "Levofloxacin",
+   "combo": false
+  },
+  {
+   "brand": "Levemir",
+   "inn": "Insulin detemir",
+   "combo": false
+  },
+  {
+   "brand": "Levoxyl",
+   "inn": "Levothyroxine",
+   "combo": false
+  },
+  {
+   "brand": "Lexapro",
+   "inn": "Escitalopram",
+   "combo": false
+  },
+  {
+   "brand": "Lialda",
+   "inn": "Mesalazine",
+   "alt": "Mesalamine",
+   "combo": false
+  },
+  {
+   "brand": "Lioresal",
+   "inn": "Baclofen",
+   "combo": false
+  },
+  {
+   "brand": "Lipitor",
+   "inn": "Atorvastatin",
+   "combo": false
+  },
+  {
+   "brand": "Lithobid",
+   "inn": "Lithium carbonate",
+   "combo": false
+  },
+  {
+   "brand": "Lixiana",
+   "inn": "Edoxaban",
+   "combo": false
+  },
+  {
+   "brand": "Lomotil",
+   "inn": "Diphenoxylate + Atropine",
+   "combo": true,
+   "controlled": true
+  },
+  {
+   "brand": "Lopressor",
+   "inn": "Metoprolol",
+   "combo": false
+  },
+  {
+   "brand": "Losec",
+   "inn": "Omeprazole",
+   "combo": false
+  },
+  {
+   "brand": "Lovenox",
+   "inn": "Enoxaparin",
+   "combo": false
+  },
+  {
+   "brand": "Lucentis",
+   "inn": "Ranibizumab",
+   "combo": false
+  },
+  {
+   "brand": "Lumigan",
+   "inn": "Bimatoprost",
+   "combo": false
+  },
+  {
+   "brand": "Lunesta",
+   "inn": "Eszopiclone",
+   "combo": false,
+   "controlled": true
+  },
+  {
+   "brand": "Lupron",
+   "inn": "Leuprorelin",
+   "alt": "Leuprolide",
+   "combo": false
+  },
+  {
+   "brand": "Lustral",
+   "inn": "Sertraline",
+   "combo": false
+  },
+  {
+   "brand": "Lyrica",
+   "inn": "Pregabalin",
+   "combo": false,
+   "controlled": true
+  },
+  {
+   "brand": "Mabthera",
+   "inn": "Rituximab",
+   "combo": false
+  },
+  {
+   "brand": "Macrobid",
+   "inn": "Nitrofurantoin",
+   "combo": false
+  },
+  {
+   "brand": "Madopar",
+   "inn": "Levodopa + Benserazide",
+   "combo": true
+  },
+  {
+   "brand": "Malarone",
+   "inn": "Atovaquone + Proguanil",
+   "combo": true
+  },
+  {
+   "brand": "Marevan",
+   "inn": "Warfarin",
+   "combo": false
+  },
+  {
+   "brand": "Marvelon",
+   "inn": "Desogestrel + Ethinylestradiol",
+   "combo": true
+  },
+  {
+   "brand": "Maxalt",
+   "inn": "Rizatriptan",
+   "combo": false
+  },
+  {
+   "brand": "Maxolon",
+   "inn": "Metoclopramide",
+   "combo": false
+  },
+  {
+   "brand": "Medrol",
+   "inn": "Methylprednisolone",
+   "combo": false
+  },
+  {
+   "brand": "Micardis",
+   "inn": "Telmisartan",
+   "combo": false
+  },
+  {
+   "brand": "Microgynon",
+   "inn": "Levonorgestrel + Ethinylestradiol",
+   "combo": true
+  },
+  {
+   "brand": "Miralax",
+   "inn": "Macrogol",
+   "alt": "Polyethylene glycol",
+   "combo": false
+  },
+  {
+   "brand": "Mirapex",
+   "inn": "Pramipexole",
+   "combo": false
+  },
+  {
+   "brand": "Mirena",
+   "inn": "Levonorgestrel",
+   "combo": false
+  },
+  {
+   "brand": "Mixtard",
+   "inn": "Human insulin (biphasic isophane)",
+   "combo": false
+  },
+  {
+   "brand": "Mobic",
+   "inn": "Meloxicam",
+   "combo": false
+  },
+  {
+   "brand": "Motilium",
+   "inn": "Domperidone",
+   "combo": false
+  },
+  {
+   "brand": "Motrin",
+   "inn": "Ibuprofen",
+   "combo": false
+  },
+  {
+   "brand": "Mounjaro",
+   "inn": "Tirzepatide",
+   "combo": false
+  },
+  {
+   "brand": "Movicol",
+   "inn": "Macrogol",
+   "combo": false
+  },
+  {
+   "brand": "MS Contin",
+   "inn": "Morphine",
+   "combo": false,
+   "controlled": true
+  },
+  {
+   "brand": "Mucinex",
+   "inn": "Guaifenesin",
+   "combo": false,
+   "ambiguous": true
+  },
+  {
+   "brand": "Multaq",
+   "inn": "Dronedarone",
+   "combo": false
+  },
+  {
+   "brand": "Myrbetriq",
+   "inn": "Mirabegron",
+   "combo": false
+  },
+  {
+   "brand": "Namenda",
+   "inn": "Memantine",
+   "combo": false
+  },
+  {
+   "brand": "Naprosyn",
+   "inn": "Naproxen",
+   "combo": false
+  },
+  {
+   "brand": "Narcan",
+   "inn": "Naloxone",
+   "combo": false
+  },
+  {
+   "brand": "Nasonex",
+   "inn": "Mometasone",
+   "combo": false
+  },
+  {
+   "brand": "Neo-Mercazole",
+   "inn": "Carbimazole",
+   "combo": false
+  },
+  {
+   "brand": "Neoral",
+   "inn": "Ciclosporin",
+   "alt": "Cyclosporine",
+   "combo": false
+  },
+  {
+   "brand": "Neupogen",
+   "inn": "Filgrastim",
+   "combo": false
+  },
+  {
+   "brand": "Neurontin",
+   "inn": "Gabapentin",
+   "combo": false
+  },
+  {
+   "brand": "Nexium",
+   "inn": "Esomeprazole",
+   "combo": false
+  },
+  {
+   "brand": "Nexplanon",
+   "inn": "Etonogestrel",
+   "combo": false
+  },
+  {
+   "brand": "Nitrostat",
+   "inn": "Glyceryl trinitrate",
+   "alt": "Nitroglycerin",
+   "combo": false
+  },
+  {
+   "brand": "Nolvadex",
+   "inn": "Tamoxifen",
+   "combo": false
+  },
+  {
+   "brand": "Norco",
+   "inn": "Hydrocodone + Paracetamol",
+   "alt": "Hydrocodone + Acetaminophen",
+   "combo": true,
+   "controlled": true
+  },
+  {
+   "brand": "Norditropin",
+   "inn": "Somatropin",
+   "combo": false
+  },
+  {
+   "brand": "Norlevo",
+   "inn": "Levonorgestrel",
+   "combo": false
+  },
+  {
+   "brand": "Norvasc",
+   "inn": "Amlodipine",
+   "combo": false
+  },
+  {
+   "brand": "Novolin",
+   "inn": "Human insulin",
+   "combo": false
+  },
+  {
+   "brand": "NovoLog",
+   "inn": "Insulin aspart",
+   "combo": false
+  },
+  {
+   "brand": "NovoRapid",
+   "inn": "Insulin aspart",
+   "combo": false
+  },
+  {
+   "brand": "NovoSeven",
+   "inn": "Eptacog alfa (activated)",
+   "combo": false
+  },
+  {
+   "brand": "Nurofen",
+   "inn": "Ibuprofen",
+   "combo": false
+  },
+  {
+   "brand": "NuvaRing",
+   "inn": "Etonogestrel + Ethinylestradiol",
+   "combo": true
+  },
+  {
+   "brand": "Nuvigil",
+   "inn": "Armodafinil",
+   "combo": false,
+   "controlled": true
+  },
+  {
+   "brand": "Ocrevus",
+   "inn": "Ocrelizumab",
+   "combo": false
+  },
+  {
+   "brand": "Opdivo",
+   "inn": "Nivolumab",
+   "combo": false
+  },
+  {
+   "brand": "Opsumit",
+   "inn": "Macitentan",
+   "combo": false
+  },
+  {
+   "brand": "Orkambi",
+   "inn": "Lumacaftor + Ivacaftor",
+   "combo": true
+  },
+  {
+   "brand": "OxyContin",
+   "inn": "Oxycodone",
+   "combo": false,
+   "controlled": true
+  },
+  {
+   "brand": "Ozempic",
+   "inn": "Semaglutide",
+   "combo": false
+  },
+  {
+   "brand": "Pacerone",
+   "inn": "Amiodarone",
+   "combo": false
+  },
+  {
+   "brand": "Panadeine",
+   "inn": "Paracetamol + Codeine",
+   "alt": "Acetaminophen + Codeine",
+   "combo": true,
+   "controlled": true,
+   "ambiguous": true
+  },
+  {
+   "brand": "Panadol",
+   "inn": "Paracetamol",
+   "alt": "Acetaminophen",
+   "combo": false
+  },
+  {
+   "brand": "Pariet",
+   "inn": "Rabeprazole",
+   "combo": false
+  },
+  {
+   "brand": "Paxil",
+   "inn": "Paroxetine",
+   "combo": false
+  },
+  {
+   "brand": "Paxlovid",
+   "inn": "Nirmatrelvir + Ritonavir",
+   "combo": true
+  },
+  {
+   "brand": "Pepcid",
+   "inn": "Famotidine",
+   "combo": false
+  },
+  {
+   "brand": "Pepto-Bismol",
+   "inn": "Bismuth subsalicylate",
+   "combo": false,
+   "ambiguous": true
+  },
+  {
+   "brand": "Percocet",
+   "inn": "Oxycodone + Paracetamol",
+   "alt": "Oxycodone + Acetaminophen",
+   "combo": true,
+   "controlled": true
+  },
+  {
+   "brand": "Perfalgan",
+   "inn": "Paracetamol",
+   "alt": "Acetaminophen",
+   "combo": false
+  },
+  {
+   "brand": "Persantine",
+   "inn": "Dipyridamole",
+   "combo": false
+  },
+  {
+   "brand": "Phenergan",
+   "inn": "Promethazine",
+   "combo": false
+  },
+  {
+   "brand": "Piriton",
+   "inn": "Chlorphenamine",
+   "alt": "Chlorpheniramine",
+   "combo": false
+  },
+  {
+   "brand": "Plan B",
+   "inn": "Levonorgestrel",
+   "combo": false,
+   "ambiguous": true
+  },
+  {
+   "brand": "Plaquenil",
+   "inn": "Hydroxychloroquine",
+   "combo": false
+  },
+  {
+   "brand": "Plavix",
+   "inn": "Clopidogrel",
+   "combo": false
+  },
+  {
+   "brand": "Ponstan",
+   "inn": "Mefenamic acid",
+   "combo": false
+  },
+  {
+   "brand": "Pradaxa",
+   "inn": "Dabigatran etexilate",
+   "combo": false
+  },
+  {
+   "brand": "Pravachol",
+   "inn": "Pravastatin",
+   "combo": false
+  },
+  {
+   "brand": "Premarin",
+   "inn": "Conjugated estrogens",
+   "combo": false
+  },
+  {
+   "brand": "Prevacid",
+   "inn": "Lansoprazole",
+   "combo": false
+  },
+  {
+   "brand": "Prilosec",
+   "inn": "Omeprazole",
+   "combo": false
+  },
+  {
+   "brand": "Prinivil",
+   "inn": "Lisinopril",
+   "combo": false
+  },
+  {
+   "brand": "Pristiq",
+   "inn": "Desvenlafaxine",
+   "combo": false
+  },
+  {
+   "brand": "ProAir",
+   "inn": "Salbutamol",
+   "alt": "Albuterol",
+   "combo": false
+  },
+  {
+   "brand": "Prograf",
+   "inn": "Tacrolimus",
+   "combo": false
+  },
+  {
+   "brand": "Prolia",
+   "inn": "Denosumab",
+   "combo": false
+  },
+  {
+   "brand": "Propecia",
+   "inn": "Finasteride",
+   "combo": false
+  },
+  {
+   "brand": "Proscar",
+   "inn": "Finasteride",
+   "combo": false
+  },
+  {
+   "brand": "Protonix",
+   "inn": "Pantoprazole",
+   "combo": false
+  },
+  {
+   "brand": "Protopic",
+   "inn": "Tacrolimus",
+   "combo": false
+  },
+  {
+   "brand": "Proventil",
+   "inn": "Salbutamol",
+   "alt": "Albuterol",
+   "combo": false
+  },
+  {
+   "brand": "Provigil",
+   "inn": "Modafinil",
+   "combo": false,
+   "controlled": true
+  },
+  {
+   "brand": "Prozac",
+   "inn": "Fluoxetine",
+   "combo": false
+  },
+  {
+   "brand": "Pulmicort",
+   "inn": "Budesonide",
+   "combo": false
+  },
+  {
+   "brand": "Pulmozyme",
+   "inn": "Dornase alfa",
+   "combo": false
+  },
+  {
+   "brand": "Questran",
+   "inn": "Colestyramine",
+   "alt": "Cholestyramine",
+   "combo": false
+  },
+  {
+   "brand": "Qvar",
+   "inn": "Beclometasone",
+   "alt": "Beclomethasone",
+   "combo": false
+  },
+  {
+   "brand": "Ranexa",
+   "inn": "Ranolazine",
+   "combo": false
+  },
+  {
+   "brand": "Rapamune",
+   "inn": "Sirolimus",
+   "combo": false
+  },
+  {
+   "brand": "Reglan",
+   "inn": "Metoclopramide",
+   "combo": false
+  },
+  {
+   "brand": "Remeron",
+   "inn": "Mirtazapine",
+   "combo": false
+  },
+  {
+   "brand": "Remicade",
+   "inn": "Infliximab",
+   "combo": false
+  },
+  {
+   "brand": "Renvela",
+   "inn": "Sevelamer",
+   "combo": false
+  },
+  {
+   "brand": "Requip",
+   "inn": "Ropinirole",
+   "combo": false
+  },
+  {
+   "brand": "Retin-A",
+   "inn": "Tretinoin",
+   "combo": false
+  },
+  {
+   "brand": "Revatio",
+   "inn": "Sildenafil",
+   "combo": false
+  },
+  {
+   "brand": "Revia",
+   "inn": "Naltrexone",
+   "combo": false
+  },
+  {
+   "brand": "Revlimid",
+   "inn": "Lenalidomide",
+   "combo": false
+  },
+  {
+   "brand": "Revolade",
+   "inn": "Eltrombopag",
+   "combo": false
+  },
+  {
+   "brand": "Rifadin",
+   "inn": "Rifampicin",
+   "alt": "Rifampin",
+   "combo": false
+  },
+  {
+   "brand": "Rilutek",
+   "inn": "Riluzole",
+   "combo": false
+  },
+  {
+   "brand": "Risperdal",
+   "inn": "Risperidone",
+   "combo": false
+  },
+  {
+   "brand": "Ritalin",
+   "inn": "Methylphenidate",
+   "combo": false,
+   "controlled": true
+  },
+  {
+   "brand": "Rituxan",
+   "inn": "Rituximab",
+   "combo": false
+  },
+  {
+   "brand": "Rivotril",
+   "inn": "Clonazepam",
+   "combo": false,
+   "controlled": true
+  },
+  {
+   "brand": "Roaccutane",
+   "inn": "Isotretinoin",
+   "combo": false
+  },
+  {
+   "brand": "Robaxin",
+   "inn": "Methocarbamol",
+   "combo": false
+  },
+  {
+   "brand": "Rocephin",
+   "inn": "Ceftriaxone",
+   "combo": false
+  },
+  {
+   "brand": "Rybelsus",
+   "inn": "Semaglutide",
+   "combo": false
+  },
+  {
+   "brand": "Sandimmune",
+   "inn": "Ciclosporin",
+   "alt": "Cyclosporine",
+   "combo": false
+  },
+  {
+   "brand": "Sandostatin",
+   "inn": "Octreotide",
+   "combo": false
+  },
+  {
+   "brand": "Savaysa",
+   "inn": "Edoxaban",
+   "combo": false
+  },
+  {
+   "brand": "Saxenda",
+   "inn": "Liraglutide",
+   "combo": false
+  },
+  {
+   "brand": "Sensipar",
+   "inn": "Cinacalcet",
+   "combo": false
+  },
+  {
+   "brand": "Septrin",
+   "inn": "Sulfamethoxazole + Trimethoprim",
+   "alt": "Co-trimoxazole",
+   "combo": true
+  },
+  {
+   "brand": "Seretide",
+   "inn": "Salmeterol + Fluticasone",
+   "combo": true
+  },
+  {
+   "brand": "Serevent",
+   "inn": "Salmeterol",
+   "combo": false
+  },
+  {
+   "brand": "Seroquel",
+   "inn": "Quetiapine",
+   "combo": false
+  },
+  {
+   "brand": "Seroxat",
+   "inn": "Paroxetine",
+   "combo": false
+  },
+  {
+   "brand": "Sinemet",
+   "inn": "Levodopa + Carbidopa",
+   "combo": true
+  },
+  {
+   "brand": "Singulair",
+   "inn": "Montelukast",
+   "combo": false
+  },
+  {
+   "brand": "Slow-K",
+   "inn": "Potassium chloride",
+   "combo": false
+  },
+  {
+   "brand": "Spiriva",
+   "inn": "Tiotropium",
+   "combo": false
+  },
+  {
+   "brand": "Stemetil",
+   "inn": "Prochlorperazine",
+   "combo": false
+  },
+  {
+   "brand": "Stilnox",
+   "inn": "Zolpidem",
+   "combo": false,
+   "controlled": true
+  },
+  {
+   "brand": "Strattera",
+   "inn": "Atomoxetine",
+   "combo": false
+  },
+  {
+   "brand": "Stromectol",
+   "inn": "Ivermectin",
+   "combo": false
+  },
+  {
+   "brand": "Suboxone",
+   "inn": "Buprenorphine + Naloxone",
+   "combo": true,
+   "controlled": true
+  },
+  {
+   "brand": "Subutex",
+   "inn": "Buprenorphine",
+   "combo": false,
+   "controlled": true
+  },
+  {
+   "brand": "Symbicort",
+   "inn": "Budesonide + Formoterol",
+   "combo": true
+  },
+  {
+   "brand": "Synthroid",
+   "inn": "Levothyroxine",
+   "combo": false
+  },
+  {
+   "brand": "Tamiflu",
+   "inn": "Oseltamivir",
+   "combo": false
+  },
+  {
+   "brand": "Tapazole",
+   "inn": "Thiamazole",
+   "alt": "Methimazole",
+   "combo": false
+  },
+  {
+   "brand": "Tecfidera",
+   "inn": "Dimethyl fumarate",
+   "combo": false
+  },
+  {
+   "brand": "Tegretol",
+   "inn": "Carbamazepine",
+   "combo": false
+  },
+  {
+   "brand": "Telfast",
+   "inn": "Fexofenadine",
+   "combo": false
+  },
+  {
+   "brand": "Temesta",
+   "inn": "Lorazepam",
+   "combo": false,
+   "controlled": true
+  },
+  {
+   "brand": "Tenormin",
+   "inn": "Atenolol",
+   "combo": false
+  },
+  {
+   "brand": "Timoptic",
+   "inn": "Timolol",
+   "combo": false
+  },
+  {
+   "brand": "Tivicay",
+   "inn": "Dolutegravir",
+   "combo": false
+  },
+  {
+   "brand": "Topamax",
+   "inn": "Topiramate",
+   "combo": false
+  },
+  {
+   "brand": "Toprol-XL",
+   "inn": "Metoprolol",
+   "combo": false
+  },
+  {
+   "brand": "Toradol",
+   "inn": "Ketorolac",
+   "combo": false
+  },
+  {
+   "brand": "Toujeo",
+   "inn": "Insulin glargine",
+   "combo": false
+  },
+  {
+   "brand": "Tracleer",
+   "inn": "Bosentan",
+   "combo": false
+  },
+  {
+   "brand": "Tramal",
+   "inn": "Tramadol",
+   "combo": false,
+   "controlled": true
+  },
+  {
+   "brand": "Trental",
+   "inn": "Pentoxifylline",
+   "combo": false
+  },
+  {
+   "brand": "Tresiba",
+   "inn": "Insulin degludec",
+   "combo": false
+  },
+  {
+   "brand": "Tricor",
+   "inn": "Fenofibrate",
+   "combo": false
+  },
+  {
+   "brand": "Trikafta",
+   "inn": "Elexacaftor + Tezacaftor + Ivacaftor",
+   "combo": true
+  },
+  {
+   "brand": "Trileptal",
+   "inn": "Oxcarbazepine",
+   "combo": false
+  },
+  {
+   "brand": "Tritace",
+   "inn": "Ramipril",
+   "combo": false
+  },
+  {
+   "brand": "Triumeq",
+   "inn": "Abacavir + Dolutegravir + Lamivudine",
+   "combo": true
+  },
+  {
+   "brand": "Trulicity",
+   "inn": "Dulaglutide",
+   "combo": false
+  },
+  {
+   "brand": "Truvada",
+   "inn": "Emtricitabine + Tenofovir disoproxil",
+   "combo": true
+  },
+  {
+   "brand": "Tylenol",
+   "inn": "Paracetamol",
+   "alt": "Acetaminophen",
+   "combo": false
+  },
+  {
+   "brand": "Tysabri",
+   "inn": "Natalizumab",
+   "combo": false
+  },
+  {
+   "brand": "Uloric",
+   "inn": "Febuxostat",
+   "combo": false
+  },
+  {
+   "brand": "Ultram",
+   "inn": "Tramadol",
+   "combo": false,
+   "controlled": true
+  },
+  {
+   "brand": "Urso",
+   "inn": "Ursodeoxycholic acid",
+   "combo": false
+  },
+  {
+   "brand": "Ursofalk",
+   "inn": "Ursodeoxycholic acid",
+   "combo": false
+  },
+  {
+   "brand": "Valium",
+   "inn": "Diazepam",
+   "combo": false,
+   "controlled": true
+  },
+  {
+   "brand": "Valtrex",
+   "inn": "Valaciclovir",
+   "alt": "Valacyclovir",
+   "combo": false
+  },
+  {
+   "brand": "Vasotec",
+   "inn": "Enalapril",
+   "combo": false
+  },
+  {
+   "brand": "Ventolin",
+   "inn": "Salbutamol",
+   "alt": "Albuterol",
+   "combo": false
+  },
+  {
+   "brand": "Vesicare",
+   "inn": "Solifenacin",
+   "combo": false
+  },
+  {
+   "brand": "Viagra",
+   "inn": "Sildenafil",
+   "combo": false
+  },
+  {
+   "brand": "Vibramycin",
+   "inn": "Doxycycline",
+   "combo": false
+  },
+  {
+   "brand": "Vicodin",
+   "inn": "Hydrocodone + Paracetamol",
+   "alt": "Hydrocodone + Acetaminophen",
+   "combo": true,
+   "controlled": true
+  },
+  {
+   "brand": "Victoza",
+   "inn": "Liraglutide",
+   "combo": false
+  },
+  {
+   "brand": "Vimpat",
+   "inn": "Lacosamide",
+   "combo": false
+  },
+  {
+   "brand": "Voltaren",
+   "inn": "Diclofenac",
+   "combo": false
+  },
+  {
+   "brand": "Voltarol",
+   "inn": "Diclofenac",
+   "combo": false
+  },
+  {
+   "brand": "Vyvanse",
+   "inn": "Lisdexamfetamine",
+   "combo": false,
+   "controlled": true
+  },
+  {
+   "brand": "Wegovy",
+   "inn": "Semaglutide",
+   "combo": false
+  },
+  {
+   "brand": "Wellbutrin",
+   "inn": "Bupropion",
+   "combo": false
+  },
+  {
+   "brand": "Xalatan",
+   "inn": "Latanoprost",
+   "combo": false
+  },
+  {
+   "brand": "Xanax",
+   "inn": "Alprazolam",
+   "combo": false,
+   "controlled": true
+  },
+  {
+   "brand": "Xarelto",
+   "inn": "Rivaroxaban",
+   "combo": false
+  },
+  {
+   "brand": "Xeljanz",
+   "inn": "Tofacitinib",
+   "combo": false
+  },
+  {
+   "brand": "Xenical",
+   "inn": "Orlistat",
+   "combo": false
+  },
+  {
+   "brand": "Xofluza",
+   "inn": "Baloxavir marboxil",
+   "combo": false
+  },
+  {
+   "brand": "Xolair",
+   "inn": "Omalizumab",
+   "combo": false
+  },
+  {
+   "brand": "Xtandi",
+   "inn": "Enzalutamide",
+   "combo": false
+  },
+  {
+   "brand": "Xyzal",
+   "inn": "Levocetirizine",
+   "combo": false
+  },
+  {
+   "brand": "Yaz",
+   "inn": "Drospirenone + Ethinylestradiol",
+   "combo": true
+  },
+  {
+   "brand": "Z-Pak",
+   "inn": "Azithromycin",
+   "combo": false
+  },
+  {
+   "brand": "Zanaflex",
+   "inn": "Tizanidine",
+   "combo": false
+  },
+  {
+   "brand": "Zebeta",
+   "inn": "Bisoprolol",
+   "combo": false
+  },
+  {
+   "brand": "Zepbound",
+   "inn": "Tirzepatide",
+   "combo": false
+  },
+  {
+   "brand": "Zestril",
+   "inn": "Lisinopril",
+   "combo": false
+  },
+  {
+   "brand": "Zetia",
+   "inn": "Ezetimibe",
+   "combo": false
+  },
+  {
+   "brand": "Zinnat",
+   "inn": "Cefuroxime",
+   "combo": false
+  },
+  {
+   "brand": "Zithromax",
+   "inn": "Azithromycin",
+   "combo": false
+  },
+  {
+   "brand": "Zocor",
+   "inn": "Simvastatin",
+   "combo": false
+  },
+  {
+   "brand": "Zofran",
+   "inn": "Ondansetron",
+   "combo": false
+  },
+  {
+   "brand": "Zoladex",
+   "inn": "Goserelin",
+   "combo": false
+  },
+  {
+   "brand": "Zoloft",
+   "inn": "Sertraline",
+   "combo": false
+  },
+  {
+   "brand": "Zomig",
+   "inn": "Zolmitriptan",
+   "combo": false
+  },
+  {
+   "brand": "Zovirax",
+   "inn": "Aciclovir",
+   "alt": "Acyclovir",
+   "combo": false
+  },
+  {
+   "brand": "Zyban",
+   "inn": "Bupropion",
+   "combo": false
+  },
+  {
+   "brand": "Zyloprim",
+   "inn": "Allopurinol",
+   "combo": false
+  },
+  {
+   "brand": "Zyprexa",
+   "inn": "Olanzapine",
+   "combo": false
+  },
+  {
+   "brand": "Zyrtec",
+   "inn": "Cetirizine",
+   "combo": false
+  },
+  {
+   "brand": "Zytiga",
+   "inn": "Abiraterone acetate",
+   "combo": false
+  },
+  {
+   "brand": "Zyvox",
+   "inn": "Linezolid",
+   "combo": false
+  }
+ ]
+}

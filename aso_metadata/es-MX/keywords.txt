@@ -1,0 +1,1 @@
+tipo,sangre,pantalla,bloqueo,contacto,identificación,viaje,NFC,pulsera,widget,medicamentos,niños

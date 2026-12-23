@@ -1,0 +1,976 @@
+{
+ "schemaVersion": 1,
+ "reviewStatus": "unreviewed",
+ "verifiedOn": null,
+ "note": "Draft. Verify each row against an official national source before release. Missing = not confident, not 'none'.",
+ "countries": [
+  {
+   "code": "AE",
+   "name": "United Arab Emirates",
+   "ambulance": "998",
+   "police": "999",
+   "fire": "997",
+   "general": null
+  },
+  {
+   "code": "AL",
+   "name": "Albania",
+   "ambulance": "127",
+   "police": "129",
+   "fire": "128",
+   "general": "112"
+  },
+  {
+   "code": "AM",
+   "name": "Armenia",
+   "ambulance": "103",
+   "police": "102",
+   "fire": "101",
+   "general": "112"
+  },
+  {
+   "code": "AO",
+   "name": "Angola",
+   "ambulance": "112",
+   "police": "113",
+   "fire": "115",
+   "general": "112"
+  },
+  {
+   "code": "AR",
+   "name": "Argentina",
+   "ambulance": "107",
+   "police": "101",
+   "fire": "100",
+   "general": null
+  },
+  {
+   "code": "AT",
+   "name": "Austria",
+   "ambulance": "144",
+   "police": "133",
+   "fire": "122",
+   "general": "112"
+  },
+  {
+   "code": "AU",
+   "name": "Australia",
+   "ambulance": "000",
+   "police": "000",
+   "fire": "000",
+   "general": "000"
+  },
+  {
+   "code": "AZ",
+   "name": "Azerbaijan",
+   "ambulance": "103",
+   "police": "102",
+   "fire": "101",
+   "general": "112"
+  },
+  {
+   "code": "BA",
+   "name": "Bosnia and Herzegovina",
+   "ambulance": "124",
+   "police": "122",
+   "fire": "123",
+   "general": "112"
+  },
+  {
+   "code": "BD",
+   "name": "Bangladesh",
+   "ambulance": "999",
+   "police": "999",
+   "fire": "999",
+   "general": "999"
+  },
+  {
+   "code": "BE",
+   "name": "Belgium",
+   "ambulance": "112",
+   "police": "101",
+   "fire": "112",
+   "general": "112"
+  },
+  {
+   "code": "BG",
+   "name": "Bulgaria",
+   "ambulance": "150",
+   "police": "166",
+   "fire": "160",
+   "general": "112"
+  },
+  {
+   "code": "BH",
+   "name": "Bahrain",
+   "ambulance": "999",
+   "police": "999",
+   "fire": "999",
+   "general": "999"
+  },
+  {
+   "code": "BN",
+   "name": "Brunei",
+   "ambulance": "991",
+   "police": "993",
+   "fire": "995",
+   "general": null
+  },
+  {
+   "code": "BO",
+   "name": "Bolivia",
+   "ambulance": "118",
+   "police": "110",
+   "fire": "119",
+   "general": null
+  },
+  {
+   "code": "BR",
+   "name": "Brazil",
+   "ambulance": "192",
+   "police": "190",
+   "fire": "193",
+   "general": null
+  },
+  {
+   "code": "BS",
+   "name": "Bahamas",
+   "ambulance": "919",
+   "police": "919",
+   "fire": "919",
+   "general": "911"
+  },
+  {
+   "code": "BW",
+   "name": "Botswana",
+   "ambulance": "997",
+   "police": "999",
+   "fire": "998",
+   "general": null
+  },
+  {
+   "code": "BY",
+   "name": "Belarus",
+   "ambulance": "103",
+   "police": "102",
+   "fire": "101",
+   "general": "112"
+  },
+  {
+   "code": "BZ",
+   "name": "Belize",
+   "ambulance": "911",
+   "police": "911",
+   "fire": "911",
+   "general": "911"
+  },
+  {
+   "code": "CA",
+   "name": "Canada",
+   "ambulance": "911",
+   "police": "911",
+   "fire": "911",
+   "general": "911"
+  },
+  {
+   "code": "CH",
+   "name": "Switzerland",
+   "ambulance": "144",
+   "police": "117",
+   "fire": "118",
+   "general": "112"
+  },
+  {
+   "code": "CL",
+   "name": "Chile",
+   "ambulance": "131",
+   "police": "133",
+   "fire": "132",
+   "general": null
+  },
+  {
+   "code": "CM",
+   "name": "Cameroon",
+   "ambulance": "112",
+   "police": "112",
+   "fire": "112",
+   "general": "112"
+  },
+  {
+   "code": "CN",
+   "name": "China",
+   "ambulance": "120",
+   "police": "110",
+   "fire": "119",
+   "general": null
+  },
+  {
+   "code": "CO",
+   "name": "Colombia",
+   "ambulance": "123",
+   "police": "123",
+   "fire": "123",
+   "general": "123"
+  },
+  {
+   "code": "CR",
+   "name": "Costa Rica",
+   "ambulance": "911",
+   "police": "911",
+   "fire": "911",
+   "general": "911"
+  },
+  {
+   "code": "CU",
+   "name": "Cuba",
+   "ambulance": "104",
+   "police": "106",
+   "fire": "105",
+   "general": null
+  },
+  {
+   "code": "CY",
+   "name": "Cyprus",
+   "ambulance": "112",
+   "police": "112",
+   "fire": "112",
+   "general": "112"
+  },
+  {
+   "code": "CZ",
+   "name": "Czechia",
+   "ambulance": "155",
+   "police": "158",
+   "fire": "150",
+   "general": "112"
+  },
+  {
+   "code": "DE",
+   "name": "Germany",
+   "ambulance": "112",
+   "police": "110",
+   "fire": "112",
+   "general": "112"
+  },
+  {
+   "code": "DK",
+   "name": "Denmark",
+   "ambulance": "112",
+   "police": "112",
+   "fire": "112",
+   "general": "112"
+  },
+  {
+   "code": "DO",
+   "name": "Dominican Republic",
+   "ambulance": "911",
+   "police": "911",
+   "fire": "911",
+   "general": "911"
+  },
+  {
+   "code": "EC",
+   "name": "Ecuador",
+   "ambulance": "911",
+   "police": "911",
+   "fire": "911",
+   "general": "911"
+  },
+  {
+   "code": "EE",
+   "name": "Estonia",
+   "ambulance": "112",
+   "police": "112",
+   "fire": "112",
+   "general": "112"
+  },
+  {
+   "code": "EG",
+   "name": "Egypt",
+   "ambulance": "123",
+   "police": "122",
+   "fire": "180",
+   "general": null
+  },
+  {
+   "code": "ES",
+   "name": "Spain",
+   "ambulance": "112",
+   "police": "112",
+   "fire": "112",
+   "general": "112"
+  },
+  {
+   "code": "FI",
+   "name": "Finland",
+   "ambulance": "112",
+   "police": "112",
+   "fire": "112",
+   "general": "112"
+  },
+  {
+   "code": "FJ",
+   "name": "Fiji",
+   "ambulance": "911",
+   "police": "911",
+   "fire": "911",
+   "general": "911"
+  },
+  {
+   "code": "FR",
+   "name": "France",
+   "ambulance": "15",
+   "police": "17",
+   "fire": "18",
+   "general": "112"
+  },
+  {
+   "code": "GB",
+   "name": "United Kingdom",
+   "ambulance": "999",
+   "police": "999",
+   "fire": "999",
+   "general": "112"
+  },
+  {
+   "code": "GE",
+   "name": "Georgia",
+   "ambulance": "112",
+   "police": "112",
+   "fire": "112",
+   "general": "112"
+  },
+  {
+   "code": "GH",
+   "name": "Ghana",
+   "ambulance": "193",
+   "police": "191",
+   "fire": "192",
+   "general": "112"
+  },
+  {
+   "code": "GR",
+   "name": "Greece",
+   "ambulance": "166",
+   "police": "100",
+   "fire": "199",
+   "general": "112"
+  },
+  {
+   "code": "HK",
+   "name": "Hong Kong",
+   "ambulance": "999",
+   "police": "999",
+   "fire": "999",
+   "general": "999"
+  },
+  {
+   "code": "HN",
+   "name": "Honduras",
+   "ambulance": "911",
+   "police": "911",
+   "fire": "911",
+   "general": "911"
+  },
+  {
+   "code": "HR",
+   "name": "Croatia",
+   "ambulance": "194",
+   "police": "192",
+   "fire": "193",
+   "general": "112"
+  },
+  {
+   "code": "HU",
+   "name": "Hungary",
+   "ambulance": "104",
+   "police": "107",
+   "fire": "105",
+   "general": "112"
+  },
+  {
+   "code": "ID",
+   "name": "Indonesia",
+   "ambulance": "118",
+   "police": "110",
+   "fire": "113",
+   "general": "112"
+  },
+  {
+   "code": "IE",
+   "name": "Ireland",
+   "ambulance": "999",
+   "police": "999",
+   "fire": "999",
+   "general": "112"
+  },
+  {
+   "code": "IL",
+   "name": "Israel",
+   "ambulance": "101",
+   "police": "100",
+   "fire": "102",
+   "general": null
+  },
+  {
+   "code": "IN",
+   "name": "India",
+   "ambulance": "102",
+   "police": "100",
+   "fire": "101",
+   "general": "112"
+  },
+  {
+   "code": "IR",
+   "name": "Iran",
+   "ambulance": "115",
+   "police": "110",
+   "fire": "125",
+   "general": null
+  },
+  {
+   "code": "IS",
+   "name": "Iceland",
+   "ambulance": "112",
+   "police": "112",
+   "fire": "112",
+   "general": "112"
+  },
+  {
+   "code": "IT",
+   "name": "Italy",
+   "ambulance": "118",
+   "police": "113",
+   "fire": "115",
+   "general": "112"
+  },
+  {
+   "code": "JM",
+   "name": "Jamaica",
+   "ambulance": "110",
+   "police": "119",
+   "fire": "110",
+   "general": null
+  },
+  {
+   "code": "JO",
+   "name": "Jordan",
+   "ambulance": "911",
+   "police": "911",
+   "fire": "911",
+   "general": "911"
+  },
+  {
+   "code": "JP",
+   "name": "Japan",
+   "ambulance": "119",
+   "police": "110",
+   "fire": "119",
+   "general": null
+  },
+  {
+   "code": "KE",
+   "name": "Kenya",
+   "ambulance": "999",
+   "police": "999",
+   "fire": "999",
+   "general": "112"
+  },
+  {
+   "code": "KG",
+   "name": "Kyrgyzstan",
+   "ambulance": "103",
+   "police": "102",
+   "fire": "101",
+   "general": "112"
+  },
+  {
+   "code": "KH",
+   "name": "Cambodia",
+   "ambulance": "119",
+   "police": "117",
+   "fire": "118",
+   "general": null
+  },
+  {
+   "code": "KR",
+   "name": "South Korea",
+   "ambulance": "119",
+   "police": "112",
+   "fire": "119",
+   "general": null
+  },
+  {
+   "code": "KW",
+   "name": "Kuwait",
+   "ambulance": "112",
+   "police": "112",
+   "fire": "112",
+   "general": "112"
+  },
+  {
+   "code": "KZ",
+   "name": "Kazakhstan",
+   "ambulance": "103",
+   "police": "102",
+   "fire": "101",
+   "general": "112"
+  },
+  {
+   "code": "LA",
+   "name": "Laos",
+   "ambulance": "195",
+   "police": "191",
+   "fire": "190",
+   "general": null
+  },
+  {
+   "code": "LI",
+   "name": "Liechtenstein",
+   "ambulance": "144",
+   "police": "117",
+   "fire": "118",
+   "general": "112"
+  },
+  {
+   "code": "LK",
+   "name": "Sri Lanka",
+   "ambulance": "1990",
+   "police": "119",
+   "fire": "110",
+   "general": null
+  },
+  {
+   "code": "LT",
+   "name": "Lithuania",
+   "ambulance": "103",
+   "police": "102",
+   "fire": "101",
+   "general": "112"
+  },
+  {
+   "code": "LU",
+   "name": "Luxembourg",
+   "ambulance": "112",
+   "police": "113",
+   "fire": "112",
+   "general": "112"
+  },
+  {
+   "code": "LV",
+   "name": "Latvia",
+   "ambulance": "113",
+   "police": "110",
+   "fire": "112",
+   "general": "112"
+  },
+  {
+   "code": "MA",
+   "name": "Morocco",
+   "ambulance": "15",
+   "police": "19",
+   "fire": "15",
+   "general": null
+  },
+  {
+   "code": "MD",
+   "name": "Moldova",
+   "ambulance": "903",
+   "police": "902",
+   "fire": "901",
+   "general": "112"
+  },
+  {
+   "code": "ME",
+   "name": "Montenegro",
+   "ambulance": "124",
+   "police": "122",
+   "fire": "123",
+   "general": "112"
+  },
+  {
+   "code": "MK",
+   "name": "North Macedonia",
+   "ambulance": "194",
+   "police": "192",
+   "fire": "193",
+   "general": "112"
+  },
+  {
+   "code": "MO",
+   "name": "Macao",
+   "ambulance": "999",
+   "police": "999",
+   "fire": "999",
+   "general": "999"
+  },
+  {
+   "code": "MT",
+   "name": "Malta",
+   "ambulance": "112",
+   "police": "112",
+   "fire": "112",
+   "general": "112"
+  },
+  {
+   "code": "MU",
+   "name": "Mauritius",
+   "ambulance": "114",
+   "police": "999",
+   "fire": "115",
+   "general": "112"
+  },
+  {
+   "code": "MV",
+   "name": "Maldives",
+   "ambulance": "102",
+   "police": "119",
+   "fire": "118",
+   "general": null
+  },
+  {
+   "code": "MX",
+   "name": "Mexico",
+   "ambulance": "911",
+   "police": "911",
+   "fire": "911",
+   "general": "911"
+  },
+  {
+   "code": "MY",
+   "name": "Malaysia",
+   "ambulance": "999",
+   "police": "999",
+   "fire": "994",
+   "general": "112"
+  },
+  {
+   "code": "NG",
+   "name": "Nigeria",
+   "ambulance": "112",
+   "police": "112",
+   "fire": "112",
+   "general": "112"
+  },
+  {
+   "code": "NL",
+   "name": "Netherlands",
+   "ambulance": "112",
+   "police": "112",
+   "fire": "112",
+   "general": "112"
+  },
+  {
+   "code": "NO",
+   "name": "Norway",
+   "ambulance": "113",
+   "police": "112",
+   "fire": "110",
+   "general": null
+  },
+  {
+   "code": "NP",
+   "name": "Nepal",
+   "ambulance": "102",
+   "police": "100",
+   "fire": "101",
+   "general": null
+  },
+  {
+   "code": "NZ",
+   "name": "New Zealand",
+   "ambulance": "111",
+   "police": "111",
+   "fire": "111",
+   "general": "111"
+  },
+  {
+   "code": "OM",
+   "name": "Oman",
+   "ambulance": "9999",
+   "police": "9999",
+   "fire": "9999",
+   "general": "9999"
+  },
+  {
+   "code": "PA",
+   "name": "Panama",
+   "ambulance": "911",
+   "police": "911",
+   "fire": "911",
+   "general": "911"
+  },
+  {
+   "code": "PE",
+   "name": "Peru",
+   "ambulance": "106",
+   "police": "105",
+   "fire": "116",
+   "general": null
+  },
+  {
+   "code": "PH",
+   "name": "Philippines",
+   "ambulance": "911",
+   "police": "911",
+   "fire": "911",
+   "general": "911"
+  },
+  {
+   "code": "PK",
+   "name": "Pakistan",
+   "ambulance": "115",
+   "police": "15",
+   "fire": "16",
+   "general": null
+  },
+  {
+   "code": "PL",
+   "name": "Poland",
+   "ambulance": "999",
+   "police": "997",
+   "fire": "998",
+   "general": "112"
+  },
+  {
+   "code": "PR",
+   "name": "Puerto Rico",
+   "ambulance": "911",
+   "police": "911",
+   "fire": "911",
+   "general": "911"
+  },
+  {
+   "code": "PT",
+   "name": "Portugal",
+   "ambulance": "112",
+   "police": "112",
+   "fire": "112",
+   "general": "112"
+  },
+  {
+   "code": "PY",
+   "name": "Paraguay",
+   "ambulance": "911",
+   "police": "911",
+   "fire": "911",
+   "general": "911"
+  },
+  {
+   "code": "QA",
+   "name": "Qatar",
+   "ambulance": "999",
+   "police": "999",
+   "fire": "999",
+   "general": "999"
+  },
+  {
+   "code": "RO",
+   "name": "Romania",
+   "ambulance": "112",
+   "police": "112",
+   "fire": "112",
+   "general": "112"
+  },
+  {
+   "code": "RS",
+   "name": "Serbia",
+   "ambulance": "194",
+   "police": "192",
+   "fire": "193",
+   "general": "112"
+  },
+  {
+   "code": "RU",
+   "name": "Russia",
+   "ambulance": "103",
+   "police": "102",
+   "fire": "101",
+   "general": "112"
+  },
+  {
+   "code": "RW",
+   "name": "Rwanda",
+   "ambulance": "112",
+   "police": "112",
+   "fire": "112",
+   "general": "112"
+  },
+  {
+   "code": "SA",
+   "name": "Saudi Arabia",
+   "ambulance": "997",
+   "police": "999",
+   "fire": "998",
+   "general": null
+  },
+  {
+   "code": "SE",
+   "name": "Sweden",
+   "ambulance": "112",
+   "police": "112",
+   "fire": "112",
+   "general": "112"
+  },
+  {
+   "code": "SG",
+   "name": "Singapore",
+   "ambulance": "995",
+   "police": "999",
+   "fire": "995",
+   "general": null
+  },
+  {
+   "code": "SI",
+   "name": "Slovenia",
+   "ambulance": "112",
+   "police": "113",
+   "fire": "112",
+   "general": "112"
+  },
+  {
+   "code": "SK",
+   "name": "Slovakia",
+   "ambulance": "155",
+   "police": "158",
+   "fire": "150",
+   "general": "112"
+  },
+  {
+   "code": "SN",
+   "name": "Senegal",
+   "ambulance": "15",
+   "police": "17",
+   "fire": "18",
+   "general": null
+  },
+  {
+   "code": "SV",
+   "name": "El Salvador",
+   "ambulance": "911",
+   "police": "911",
+   "fire": "911",
+   "general": "911"
+  },
+  {
+   "code": "TH",
+   "name": "Thailand",
+   "ambulance": "1669",
+   "police": "191",
+   "fire": "199",
+   "general": null
+  },
+  {
+   "code": "TN",
+   "name": "Tunisia",
+   "ambulance": "190",
+   "police": "197",
+   "fire": "198",
+   "general": null
+  },
+  {
+   "code": "TR",
+   "name": "Turkey",
+   "ambulance": "112",
+   "police": "112",
+   "fire": "112",
+   "general": "112"
+  },
+  {
+   "code": "TT",
+   "name": "Trinidad and Tobago",
+   "ambulance": "999",
+   "police": "999",
+   "fire": "999",
+   "general": null
+  },
+  {
+   "code": "TW",
+   "name": "Taiwan",
+   "ambulance": "119",
+   "police": "110",
+   "fire": "119",
+   "general": null
+  },
+  {
+   "code": "TZ",
+   "name": "Tanzania",
+   "ambulance": "112",
+   "police": "112",
+   "fire": "112",
+   "general": "112"
+  },
+  {
+   "code": "UA",
+   "name": "Ukraine",
+   "ambulance": "103",
+   "police": "102",
+   "fire": "101",
+   "general": "112"
+  },
+  {
+   "code": "UG",
+   "name": "Uganda",
+   "ambulance": "999",
+   "police": "999",
+   "fire": "999",
+   "general": "112"
+  },
+  {
+   "code": "US",
+   "name": "United States",
+   "ambulance": "911",
+   "police": "911",
+   "fire": "911",
+   "general": "911"
+  },
+  {
+   "code": "UY",
+   "name": "Uruguay",
+   "ambulance": "911",
+   "police": "911",
+   "fire": "911",
+   "general": "911"
+  },
+  {
+   "code": "UZ",
+   "name": "Uzbekistan",
+   "ambulance": "103",
+   "police": "102",
+   "fire": "101",
+   "general": null
+  },
+  {
+   "code": "VE",
+   "name": "Venezuela",
+   "ambulance": "171",
+   "police": "171",
+   "fire": "171",
+   "general": "171"
+  },
+  {
+   "code": "VN",
+   "name": "Vietnam",
+   "ambulance": "115",
+   "police": "113",
+   "fire": "114",
+   "general": null
+  },
+  {
+   "code": "ZA",
+   "name": "South Africa",
+   "ambulance": "10177",
+   "police": "10111",
+   "fire": "10177",
+   "general": "112"
+  },
+  {
+   "code": "ZM",
+   "name": "Zambia",
+   "ambulance": "991",
+   "police": "999",
+   "fire": "993",
+   "general": "112"
+  }
+ ]
+}

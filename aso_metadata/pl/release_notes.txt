@@ -1,0 +1,5 @@
+Pierwsza wersja aplikacji Karta alarmowa:
+• alergie, grupa krwi i kontakt alarmowy na ekranie blokady
+• obraz z kodem QR, PDF do portfela i zapis na tag NFC
+• widżety, przycisk w centrum sterowania i aplikacja na Apple Watch
+• osobne karty dla bliskich

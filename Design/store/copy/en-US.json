@@ -1,0 +1,11 @@
+{
+  "search_query": "emergency card",
+  "panels": [
+    {"headline": "Emergency info on your lock screen", "sub": "Allergies and blood type, no unlocking needed"},
+    {"headline": "Fill it in once", "sub": "Allergies, meds, blood type and who to call"},
+    {"headline": "Going abroad?", "sub": "The card shows your destination's emergency numbers"},
+    {"headline": "Save it, print it, tap it", "sub": "Wallpaper, QR card, wallet card or NFC tag"},
+    {"headline": "On your wrist too", "sub": "Apple Watch app and widgets"},
+    {"headline": "Private by design", "sub": "No account, no ads. It stays on your iPhone."}
+  ]
+}

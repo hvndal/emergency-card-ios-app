@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    name: Core logic tests (Linux)
+    runs-on: ubuntu-latest
+    container: swift:6.4-noble
+    steps:
+      - uses: actions/checkout@v7
+      - run: swift test --package-path Packages/EmergencyCore
+      - name: Translations are complete
+        run: |
+          apt-get update -qq && apt-get install -qq -y python3 >/dev/null
+          python3 -I Tools/check_i18n.py
+
+  # Separate job, so a listing that needs work never hides whether the app builds.
+  listing:
+    name: Store listing limits
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 -I Tools/check_aso.py
+
+  ios:
+    name: Build and test (iOS Simulator)
+    needs: core
+    runs-on: xcode-27
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app
+    steps:
+      - uses: actions/checkout@v7
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: Unit tests
+        run: |
+          UDID=$(python3 Tools/ci/simulator.py "iPhone 18 Pro")
+          set -o pipefail
+          xcodebuild test -project EmergencyCard.xcodeproj -scheme EmergencyCard \
+            -destination "id=$UDID" -parallel-testing-enabled NO -resultBundlePath build/tests.xcresult
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: test-results
+          path: build/tests.xcresult

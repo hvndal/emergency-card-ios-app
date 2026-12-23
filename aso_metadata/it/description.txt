@@ -1,0 +1,51 @@
+Scheda SOS è la scheda di emergenza che sta sul blocco schermo: allergie gravi, gruppo sanguigno e chi chiamare, leggibili senza sbloccare iPhone.
+La compili una volta, la salvi come sfondo e funziona anche offline.
+
+Si acquista una volta sola e c'è tutto: nessun acquisto in-app, nessun abbonamento, nessuna pubblicità, nessun account, nessun tracciamento.
+
+COSA CONTIENE LA SCHEDA
+• Allergie gravi
+• Gruppo sanguigno
+• Condizioni mediche
+• Farmaci, con il nome del principio attivo
+• Contatto di emergenza
+• Donatore di organi
+• Note utili per chi ti soccorre
+• Numeri di ambulanza, polizia e vigili del fuoco del Paese che scegli
+
+SFONDO PER IL BLOCCO SCHERMO
+• Immagine su misura per il tuo iPhone, da salvare in Foto e impostare come sfondo
+• L'anteprima mostra dove compaiono orologio e notifiche, così niente di importante resta coperto
+• Quattro stili: Bianco, Nero, Verde pino e Alto contrasto
+• Anteprima a schermo intero
+
+QR, TESSERA E NFC
+• Immagine con codice QR: si legge con qualsiasi fotocamera, senza app
+• PDF in formato tessera, da stampare e tenere nel portafoglio
+• Scrittura su tag o braccialetto NFC (serve un tag)
+
+IN VIAGGIO
+Scegli la destinazione: la scheda mostra i numeri di emergenza di quel Paese. Una breve guida ti aiuta a creare una full immersion da viaggio: quando la attivi, sul blocco schermo compare la scheda.
+
+SEMPRE A PORTATA DI MANO
+• Widget per la schermata Home e il blocco schermo
+• Pulsante nel Centro di Controllo
+• Siri: “Mostra la mia Scheda SOS”
+• App e complicazioni per Apple Watch
+
+IN PIÙ
+• Schede per più persone, per esempio per te, i figli e i genitori
+• Lettura della scheda ad alta voce
+• Scansione dell'etichetta di un farmaco con la fotocamera, per cercarne il principio attivo
+• Gruppo sanguigno compilato dall'app Salute di Apple (Apple Health): è facoltativo e in sola lettura
+• Promemoria ogni sei mesi per controllare che i dati siano aggiornati
+
+PRIVACY
+I dati restano sul tuo iPhone, crittografati da iOS ed esclusi dai backup. Per i widget e Apple Watch l'app usa un riepilogo della scheda, leggibile anche a telefono bloccato: puoi disattivarlo nelle impostazioni.
+Chi vede il tuo blocco schermo può leggere la scheda: inserisci solo ciò che vuoi mostrare.
+
+LINGUE E REQUISITI
+Interfaccia in italiano, inglese e altre 19 lingue. Serve un iPhone con iOS 18 o versioni successive.
+
+IMPORTANTE
+Scheda SOS non è un dispositivo medico e non fornisce pareri medici: consulta un medico o un farmacista.

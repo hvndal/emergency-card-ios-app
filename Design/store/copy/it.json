@@ -1,0 +1,11 @@
+{
+  "search_query": "scheda emergenza",
+  "panels": [
+    {"headline": "Info di emergenza sul blocco schermo", "sub": "Allergie e gruppo sanguigno, senza sbloccare iPhone"},
+    {"headline": "Compilala una volta sola", "sub": "Allergie, farmaci, gruppo sanguigno e chi chiamare"},
+    {"headline": "Vai all'estero?", "sub": "La scheda mostra i numeri di emergenza del Paese di destinazione"},
+    {"headline": "Salvala, stampala, portala con te", "sub": "Sfondo, codice QR, tessera da portafoglio o tag NFC"},
+    {"headline": "Anche al polso", "sub": "App per Apple Watch e widget"},
+    {"headline": "Privata per scelta", "sub": "Niente account né pubblicità. I dati restano sul tuo iPhone."}
+  ]
+}

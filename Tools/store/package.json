@@ -1,0 +1,6 @@
+{
+  "name": "emergency-card-store",
+  "private": true,
+  "description": "Renders App Store screenshot sets and previews. Run: node render.js [locale ...]",
+  "dependencies": { "playwright": "1.63.0" }
+}

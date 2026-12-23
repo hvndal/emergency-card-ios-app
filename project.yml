@@ -1,0 +1,197 @@
+name: EmergencyCard
+
+options:
+  bundleIdPrefix: com.mander
+  developmentLanguage: en
+  createIntermediateGroups: true
+  deploymentTarget:
+    iOS: "18.0"
+    watchOS: "11.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+packages:
+  EmergencyCore:
+    path: Packages/EmergencyCore
+
+targets:
+  EmergencyCard:
+    type: application
+    platform: iOS
+    supportedDestinations: [iOS]
+    sources:
+      - App
+      - DesignSystem
+      - Models
+      - Services
+      - Views
+      - Shared
+      - Shaders
+      - Resources
+    dependencies:
+      - package: EmergencyCore
+      - target: EmergencyCardWidgets
+      - target: EmergencyCardWatch
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mander.emergencycard
+        TARGETED_DEVICE_FAMILY: "1"          # iPhone only
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Emergency Card
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIRequiredDeviceCapabilities: [arm64]
+        UIAppFonts:
+          - Fraunces-SemiBold.ttf
+          - Fraunces-Bold.ttf
+          - HankenGrotesk-Regular.ttf
+          - HankenGrotesk-Medium.ttf
+          - HankenGrotesk-SemiBold.ttf
+          - HankenGrotesk-Bold.ttf
+        # Permission prompts. Keep identical to Tools/i18n/strings.py, which translates them.
+        NSHealthShareUsageDescription: "Fill in your blood type from Apple Health when you ask. Read only, and it stays on your iPhone."
+        NSCameraUsageDescription: "Read a medicine's name from its label. Pictures are processed on your iPhone and not saved."
+        NFCReaderUsageDescription: "Write your emergency details onto an NFC tag you hold to your iPhone."
+        NSPhotoLibraryAddUsageDescription: "Save your lock-screen card and QR image to Photos."
+        CFBundleLocalizations: [en, de, fr, es, it, pt-BR, pt-PT, nl, pl, tr, ja, ko, zh-Hans, zh-Hant, da, nb, sv, fi, ar, he, hi]
+    entitlements:
+      path: App/EmergencyCard.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        # App Store Connect only accepts TAG (the old NDEF value is rejected at upload).
+        com.apple.developer.nfc.readersession.formats: [TAG]
+        com.apple.security.application-groups: [group.com.mander.emergencycard]
+        com.apple.developer.default-data-protection: NSFileProtectionComplete
+
+  EmergencyCardWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Widgets
+      - Shared
+      - path: Resources/Localizable.xcstrings
+      - path: Resources/InfoPlist.xcstrings
+    dependencies:
+      - package: EmergencyCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mander.emergencycard.widgets
+        TARGETED_DEVICE_FAMILY: "1"
+    info:
+      path: Widgets/Info.plist
+      properties:
+        CFBundleDisplayName: Emergency Card
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Widgets/EmergencyCardWidgets.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.mander.emergencycard]
+
+  EmergencyCardWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - WatchApp
+      - path: Resources/Localizable.xcstrings
+      - path: Resources/InfoPlist.xcstrings
+    dependencies:
+      - package: EmergencyCore
+      - target: EmergencyCardWatchWidgets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mander.emergencycard.watchkitapp
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: WatchApp/Info.plist
+      properties:
+        CFBundleDisplayName: Emergency Card
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: com.mander.emergencycard
+    entitlements:
+      path: WatchApp/EmergencyCardWatch.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.mander.emergencycard]
+
+  EmergencyCardWatchWidgets:
+    type: app-extension
+    platform: watchOS
+    sources:
+      - WatchWidgets
+      - path: Resources/Localizable.xcstrings
+      - path: Resources/InfoPlist.xcstrings
+    dependencies:
+      - package: EmergencyCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mander.emergencycard.watchkitapp.widgets
+    info:
+      path: WatchWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: Emergency Card
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: WatchWidgets/EmergencyCardWatchWidgets.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.mander.emergencycard]
+
+  EmergencyCardTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: EmergencyCard
+      - package: EmergencyCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mander.emergencycard.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+  # Captures the App Store screenshots from the real app (see .github/workflows/screenshots.yml).
+  EmergencyCardUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: EmergencyCard
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mander.emergencycard.uitests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  EmergencyCard:
+    build:
+      targets:
+        EmergencyCard: all
+    test:
+      targets: [EmergencyCardTests]
+  Screenshots:
+    build:
+      targets:
+        EmergencyCard: all
+        EmergencyCardUITests: [test]
+    test:
+      targets: [EmergencyCardUITests]

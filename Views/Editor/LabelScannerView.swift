@@ -1,0 +1,111 @@
+import SwiftUI
+import VisionKit
+import EmergencyCore
+
+/// Live camera text recognition on the device. Frames are never stored or sent; the app only keeps the
+/// medicine name the user confirms.
+struct LabelScannerView: View {
+    /// (name as shown on the label, confirmed generic name or nil)
+    let onPick: (String, String?) -> Void
+
+    @Environment(\.dismiss) private var dismiss
+    @State private var match: DrugEntry?
+    @State private var tapped: String?
+
+    private static let drugs = try? INNIndex.bundled()
+
+    static var isSupported: Bool { DataScannerViewController.isSupported }
+
+    var body: some View {
+        NavigationStack {
+            Group {
+                if DataScannerViewController.isAvailable {
+                    LiveText { transcripts in
+                        if let hit = transcripts.lazy.compactMap({ Self.drugs?.lookup($0) }).first { match = hit }
+                    } onTap: { tapped = $0 }
+                    .ignoresSafeArea(edges: .bottom)
+                } else {
+                    ContentUnavailableView("Camera is off", systemImage: "camera",
+                                           description: Text("Allow camera access for Emergency Card in iOS Settings."))
+                }
+            }
+            .safeAreaInset(edge: .bottom) { result }
+            .navigationTitle("Scan a label")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
+        }
+    }
+
+    @ViewBuilder
+    private var result: some View {
+        VStack(spacing: DesignTokens.Space.x1) {
+            if let match {
+                Text("\(match.brand) is \(match.displayName)").font(DesignTokens.Typeface.ui(17, weight: .bold))
+                Button("Add this medicine") { onPick(match.brand, match.displayName); dismiss() }
+                    .buttonStyle(SquishButtonStyle(fill: .brandGreen))
+            } else if let tapped {
+                Text(tapped).font(DesignTokens.Typeface.ui(17, weight: .bold)).lineLimit(2)
+                Button("Add as written") { onPick(tapped, nil); dismiss() }
+                    .buttonStyle(SquishButtonStyle(fill: .brandGreen))
+            } else {
+                Text("Point at the medicine's name, or tap a word.").font(DesignTokens.Typeface.ui(15))
+            }
+            Text("Check the result with a pharmacist or doctor.").font(.footnote).foregroundStyle(.secondary)
+        }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
+        .padding(DesignTokens.Space.x2)
+        .background(.regularMaterial)
+    }
+}
+
+private struct LiveText: UIViewControllerRepresentable {
+    let onText: ([String]) -> Void
+    let onTap: (String) -> Void
+
+    func makeUIViewController(context: Context) -> DataScannerViewController {
+        let scanner = DataScannerViewController(recognizedDataTypes: [.text()], qualityLevel: .accurate,
+                                                recognizesMultipleItems: true, isHighlightingEnabled: true)
+        scanner.delegate = context.coordinator
+        return scanner
+    }
+
+    func updateUIViewController(_ scanner: DataScannerViewController, context: Context) {
+        if !scanner.isScanning { try? scanner.startScanning() }
+    }
+
+    static func dismantleUIViewController(_ scanner: DataScannerViewController, coordinator: Coordinator) {
+        scanner.stopScanning()
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator(onText: onText, onTap: onTap) }
+
+    @MainActor
+    final class Coordinator: NSObject, DataScannerViewControllerDelegate {
+        let onText: ([String]) -> Void
+        let onTap: (String) -> Void
+
+        init(onText: @escaping ([String]) -> Void, onTap: @escaping (String) -> Void) {
+            self.onText = onText
+            self.onTap = onTap
+        }
+
+        func dataScanner(_ dataScanner: DataScannerViewController, didAdd addedItems: [RecognizedItem],
+                         allItems: [RecognizedItem]) {
+            onText(transcripts(allItems))
+        }
+
+        func dataScanner(_ dataScanner: DataScannerViewController, didUpdate updatedItems: [RecognizedItem],
+                         allItems: [RecognizedItem]) {
+            onText(transcripts(allItems))
+        }
+
+        func dataScanner(_ dataScanner: DataScannerViewController, didTapOn item: RecognizedItem) {
+            if case .text(let text) = item { onTap(text.transcript) }
+        }
+
+        private func transcripts(_ items: [RecognizedItem]) -> [String] {
+            items.compactMap { if case .text(let text) = $0 { text.transcript } else { nil } }
+        }
+    }
+}

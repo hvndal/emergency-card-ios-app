@@ -1,0 +1,666 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleDisplayName": {
+      "comment": "Name under the Home Screen icon; keep it under about 14 characters if possible",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "بطاقة الطوارئ"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nødkort"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Notfallkarte"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emergency Card"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tarjeta SOS"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hätäkortti"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Carte Urgence"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "כרטיס חירום"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "इमरजेंसी कार्ड"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Scheda SOS"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "緊急カード"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "응급 카드"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nødkort"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Noodkaart"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Karta alarmowa"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cartão SOS"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cartão SOS"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nödkort"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Acil Kart"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "急救卡"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "緊急醫療卡"
+          }
+        }
+      }
+    },
+    "NFCReaderUsageDescription": {
+      "comment": "NFC permission prompt",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لكتابة معلومات الطوارئ الخاصة بك على علامة NFC تقرّبها من iPhone."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Skriver dine nødoplysninger til et NFC-tag, som du holder mod din iPhone."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Damit deine Notfalldaten auf einen NFC-Tag geschrieben werden können, den du an dein iPhone hältst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write your emergency details onto an NFC tag you hold to your iPhone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Graba tus datos de emergencia en una etiqueta NFC que acerques al iPhone."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kirjoittaa hätätietosi NFC-tunnisteeseen, jota pidät iPhonen lähellä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Écrire vos informations d’urgence sur une étiquette NFC que vous approchez de votre iPhone."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "לכתיבת פרטי החירום שלך לתג NFC שמקרבים ל-iPhone."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "आप जिस NFC टैग को अपने iPhone के पास रखें, उस पर आपकी आपातकालीन जानकारी लिखने के लिए।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Scrive i tuoi dati di emergenza su un tag NFC che avvicini a iPhone."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "iPhoneにかざしたNFCタグに、緊急時の情報を書き込みます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "iPhone에 가까이 댄 NFC 태그에 응급 정보를 기록합니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Skriver nødopplysningene dine til en NFC-brikke som du holder inntil iPhonen."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Om je noodgegevens op een NFC-tag te schrijven die je bij je iPhone houdt."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pozwala zapisać Twoje dane alarmowe na tagu NFC przyłożonym do iPhone’a."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Gravar seus dados de emergência em uma etiqueta NFC que você aproximar do iPhone."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Para gravar os seus dados de emergência numa etiqueta NFC que aproxime do iPhone."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "För att skriva dina nöduppgifter till en NFC-tagg som du håller mot din iPhone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Acil durum bilgilerinizi, iPhone’unuza yaklaştırdığınız bir NFC etiketine yazmak için kullanılır."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "用于将你的紧急信息写入你贴近 iPhone 的 NFC 标签。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "將你的緊急資料寫入靠近 iPhone 的 NFC 標籤。"
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription": {
+      "comment": "Camera permission prompt",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لقراءة اسم الدواء من ملصقه. تُعالَج الصور على iPhone ولا تُحفظ."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Læser navnet på en medicin på etiketten. Billeder behandles på din iPhone og gemmes ikke."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Damit der Name eines Medikaments vom Etikett gelesen werden kann. Bilder werden auf deinem iPhone verarbeitet und nicht gespeichert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read a medicine's name from its label. Pictures are processed on your iPhone and not saved."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lee el nombre de un medicamento en su etiqueta. Las imágenes se procesan en tu iPhone y no se guardan."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lukee lääkkeen nimen sen etiketistä. Kuvat käsitellään iPhonessasi, eikä niitä tallenneta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lire le nom d’un médicament sur son étiquette. Les images sont traitées sur votre iPhone et ne sont pas enregistrées."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "לקריאת שם התרופה מהתווית שלה. התמונות מעובדות ב-iPhone שלך ולא נשמרות."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "दवा के लेबल से उसका नाम पढ़ने के लिए। तस्वीरें आपके iPhone पर ही प्रोसेस होती हैं और सहेजी नहीं जातीं।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Legge il nome di un farmaco dall'etichetta. Le immagini vengono elaborate su iPhone e non vengono salvate."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ラベルから薬の名前を読み取ります。画像はiPhone上で処理され、保存されません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "라벨에서 약 이름을 읽기 위해 사용합니다. 사진은 iPhone에서 처리되며 저장되지 않습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Leser navnet på en medisin fra etiketten. Bildene behandles på iPhonen din og lagres ikke."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Om de naam van een medicijn van het etiket te lezen. Beelden worden op je iPhone verwerkt en niet bewaard."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pozwala odczytać nazwę leku z etykiety. Obraz jest przetwarzany na iPhonie i nie jest zapisywany."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ler o nome de um medicamento no rótulo. As imagens são processadas no seu iPhone e não são salvas."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Para ler o nome de um medicamento no rótulo. As imagens são processadas no iPhone e não são guardadas."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "För att läsa av läkemedlets namn på etiketten. Bilderna behandlas på din iPhone och sparas inte."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "İlacın adını etiketinden okumak için kullanılır. Görüntüler iPhone’unuzda işlenir ve kaydedilmez."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "用于读取药品标签上的药品名称。图片仅在你的 iPhone 上处理，不会存储。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "讀取藥品標示上的藥名。影像僅在你的 iPhone 上處理，不會儲存。"
+          }
+        }
+      }
+    },
+    "NSHealthShareUsageDescription": {
+      "comment": "Health permission prompt",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لتعبئة فصيلة دمك من تطبيق «صحتي» عندما تطلب ذلك. للقراءة فقط، وتبقى المعلومة على iPhone."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Udfylder din blodtype fra Apple Sundhed, når du beder om det. Der læses kun, og oplysningen bliver på din iPhone."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Damit auf Wunsch deine Blutgruppe aus Apple Health übernommen werden kann. Die Angabe wird nur gelesen und bleibt auf deinem iPhone."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fill in your blood type from Apple Health when you ask. Read only, and it stays on your iPhone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Importa tu grupo sanguíneo desde la app Salud cuando lo pidas. Solo lectura, y el dato se queda en tu iPhone."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Täyttää veriryhmäsi Terveys-apista, kun pyydät. Tietoa vain luetaan, ja se pysyy iPhonessasi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Renseigner votre groupe sanguin à partir de l’app Santé lorsque vous le demandez. Lecture seule, et l’information reste sur votre iPhone."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "למילוי סוג הדם מתוך ״בריאות״, רק לבקשתך. המידע נקרא בלבד ונשאר ב-iPhone שלך."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "आपके कहने पर Apple सेहत से आपका रक्त समूह भरने के लिए। जानकारी सिर्फ़ पढ़ी जाती है और आपके iPhone पर ही रहती है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Compila il gruppo sanguigno dall'app Salute quando lo richiedi. Sola lettura: il dato resta su iPhone."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ご自身で操作したときに、「ヘルスケア」から血液型を読み取って入力します。読み取り専用で、データはiPhone内にとどまります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "요청하면 Apple 건강에서 혈액형을 가져와 입력합니다. 읽기만 하며, 정보는 iPhone에만 남습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fyller inn blodtypen din fra Apple Helse når du ber om det. Bare lesetilgang, og opplysningen blir på iPhonen din."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Om je bloedgroep uit Apple Gezondheid in te vullen wanneer jij daarom vraagt. De app leest alleen, en de gegevens blijven op je iPhone."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pozwala uzupełnić grupę krwi z aplikacji Zdrowie, gdy o to poprosisz. Tylko odczyt, a dane zostają na Twoim iPhonie."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Preencher seu tipo sanguíneo com o app Saúde quando você pedir. Somente leitura, e o dado fica no seu iPhone."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Para preencher o seu grupo sanguíneo a partir da app Saúde quando o pedir. Apenas leitura; a informação fica no seu iPhone."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "För att fylla i din blodgrupp från Apple Hälsa när du ber om det. Appen läser bara, och uppgiften stannar på din iPhone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Siz istediğinizde kan grubunuz Apple Sağlık’tan doldurulur. Veri yalnızca okunur ve iPhone’unuzda kalır."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "应你的要求从“健康” App 填入血型。仅读取，且数据只保留在你的 iPhone 上。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "在你要求時，從「健康」App 帶入血型。僅讀取，資料只會留在你的 iPhone 上。"
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription": {
+      "comment": "Photos permission prompt",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لحفظ بطاقة شاشة القفل وصورة رمز QR في الصور."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Gemmer dit kort til låseskærmen og dit QR-billede i Fotos."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Damit deine Sperrbildschirm-Karte und dein QR-Bild in „Fotos“ gesichert werden können."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save your lock-screen card and QR image to Photos."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Guarda en Fotos tu tarjeta para la pantalla de bloqueo y la imagen con el código QR."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tallentaa lukitun näytön korttisi ja QR-kuvan Kuviin."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Enregistrer dans Photos votre carte pour écran verrouillé et l’image du code QR."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "לשמירת כרטיס מסך הנעילה ותמונת ה-QR ב״תמונות״."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "आपका लॉक स्क्रीन कार्ड और QR इमेज तस्वीर ऐप में सहेजने के लिए।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Salva in Foto la scheda per la schermata di blocco e l'immagine QR."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ロック画面用のカードとQRコードの画像を「写真」に保存します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "잠금 화면 카드와 QR 이미지를 사진 앱에 저장합니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lagrer kortet til låst skjerm og QR-bildet ditt i Bilder."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Om je kaart voor het toegangsscherm en de QR-afbeelding in Foto's te bewaren."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pozwala zapisać w Zdjęciach kartę na ekran blokady i obraz z kodem QR."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Salvar no app Fotos o cartão da Tela Bloqueada e a imagem do código QR."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Para guardar em Fotografias o cartão do ecrã bloqueado e a imagem QR."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "För att spara ditt kort för låsskärmen och QR-bilden i Bilder."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kilitli ekran kartınızı ve QR görselinizi Fotoğraflar’a kaydetmek için kullanılır."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "用于将锁屏卡片和二维码图片存储到“照片”。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "將鎖定畫面卡片和 QR Code 圖片儲存到「照片」。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

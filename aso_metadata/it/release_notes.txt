@@ -1,0 +1,5 @@
+Prima versione di Scheda SOS.
+• La tua scheda di emergenza sul blocco schermo
+• Codice QR, PDF in formato tessera e tag NFC
+• Numeri di emergenza del Paese che scegli
+• Widget, Centro di Controllo, Siri e Apple Watch

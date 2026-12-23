@@ -1,0 +1,11 @@
+{
+  "search_query": "medical id",
+  "panels": [
+    {"headline": "Allergies on your Lock Screen", "sub": "Plus your blood group, no unlocking needed"},
+    {"headline": "Set it up once", "sub": "Allergies, medicines, blood group and who to call"},
+    {"headline": "Heading overseas?", "sub": "Choose a country to see its ambulance and police numbers"},
+    {"headline": "Show it, print it, tap it", "sub": "Wallpaper, QR card, wallet card or NFC tag"},
+    {"headline": "On your wrist too", "sub": "Apple Watch app, complications and widgets"},
+    {"headline": "Kept private", "sub": "No account, no ads, no tracking. It stays on your iPhone."}
+  ]
+}

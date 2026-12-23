@@ -1,0 +1,1 @@
+alergia,grupo,sanguíneo,contacto,médico,números,112,viagem,pulseira,NFC,widget,família,ICE,idoso

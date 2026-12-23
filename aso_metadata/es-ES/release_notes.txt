@@ -1,0 +1,2 @@
+Primera versión de Tarjeta SOS.
+Crea tu tarjeta de emergencia, ponla en la pantalla de bloqueo y llévala también en código QR, PDF o etiqueta NFC. Con widgets y app para Apple Watch.

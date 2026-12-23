@@ -1,0 +1,11 @@
+{
+  "search_query": "karta alarmowa",
+  "panels": [
+    {"headline": "Dane alarmowe na ekranie blokady", "sub": "Alergie i grupa krwi – bez odblokowywania telefonu"},
+    {"headline": "Wypełnij raz", "sub": "Alergie, leki, grupa krwi i do kogo zadzwonić"},
+    {"headline": "Jedziesz za granicę?", "sub": "Karta pokazuje tamtejsze numery alarmowe"},
+    {"headline": "Zapisz, wydrukuj, zbliż", "sub": "Tapeta, kod QR, karta do portfela lub tag NFC"},
+    {"headline": "Także na nadgarstku", "sub": "Aplikacja na Apple Watch i widżety"},
+    {"headline": "Prywatna z założenia", "sub": "Bez konta i bez reklam. Dane zostają na iPhonie."}
+  ]
+}

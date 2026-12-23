@@ -1,0 +1,93 @@
+# Captures App Store screenshots (and an app preview video) from the real app, then lays them out.
+# Run it from the Actions tab. Each language takes a few minutes of macOS time.
+name: Store screenshots
+
+on:
+  workflow_dispatch:
+    inputs:
+      languages:
+        description: "Space-separated locales, e.g. en-US de-DE ja"
+        default: "en-US"
+      device:
+        description: "Simulator to capture on (6.9-inch class)"
+        default: "iPhone 18 Pro Max"
+      preview:
+        description: "Also record the app preview video"
+        type: boolean
+        default: true
+
+jobs:
+  capture:
+    runs-on: xcode-27
+    timeout-minutes: 180
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app
+      LANGUAGES: ${{ inputs.languages }}
+      DEVICE: ${{ inputs.device }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: brew install xcodegen ffmpeg
+      - run: xcodegen generate
+      - name: Boot the simulator with a clean status bar
+        run: |
+          UDID=$(python3 Tools/ci/simulator.py "$DEVICE")
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 \
+            --cellularBars 4 --wifiBars 3 --operatorName ""
+      - name: Build once
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project EmergencyCard.xcodeproj -scheme Screenshots \
+            -destination "id=$UDID" -derivedDataPath build/dd | tail -5
+      - name: Capture each language
+        run: |
+          set -o pipefail
+          capture() {  # capture <language> <appearance> <test method>...
+            local lang="$1" look="$2"; shift 2
+            xcrun simctl ui "$UDID" appearance "$look"
+            local only=()
+            for t in "$@"; do only+=("-only-testing:EmergencyCardUITests/ScreenshotTests/$t"); done
+            local code="$lang"; [ "$lang" = no ] && code=nb          # App Store "no" is the app's Bokmal
+            TEST_RUNNER_SCREENSHOT_LANGUAGE="$code" xcodebuild test-without-building \
+              -project EmergencyCard.xcodeproj -scheme Screenshots -destination "id=$UDID" \
+              -derivedDataPath build/dd -parallel-testing-enabled NO "${only[@]}" \
+              -resultBundlePath "build/$lang-$look.xcresult" | tail -5
+            xcrun xcresulttool export attachments --path "build/$lang-$look.xcresult" --output-path "build/raw/$lang-$look"
+            python3 Tools/ci/collect_screenshots.py "build/raw/$lang-$look" "Design/store/captures/$lang"
+          }
+          for lang in $LANGUAGES; do
+            capture "$lang" light testCaptureStoreScreens testCaptureIntroduction
+            capture "$lang" dark testCaptureDark
+          done
+          xcrun simctl ui "$UDID" appearance light
+      - name: Capture the Apple Watch
+        run: |
+          WATCH=$(python3 Tools/ci/simulator.py 'Apple Watch (Series \d+ \(46mm\)|Ultra.*)' watchOS)
+          xcrun simctl boot "$WATCH"
+          xcrun simctl bootstatus "$WATCH" -b
+          APP=$(find build/dd/Build/Products/Debug-watchsimulator -maxdepth 1 -name 'EmergencyCardWatch.app' | head -1)
+          [ -n "$APP" ] || { echo "::error::Watch app not built"; exit 1; }
+          xcrun simctl install "$WATCH" "$APP"
+          for lang in $LANGUAGES; do
+            code="$lang"; [ "$lang" = no ] && code=nb
+            xcrun simctl launch --terminate-running-process "$WATCH" com.mander.emergencycard.watchkitapp \
+              --demo-data -AppleLanguages "($code)" -AppleLocale "${code/-/_}"
+            sleep 5
+            mkdir -p "Design/store/captures/$lang"
+            xcrun simctl io "$WATCH" screenshot "Design/store/captures/$lang/watch.png"
+          done
+      - name: Record the app preview
+        if: inputs.preview
+        run: bash Tools/ci/record_preview.sh "$UDID" en-US build/preview
+      - name: Lay out the store images
+        run: |
+          cd Tools/store && npm install --no-audit --no-fund && npx playwright install chromium
+          node render.js $LANGUAGES
+      - uses: actions/upload-artifact@v7
+        with:
+          name: app-store-screenshots
+          path: |
+            Design/store/
+            build/preview/*.mp4

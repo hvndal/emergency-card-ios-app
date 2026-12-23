@@ -1,0 +1,5 @@
+De eerste versie van Noodkaart.
+• Allergieën, bloedgroep en noodcontact op je toegangsscherm
+• QR-kaart, kaart in pasjesformaat en NFC-tag
+• Alarmnummers van je reisbestemming
+• Widgets, Siri en Apple Watch

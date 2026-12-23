@@ -1,0 +1,5 @@
+Die erste Version der Notfallkarte:
+• Allergien, Blutgruppe und Notfallkontakt auf dem Sperrbildschirm
+• QR-Karte, PDF fürs Portemonnaie und NFC-Tag
+• Widgets, Kontrollzentrum, Siri und Apple-Watch-App
+• Karten für mehrere Personen

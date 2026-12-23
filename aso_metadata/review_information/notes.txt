@@ -1,0 +1,10 @@
+Emergency Card works fully offline. There is no account, login or server.
+
+To try it: open the app, tap "Make my card", add a severe allergy from the list, a blood type and a contact,
+then tap Done. "Try it on a lock screen" previews the card; "Save it" saves a lock screen picture, a QR card
+or a printable wallet card. NFC writing needs a physical tag.
+
+Apple Health is read only when the user taps "Fill in from Apple Health" (blood type only). The camera is
+used only to read a medicine name from a label. Nothing leaves the device unless the user saves or shares it.
+
+The app is not a medical device and gives no medical advice; it shows what the owner typed.

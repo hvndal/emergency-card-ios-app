@@ -1,0 +1,11 @@
+{
+  "search_query": "ice card",
+  "panels": [
+    {"headline": "Your details on the Lock Screen", "sub": "Allergies and blood group, readable without unlocking"},
+    {"headline": "Fill it in once", "sub": "Allergies, medicines, blood group and who to ring"},
+    {"headline": "Heading abroad?", "sub": "Pick a country and your card shows its emergency numbers"},
+    {"headline": "Save it, print it, tap it", "sub": "Wallpaper, QR card, wallet card or NFC tag"},
+    {"headline": "On your wrist too", "sub": "Apple Watch app, plus widgets for your iPhone"},
+    {"headline": "Private by design", "sub": "No account, no adverts. It stays on your iPhone."}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "search_query": "notfallpass",
+  "panels": [
+    {"headline": "Notfallinfos auf dem Sperrbildschirm", "sub": "Allergien und Blutgruppe, ganz ohne Entsperren lesbar"},
+    {"headline": "Einmal ausfüllen", "sub": "Allergien, Medikamente, Blutgruppe und wen man anrufen soll"},
+    {"headline": "Auf Reisen?", "sub": "Die Karte zeigt die Notrufnummern deines Reiselands"},
+    {"headline": "Als Bild, auf Papier, per NFC", "sub": "Sperrbildschirm, QR-Karte, Karte fürs Portemonnaie oder NFC-Tag"},
+    {"headline": "Auch am Handgelenk", "sub": "Mit Apple-Watch-App und Widgets"},
+    {"headline": "Deine Daten bleiben bei dir", "sub": "Kein Konto, keine Werbung. Gespeichert auf deinem iPhone."}
+  ]
+}
