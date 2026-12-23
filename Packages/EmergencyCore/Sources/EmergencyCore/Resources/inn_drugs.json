@@ -31,7 +31,8 @@
   },
   {
    "brand": "Actrapid",
-   "inn": "Human insulin",
+   "inn": "Insulin human",
+   "alt": "Human insulin",
    "combo": false
   },
   {
@@ -79,7 +80,8 @@
   {
    "brand": "Aldactone",
    "inn": "Spironolactone",
-   "combo": false
+   "combo": false,
+   "ambiguous": true
   },
   {
    "brand": "Aleve",
@@ -89,6 +91,11 @@
   {
    "brand": "Allegra",
    "inn": "Fexofenadine",
+   "combo": false
+  },
+  {
+   "brand": "Allegra Anti-Itch",
+   "inn": "Diphenhydramine",
    "combo": false
   },
   {
@@ -427,6 +434,11 @@
    "combo": false
   },
   {
+   "brand": "Claritin Eye",
+   "inn": "Ketotifen",
+   "combo": false
+  },
+  {
    "brand": "Cleocin",
    "inn": "Clindamycin",
    "combo": false
@@ -611,16 +623,40 @@
    "brand": "Dolo",
    "inn": "Paracetamol",
    "alt": "Acetaminophen",
-   "combo": false
+   "combo": false,
+   "ambiguous": true
+  },
+  {
+   "brand": "Dolo-Neurobion",
+   "inn": "Diclofenac + Thiamine + Pyridoxine + Cyanocobalamin",
+   "combo": true
   },
   {
    "brand": "Dramamine",
    "inn": "Dimenhydrinate",
+   "combo": false,
+   "ambiguous": true
+  },
+  {
+   "brand": "Dramamine Less Drowsy",
+   "inn": "Meclozine",
+   "alt": "Meclizine",
    "combo": false
   },
   {
    "brand": "Dulcolax",
    "inn": "Bisacodyl",
+   "combo": false,
+   "ambiguous": true
+  },
+  {
+   "brand": "Dulcolax Pico",
+   "inn": "Sodium picosulfate",
+   "combo": false
+  },
+  {
+   "brand": "Dulcolax Stool Softener",
+   "inn": "Docusate sodium",
    "combo": false
   },
   {
@@ -787,7 +823,8 @@
   {
    "brand": "Flomax",
    "inn": "Tamsulosin",
-   "combo": false
+   "combo": false,
+   "ambiguous": true
   },
   {
    "brand": "Flonase",
@@ -892,7 +929,8 @@
   },
   {
    "brand": "Humulin",
-   "inn": "Human insulin",
+   "inn": "Insulin human",
+   "alt": "Human insulin",
    "combo": false
   },
   {
@@ -1240,7 +1278,8 @@
   },
   {
    "brand": "Mixtard",
-   "inn": "Human insulin (biphasic isophane)",
+   "inn": "Insulin human (biphasic isophane)",
+   "alt": "Human insulin (biphasic isophane)",
    "combo": false
   },
   {
@@ -1376,7 +1415,8 @@
   },
   {
    "brand": "Novolin",
-   "inn": "Human insulin",
+   "inn": "Insulin human",
+   "alt": "Human insulin",
    "combo": false
   },
   {
@@ -2001,7 +2041,14 @@
    "brand": "Tylenol",
    "inn": "Paracetamol",
    "alt": "Acetaminophen",
-   "combo": false
+   "combo": false,
+   "ambiguous": true
+  },
+  {
+   "brand": "Tylenol with Codeine",
+   "inn": "Paracetamol + Codeine",
+   "combo": true,
+   "controlled": true
   },
   {
    "brand": "Tysabri",
@@ -2251,6 +2298,16 @@
    "brand": "Zyrtec",
    "inn": "Cetirizine",
    "combo": false
+  },
+  {
+   "brand": "Zyrtec Itchy Eye",
+   "inn": "Ketotifen",
+   "combo": false
+  },
+  {
+   "brand": "Zyrtec-D",
+   "inn": "Cetirizine + Pseudoephedrine",
+   "combo": true
   },
   {
    "brand": "Zytiga",

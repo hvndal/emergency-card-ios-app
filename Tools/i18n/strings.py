@@ -32,6 +32,10 @@ STRINGS = {
     "This iPhone has no voice for that language. Add one in Settings, Accessibility, Read & Speak.":
         "Status on iOS 26 and later; use Apple's localized menu names (the older string names 'Spoken Content')",
     "Wrong one? Tap the right word.": "Label scanner: the medicine found automatically may be wrong",
+    "This name can mean different medicines. Check the ingredient on your pack.":
+        "Warning under a suggested medicine whose brand name means something else in other countries",
+    "Restricted in some countries. Check the rules before you travel.":
+        "Warning under a medicine some countries restrict, e.g. codeine or stimulants",
     # Label scanner
     "Camera is off": "Scanner error title", "Allow camera access for Emergency Card in iOS Settings.": "Scanner error body",
     "Scan a label": "Screen title", "Cancel": "Button, short",

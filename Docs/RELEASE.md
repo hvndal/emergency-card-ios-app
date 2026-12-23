@@ -71,13 +71,14 @@ Identifiers: `com.mander.emergencycard` (App Groups, HealthKit, NFC Tag Reading)
 
 In the repository's **Actions** tab:
 
-- **CI** runs on every push: core tests, translations, listing limits, then the iOS build and tests.
+- **CI** runs on every push: core tests then the iOS build and tests, and separately the translation and
+  listing checks.
 - **Store screenshots** (run by hand): pick languages, e.g. `en-US de-DE ja`. Download the
   `app-store-screenshots` artifact: final images from the real app, plus the preview video.
 - **TestFlight** (run by hand): signs and uploads a build. Then test on a real iPhone.
 
-macOS minutes cost money on private repositories (about $0.06 a minute); each language takes a few
-minutes of screenshot time.
+These standard Mac runners are free while the repository is public. If you make it private, macOS minutes
+count against your plan and cost money; each language takes a few minutes of screenshot time.
 
 ## Test on a real iPhone before submitting
 

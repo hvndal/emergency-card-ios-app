@@ -262,7 +262,12 @@ struct ProfileEditorView: View {
                 }
             }
             ForEach(Self.drugs?.suggestions(for: newMedicine) ?? []) { drug in
-                Button("\(drug.brand) is \(drug.displayName)") { addMedicine(inn: drug.displayName) }
+                Button { addMedicine(inn: drug.displayName) } label: {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("\(drug.brand) is \(drug.displayName)")
+                        DrugNotes(drug: drug)
+                    }
+                }
             }
             if LabelScannerView.isSupported {
                 Button("Scan a medicine label", systemImage: "text.viewfinder") { scanning = true }

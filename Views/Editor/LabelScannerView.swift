@@ -52,6 +52,7 @@ struct LabelScannerView: View {
         VStack(spacing: DesignTokens.Space.x1) {
             if let match {
                 Text("\(match.brand) is \(match.displayName)").font(DesignTokens.Typeface.ui(17, weight: .bold))
+                DrugNotes(drug: match)
                 Button("Add this medicine") { onPick(match.brand, match.displayName); dismiss() }
                     .buttonStyle(SquishButtonStyle(fill: .brandGreen))
                 if let tapped {
@@ -72,6 +73,23 @@ struct LabelScannerView: View {
         .frame(maxWidth: .infinity)
         .padding(DesignTokens.Space.x2)
         .background(.regularMaterial)
+    }
+}
+
+/// Safety notes the drug data asks for: brands that differ by country, and medicines some countries restrict.
+struct DrugNotes: View {
+    let drug: DrugEntry
+
+    var body: some View {
+        if drug.ambiguous { note("This name can mean different medicines. Check the ingredient on your pack.") }
+        if drug.controlled { note("Restricted in some countries. Check the rules before you travel.") }
+    }
+
+    private func note(_ text: LocalizedStringKey) -> some View {
+        Label { Text(text).foregroundStyle(.secondary) } icon: {
+            Image(systemName: "exclamationmark.triangle").foregroundStyle(.orange)
+        }
+        .font(.footnote)
     }
 }
 

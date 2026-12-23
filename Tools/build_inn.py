@@ -10,10 +10,12 @@ import json, sys, pathlib
 
 RAW = """
 Tylenol|Paracetamol|Acetaminophen
+Tylenol with Codeine|Paracetamol + Codeine
 Panadol|Paracetamol|Acetaminophen
 Crocin|Paracetamol|Acetaminophen
 Calpol|Paracetamol|Acetaminophen
 Dolo|Paracetamol|Acetaminophen
+Dolo-Neurobion|Diclofenac + Thiamine + Pyridoxine + Cyanocobalamin
 Doliprane|Paracetamol|Acetaminophen
 Efferalgan|Paracetamol|Acetaminophen
 Perfalgan|Paracetamol|Acetaminophen
@@ -154,10 +156,10 @@ NovoRapid|Insulin aspart
 NovoLog|Insulin aspart
 Humalog|Insulin lispro
 Apidra|Insulin glulisine
-Humulin|Human insulin
-Actrapid|Human insulin
-Novolin|Human insulin
-Mixtard|Human insulin (biphasic isophane)
+Humulin|Insulin human|Human insulin
+Actrapid|Insulin human|Human insulin
+Novolin|Insulin human|Human insulin
+Mixtard|Insulin human (biphasic isophane)|Human insulin (biphasic isophane)
 GlucaGen|Glucagon
 Baqsimi|Glucagon
 Ventolin|Salbutamol|Albuterol
@@ -179,8 +181,12 @@ Singulair|Montelukast
 Foradil|Formoterol
 Serevent|Salmeterol
 Zyrtec|Cetirizine
+Zyrtec Itchy Eye|Ketotifen
+Zyrtec-D|Cetirizine + Pseudoephedrine
 Claritin|Loratadine
+Claritin Eye|Ketotifen
 Allegra|Fexofenadine
+Allegra Anti-Itch|Diphenhydramine
 Telfast|Fexofenadine
 Aerius|Desloratadine
 Xyzal|Levocetirizine
@@ -209,6 +215,8 @@ Maxolon|Metoclopramide
 Imodium|Loperamide
 Lomotil|Diphenoxylate + Atropine
 Dulcolax|Bisacodyl
+Dulcolax Pico|Sodium picosulfate
+Dulcolax Stool Softener|Docusate sodium
 Movicol|Macrogol
 Miralax|Macrogol|Polyethylene glycol
 Duphalac|Lactulose
@@ -225,6 +233,7 @@ Ursofalk|Ursodeoxycholic acid
 Questran|Colestyramine|Cholestyramine
 Pepto-Bismol|Bismuth subsalicylate
 Dramamine|Dimenhydrinate
+Dramamine Less Drowsy|Meclozine|Meclizine
 Bonine|Meclozine|Meclizine
 Stemetil|Prochlorperazine
 Diamox|Acetazolamide
@@ -446,14 +455,15 @@ Renvela|Sevelamer
 """
 
 # Commonly controlled/restricted in at least some countries -> UI shows "check rules before travel".
-CONTROLLED = {
+CONTROLLED = {"Tylenol with Codeine",
     "OxyContin", "Percocet", "Vicodin", "Norco", "Panadeine", "MS Contin", "Duragesic", "Durogesic",
     "Subutex", "Suboxone", "Ultram", "Tramal", "Lyrica", "Xanax", "Valium", "Ativan", "Temesta",
     "Klonopin", "Rivotril", "Buccolam", "Ambien", "Stilnox", "Lunesta", "Imovane", "Ritalin",
     "Concerta", "Adderall", "Vyvanse", "Provigil", "Nuvigil", "Lomotil",
 }
 # Same brand text can mean a different formulation by country; UI must warn, never auto-trust.
-AMBIGUOUS = {"Benadryl", "Mucinex", "Panadeine", "Buscopan", "Pepto-Bismol", "Plan B"}
+AMBIGUOUS = {"Benadryl", "Mucinex", "Panadeine", "Buscopan", "Pepto-Bismol", "Plan B",
+             "Dolo", "Tylenol", "Dramamine", "Dulcolax", "Flomax", "Aldactone"}
 
 entries, seen = [], set()
 for line in RAW.strip().splitlines():

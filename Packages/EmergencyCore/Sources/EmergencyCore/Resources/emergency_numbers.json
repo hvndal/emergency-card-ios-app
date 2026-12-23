@@ -74,7 +74,7 @@
    "ambulance": "124",
    "police": "122",
    "fire": "123",
-   "general": "112"
+   "general": null
   },
   {
    "code": "BD",
@@ -191,10 +191,10 @@
   {
    "code": "CM",
    "name": "Cameroon",
-   "ambulance": "112",
-   "police": "112",
-   "fire": "112",
-   "general": "112"
+   "ambulance": "119",
+   "police": "117",
+   "fire": "118",
+   "general": null
   },
   {
    "code": "CN",
@@ -313,7 +313,7 @@
    "name": "Fiji",
    "ambulance": "911",
    "police": "911",
-   "fire": "911",
+   "fire": "910",
    "general": "911"
   },
   {
@@ -391,7 +391,7 @@
   {
    "code": "ID",
    "name": "Indonesia",
-   "ambulance": "118",
+   "ambulance": "119",
    "police": "110",
    "fire": "113",
    "general": "112"
@@ -415,7 +415,7 @@
   {
    "code": "IN",
    "name": "India",
-   "ambulance": "102",
+   "ambulance": "112",
    "police": "100",
    "fire": "101",
    "general": "112"
@@ -519,9 +519,9 @@
   {
    "code": "LA",
    "name": "Laos",
-   "ambulance": "195",
-   "police": "191",
-   "fire": "190",
+   "ambulance": "1195",
+   "police": "1191",
+   "fire": "1190",
    "general": null
   },
   {
@@ -543,9 +543,9 @@
   {
    "code": "LT",
    "name": "Lithuania",
-   "ambulance": "103",
-   "police": "102",
-   "fire": "101",
+   "ambulance": "112",
+   "police": "112",
+   "fire": "112",
    "general": "112"
   },
   {
@@ -567,17 +567,17 @@
   {
    "code": "MA",
    "name": "Morocco",
-   "ambulance": "15",
-   "police": "19",
-   "fire": "15",
+   "ambulance": "150",
+   "police": "190",
+   "fire": "150",
    "general": null
   },
   {
    "code": "MD",
    "name": "Moldova",
-   "ambulance": "903",
-   "police": "902",
-   "fire": "901",
+   "ambulance": "112",
+   "police": "112",
+   "fire": "112",
    "general": "112"
   },
   {
@@ -626,7 +626,7 @@
    "ambulance": "102",
    "police": "119",
    "fire": "118",
-   "general": null
+   "general": "911"
   },
   {
    "code": "MX",
@@ -641,7 +641,7 @@
    "name": "Malaysia",
    "ambulance": "999",
    "police": "999",
-   "fire": "994",
+   "fire": "999",
    "general": "112"
   },
   {
@@ -751,9 +751,9 @@
   {
    "code": "PY",
    "name": "Paraguay",
-   "ambulance": "911",
+   "ambulance": "141",
    "police": "911",
-   "fire": "911",
+   "fire": "132",
    "general": "911"
   },
   {
@@ -791,9 +791,9 @@
   {
    "code": "RW",
    "name": "Rwanda",
-   "ambulance": "112",
+   "ambulance": "912",
    "police": "112",
-   "fire": "112",
+   "fire": "111",
    "general": "112"
   },
   {
@@ -839,7 +839,7 @@
   {
    "code": "SN",
    "name": "Senegal",
-   "ambulance": "15",
+   "ambulance": "1515",
    "police": "17",
    "fire": "18",
    "general": null
@@ -879,9 +879,9 @@
   {
    "code": "TT",
    "name": "Trinidad and Tobago",
-   "ambulance": "999",
+   "ambulance": "811",
    "police": "999",
-   "fire": "999",
+   "fire": "990",
    "general": null
   },
   {
@@ -895,9 +895,9 @@
   {
    "code": "TZ",
    "name": "Tanzania",
-   "ambulance": "112",
+   "ambulance": "115",
    "police": "112",
-   "fire": "112",
+   "fire": "114",
    "general": "112"
   },
   {
@@ -938,15 +938,15 @@
    "ambulance": "103",
    "police": "102",
    "fire": "101",
-   "general": null
+   "general": "112"
   },
   {
    "code": "VE",
    "name": "Venezuela",
-   "ambulance": "171",
-   "police": "171",
-   "fire": "171",
-   "general": "171"
+   "ambulance": "911",
+   "police": "911",
+   "fire": "911",
+   "general": "911"
   },
   {
    "code": "VN",
