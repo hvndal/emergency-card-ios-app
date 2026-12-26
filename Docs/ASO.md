@@ -8,6 +8,7 @@
 | `Design/store/copy/<locale>.json` | The six screenshot captions per language |
 | `Design/store/screenshots*/<locale>/` | The screenshot panorama, 6.9" (1320x2868) and 6.3" (1206x2622) |
 | `Design/store/sheets/`, `search/` | Contact sheets and a preview of the search result |
+| `Design/store/preview/` | The app preview video (the English set here was captured from the app) |
 | `Tools/aso/competitors.md` | What competes in each storefront (snapshot 22 December 2026) |
 
 Check any change before uploading:
