@@ -40,8 +40,9 @@ contact in `Docs/privacy-policy.md`.
 The emergency numbers and medicine names are unreviewed drafts, and the app says so. Before release:
 
 - [ ] Every country's numbers checked against a national source (`Docs/data-review/`), then update
-      `Tools/build_numbers.py`.
-- [ ] The brand list (`Tools/build_inn.py`) checked by a pharmacist.
+      `Tools/build_numbers.py`. The sheet to fill in is `Docs/review-pack/emergency-numbers-review.xlsx`.
+- [ ] The brand list (`Tools/build_inn.py`) checked by a pharmacist, using
+      `Docs/review-pack/medicines-pharmacist-review.xlsx`.
 - [ ] If possible, a translator for the allergy and condition terms. Until a language is signed off, cards in it
       show the English term in brackets.
 

@@ -3,6 +3,11 @@
 An automated check against web sources, not a sign-off. Before release, a person still has to confirm the
 numbers against national sources (`emergency-numbers.csv`) and a pharmacist the medicine names.
 
+**To get this done:** send [`../review-pack/medicines-pharmacist-review.xlsx`](../review-pack) to a
+pharmacist and `emergency-numbers-review.xlsx` to whoever checks the numbers. Each file starts with its own
+instructions. Keep the filled copies out of this public repository (they carry names), then apply the changes to
+`Tools/build_inn.py` and `Tools/build_numbers.py`. Rebuild the files with `python3 Tools/make_review_pack.py`.
+
 The `changed_23_dec_2026` column marks the corrections made in this check.
 
 ## Not settled for emergency numbers

@@ -178,6 +178,35 @@ import Foundation
         #expect(index.resolve(entry, for: typed).inn == nil, "\(typed)")
     }
 
+    /// Shown to the reviewing pharmacist: Tools/make_review_pack.py reads this list, so it can't drift.
+    @Test(arguments: [
+        // review-pack examples: (typed or on the box, other text on the box, generic name added)
+        ("Tylenol 500 mg", "", "Paracetamol (Acetaminophen)"),
+        ("Tylenol 3", "", ""),
+        ("Tylenol PM", "", ""),
+        ("Tylenol with Codeine #3", "", "Paracetamol + Codeine"),
+        ("Tylenol 300/30", "", ""),
+        ("Panadol Extra", "", ""),
+        ("Nurofen Plus", "", ""),
+        ("Micardis H", "", ""),
+        ("Augmentin 875/125 mg", "", "Amoxicillin + Clavulanic acid"),
+        ("Humulin R U-100", "", "Insulin human (Human insulin)"),
+        ("Lipitor 20 mg 30 film-coated tablets", "", "Atorvastatin"),
+        ("Concor 2.5", "", "Bisoprolol"),
+        ("Benadryl", "", ""),
+        ("Flomax 0.4 mg", "", ""),
+        ("Dulcolax softgels", "", ""),
+        ("Advil", "with Acetaminophen", ""),
+        ("Mucinex", "DM", ""),
+        ("Panadol", "Take 1 tablet at night", "Paracetamol (Acetaminophen)"),
+        // end of review-pack examples
+    ])
+    func reviewPackExamples(text: String, box: String, generic: String) throws {
+        let entry = try #require(index.lookup(text) ?? index.suggestions(for: text).first)
+        let pick = box.isEmpty ? index.resolve(entry, for: text) : index.resolve(entry, for: text, alsoSeen: [box])
+        #expect((pick.inn ?? "") == generic, "\(text)")
+    }
+
     @Test func aHalfTypedBrandIsCompleted() throws {
         let entry = try #require(index.lookup("Lomotil"))
         let pick = index.resolve(entry, for: "Lom")
