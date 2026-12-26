@@ -235,6 +235,8 @@ def numbers():
             rank = min(rank, 4)
         shown = [c.get(k) or "" for k in ("general", "ambulance", "police", "fire")]
         columns, order = research(code, c)
+        if code in official:        # every researched country stays at the top, open question or not
+            rank = 1
         rows.append((rank, order, c["name"], [rank, c["name"], code, *shown, columns[0], columns[1], columns[2],
                                               columns[3], question, columns[4], kind, link, changed,
                                               "", "", "", "", "", "", "", ""]))

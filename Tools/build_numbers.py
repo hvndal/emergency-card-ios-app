@@ -86,11 +86,11 @@ PK|Pakistan|115|15|16|-
 BD|Bangladesh|999|999|999|999
 LK|Sri Lanka|1990|119|110|-
 NP|Nepal|102|100|101|-
-MV|Maldives|102|119|118|911
+MV|Maldives|100|119|118|911
 TH|Thailand|1669|191|199|-
 VN|Vietnam|115|113|114|-
 KH|Cambodia|119|117|118|-
-LA|Laos|1195|1191|1190|-
+LA|Laos|-|1191|1190|-
 MY|Malaysia|999|999|999|112
 SG|Singapore|995|999|995|-
 ID|Indonesia|119|110|113|112
@@ -116,9 +116,9 @@ NZ|New Zealand|111|111|111|111
 FJ|Fiji|911|911|910|911
 ZA|South Africa|10177|10111|10177|112
 EG|Egypt|123|122|180|-
-MA|Morocco|150|190|150|-
+MA|Morocco|15|19|15|-
 TN|Tunisia|190|197|198|-
-KE|Kenya|999|999|999|112
+KE|Kenya|922|999|999|112
 NG|Nigeria|112|112|112|112
 GH|Ghana|193|191|192|112
 TZ|Tanzania|115|112|114|112
@@ -126,10 +126,10 @@ UG|Uganda|999|999|999|112
 RW|Rwanda|912|112|111|112
 SN|Senegal|1515|17|18|-
 BW|Botswana|997|999|998|-
-ZM|Zambia|991|999|993|112
+ZM|Zambia|992|991|993|112
 MU|Mauritius|114|999|115|112
 CM|Cameroon|119|117|118|-
-AO|Angola|112|113|115|112
+AO|Angola|111|111|111|111
 """
 
 rows, seen = [], set()

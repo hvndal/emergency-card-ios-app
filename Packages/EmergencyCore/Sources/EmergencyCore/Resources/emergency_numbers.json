@@ -31,10 +31,10 @@
   {
    "code": "AO",
    "name": "Angola",
-   "ambulance": "112",
-   "police": "113",
-   "fire": "115",
-   "general": "112"
+   "ambulance": "111",
+   "police": "111",
+   "fire": "111",
+   "general": "111"
   },
   {
    "code": "AR",
@@ -471,7 +471,7 @@
   {
    "code": "KE",
    "name": "Kenya",
-   "ambulance": "999",
+   "ambulance": "922",
    "police": "999",
    "fire": "999",
    "general": "112"
@@ -519,7 +519,7 @@
   {
    "code": "LA",
    "name": "Laos",
-   "ambulance": "1195",
+   "ambulance": null,
    "police": "1191",
    "fire": "1190",
    "general": null
@@ -567,9 +567,9 @@
   {
    "code": "MA",
    "name": "Morocco",
-   "ambulance": "150",
-   "police": "190",
-   "fire": "150",
+   "ambulance": "15",
+   "police": "19",
+   "fire": "15",
    "general": null
   },
   {
@@ -623,7 +623,7 @@
   {
    "code": "MV",
    "name": "Maldives",
-   "ambulance": "102",
+   "ambulance": "100",
    "police": "119",
    "fire": "118",
    "general": "911"
@@ -967,8 +967,8 @@
   {
    "code": "ZM",
    "name": "Zambia",
-   "ambulance": "991",
-   "police": "999",
+   "ambulance": "992",
+   "police": "991",
    "fire": "993",
    "general": "112"
   }

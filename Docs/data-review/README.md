@@ -13,16 +13,17 @@ The `changed_23_dec_2026` column marks the corrections made in this check.
 ## Official pages, 26 December 2026
 
 AI research found each priority-1 country's own page (`official-sources.json`; the numbers spreadsheet shows
-it beside the app's numbers). A person still has to open the links. **Decide these first; the app is unchanged:**
+it beside the app's numbers). A person still has to open the links. **Changed in the app on 26 December from
+these pages; check these first:**
 
-| Country | App shows | The country's page says |
+| Country | Before | Now |
 | --- | --- | --- |
-| Zambia | ambulance 991, police 999 | police 991, ambulance 992 (999 is disaster management) |
-| Morocco | ambulance 150, police 190, fire 150 | police 19, fire 15 (gendarmerie 177). The 23 December correction introduced the difference |
-| Kenya | ambulance 999 | ambulance 922, since August 2026 |
-| Laos | ambulance 1195 | 1195 reportedly stopped in 2024 (the project that ran it, not a Lao official source) |
-| Angola | 112, 113, 115 | 111 for everything |
-| Maldives | ambulance 102 | 100 national, 102 one hospital in Malé |
+| Zambia | ambulance 991, police 999 | ambulance 992, police 991 |
+| Morocco | ambulance 150, police 190, fire 150 | ambulance 15, police 19, fire 15 (undoes a wrong 23 December correction) |
+| Kenya | ambulance 999 | ambulance 922 |
+| Angola | 112 (ambulance), 113, 115 | 111 for everything; its call centres are only reported in five provinces |
+| Maldives | ambulance 102 | ambulance 100 |
+| Laos | ambulance 1195 | no ambulance number (1195 reportedly stopped in 2024) |
 
 ## Not settled for emergency numbers
 
@@ -46,15 +47,13 @@ it beside the app's numbers). A person still has to open the links. **Decide the
 - SA general (none in the table): 911 is the unified number only in Riyadh, Makkah, Madinah and Eastern Province per November 2026 reporting; UK advice lists 911, and 112 for phones without a Saudi SIM. Neither was confirmed as nationwide, so no change proposed. 997/999/998 stand (my.gov.sa was seen only through search excerpts; direct fetch returned 403).
 - TH general (none in the table): UK travel advice lists 191 as ambulance/fire/police and the Thai government portal labels it 'Emergency Report', but it is the police line. Human decision needed; 1669/191/199 confirmed.
 - VN general (none in the table): 112 was designated in September 2025 for incidents, disasters and requests for assistance, linked with 113/114/115. Not clearly an all-services replacement, so no change proposed.
-- MV ambulance (table has 102): UK advice (updated December 2026) says 102, but the Maldives NDMA site (https://ndma.gov.mv/en) lists 100 for the National Ambulance Service. No change proposed; verify with the Health Ministry.
 - LK fire (table has 110): the telecom regulator lists 110 as Emergency and Rescue Services, but UK advice says 111. No change proposed.
 - ID fire (table has 113): UK advice says 112; 113 was seen only on local government and media pages. No change proposed.
 - AM ambulance/police/fire: 112 took over police and rescue calls in February 2026 and 101/102 were to redirect; 103 remains for ambulance. UK advice still says 911. Sources are news agency reports, not a ministry page.
 - AZ: the Ministry of Emergency Situations page returned an error; values match UK advice (101/102/103).
-- KH, VN, LA: no official national page found for the specific service numbers.
+- KH, VN: no official national page found for the specific service numbers.
 - AE: values match, but the u.ae page was read only through search excerpts (direct fetch returned 404). UK advice, fetched directly, agrees.
 - IR, EG, KE, UG, TN, BH, KW: values match, confirmed mainly through foreign government travel advice and not a national primary page fetched directly.
-- MA: no Moroccan government page was found for police, ambulance or fire numbers.
 - SN: police 17 and fire 18 match French and UK advice. The ambulance number (1515 vs 15) and the scope of the new 112 need a primary Senegalese check.
 - CM: no telecom regulator or ministry numbering page was found. Sources conflict on fire and ambulance (UK advice differs from Canada and Cameroonian state media).
 - GH: the table matches the NCA plan (191, 192, 193, 112). An undated report that the three-digit service codes were replaced by 112 was not verified.

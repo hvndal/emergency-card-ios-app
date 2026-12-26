@@ -2,7 +2,7 @@ code,country,ambulance,police,fire,general,changed_23_dec_2026,source,government
 AE,United Arab Emirates,998,999,997,-,,https://u.ae/en/information-and-services/justice-safety-and-the-law/Safety/handling-emergencies,yes
 AL,Albania,127,129,128,112,,https://www.transport-community.org/wp-content/uploads/2026/06/112-and-e-call-roadmap_final.pdf,yes
 AM,Armenia,103,102,101,112,,https://armenpress.am/en/article/1237346,no
-AO,Angola,112,113,115,112,,,not checked
+AO,Angola,111,111,111,111,,,not checked
 AR,Argentina,107,101,100,-,,https://www.argentina.gob.ar/tema/emergencias,yes
 AT,Austria,144,133,122,112,,https://www.oesterreich.gv.at/de/themen/notfaelle_unfaelle_und_kriminalitaet/notrufnummern.html,yes
 AU,Australia,000,000,000,000,,https://www.infrastructure.gov.au/media-communications/phone/triple-zero/how-call-triple-zero-000,yes
@@ -57,26 +57,26 @@ IT,Italy,118,113,115,112,,https://www.gov.uk/foreign-travel-advice/italy/getting
 JM,Jamaica,110,119,110,-,,https://www.gov.uk/foreign-travel-advice/jamaica/getting-help,yes
 JO,Jordan,911,911,911,911,,https://psd.gov.jo/en-us/emergency-phone-numbers/,yes
 JP,Japan,119,110,119,-,,https://www.gov.uk/foreign-travel-advice/japan/getting-help,yes
-KE,Kenya,999,999,999,112,,https://www.gov.uk/foreign-travel-advice/kenya/getting-help,no
+KE,Kenya,922,999,999,112,,https://www.gov.uk/foreign-travel-advice/kenya/getting-help,no
 KG,Kyrgyzstan,103,102,101,112,,https://www.mchs.gov.kg/ru/news/112-omur-saktap-kala-turgan-nomer/,yes
 KH,Cambodia,119,117,118,-,,https://www.gov.uk/foreign-travel-advice/cambodia/getting-help,no
 KR,South Korea,119,112,119,-,,https://www.gov.uk/foreign-travel-advice/south-korea/getting-help,yes
 KW,Kuwait,112,112,112,112,,https://www.gov.uk/foreign-travel-advice/kuwait/getting-help,no
 KZ,Kazakhstan,103,102,101,112,,https://egov.kz/cms/en/articles/emergency_number_112,yes
-LA,Laos,1195,1191,1190,-,ambulance fire police,https://travel.gc.ca/destinations/laos,no
+LA,Laos,-,1191,1190,-,ambulance fire police,https://travel.gc.ca/destinations/laos,no
 LI,Liechtenstein,144,117,118,112,,https://www.landespolizei.li/en/addresses/rescue-and-aid-organizations,yes
 LK,Sri Lanka,1990,119,110,-,,https://www.trc.gov.lk/pages_t.php?id=122,yes
 LT,Lithuania,112,112,112,112,ambulance fire police,https://www.kaunas.lt/seniunijos/del-senuju-pagalbos-tarnybu-telefono-numeriu-isjungimo-4/,yes
 LU,Luxembourg,112,113,112,112,,https://police.public.lu/fr/prevention/securite-routiere/comportement-accident.html,yes
 LV,Latvia,113,110,112,112,,https://www.vp.gov.lv/lv/viegli-lasit,yes
-MA,Morocco,150,190,150,-,ambulance fire police,https://travel.gc.ca/assistance/embassies-consulates/morocco,no
+MA,Morocco,15,19,15,-,ambulance fire police,https://travel.gc.ca/assistance/embassies-consulates/morocco,no
 MD,Moldova,112,112,112,112,ambulance fire police,https://www.moldpres.md/eng/society/only-112-phone-number-to-be-called-in-emergency-situations-in-moldova-as-of-1-july-,yes
 ME,Montenegro,124,122,123,112,,https://www.transport-community.org/wp-content/uploads/2026/06/112-and-e-call-roadmap_final.pdf,yes
 MK,North Macedonia,194,192,193,112,,https://www.transport-community.org/wp-content/uploads/2026/06/112-and-e-call-roadmap_final.pdf,yes
 MO,Macao,999,999,999,999,,https://www.gov.uk/foreign-travel-advice/macao/getting-help,yes
 MT,Malta,112,112,112,112,,https://pulizija.gov.mt/en/emergency-services-112/,yes
 MU,Mauritius,114,999,115,112,,,not checked
-MV,Maldives,102,119,118,911,general,https://www.police.gov.mv/,yes
+MV,Maldives,100,119,118,911,general,https://www.police.gov.mv/,yes
 MX,Mexico,911,911,911,911,,https://www.gob.mx/911,yes
 MY,Malaysia,999,999,999,112,fire,https://www.malaysia.gov.my/en/topics/mers-999-emergency-line,yes
 NG,Nigeria,112,112,112,112,,https://ncc.gov.ng/node/3132,yes
@@ -119,4 +119,4 @@ UZ,Uzbekistan,103,102,101,112,general,https://lex.uz/docs/-6945899,yes
 VE,Venezuela,911,911,911,911,ambulance fire general police,https://www.gov.uk/foreign-travel-advice/venezuela/getting-help,yes
 VN,Vietnam,115,113,114,-,,https://www.gov.uk/foreign-travel-advice/vietnam/getting-help,no
 ZA,South Africa,10177,10111,10177,112,,https://www.westerncape.gov.za/local-government/know-who-you-can-call-emergency,yes
-ZM,Zambia,991,999,993,112,,,not checked
+ZM,Zambia,992,991,993,112,,,not checked
