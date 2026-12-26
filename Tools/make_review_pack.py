@@ -167,6 +167,23 @@ NOT_THE_AUTHORITY = {"armenpress.am", "aps.sn", "www.moldpres.md", "www.crtv.cm"
                      "www.westerncape.gov.za"}
 
 
+def compare(app, page):
+    """How the numbers on the official page sit against the app's, in words."""
+    differs, extra, silent = [], [], []
+    for key in ("general", "ambulance", "police", "fire"):
+        ours, theirs = app.get(key), page.get(key)
+        found = {re.sub(r"\D", "", n) for n in re.findall(r"\d[\d-]*", theirs or "")}
+        if ours and theirs and ours not in found:
+            differs.append(f"{key}: app {ours}, page {theirs}")
+        elif theirs and not ours:
+            extra.append(f"{key} {theirs}")
+        elif ours and not theirs:
+            silent.append(f"{key} {ours}")
+    parts = [f"{label}: {'; '.join(items)}" for label, items in
+             [("DIFFERS", differs), ("On the page, not in the app", extra), ("Page doesn't say", silent)] if items]
+    return "\n".join(parts) or "Same numbers", bool(differs)
+
+
 def numbers():
     data = json.loads((RESOURCES / "emergency_numbers.json").read_text(encoding="utf-8"))
     with open(ROOT / "Docs/data-review/emergency-numbers.csv", newline="", encoding="utf-8") as f:
@@ -178,6 +195,22 @@ def numbers():
         if lead:
             for code in re.findall(r"[A-Z]{2}", lead.group(1)):
                 questions.setdefault(code, []).append(line[2:])
+
+    official = json.loads((ROOT / "Docs/data-review/official-sources.json").read_text(encoding="utf-8"))
+    official = {o["code"]: o for o in official["countries"]}
+
+    def research(code, app):
+        """Columns from the official page, and where the row sorts: warnings, then differences, then the rest."""
+        o = official.get(code)
+        if not o:
+            return ["", "", "", "", ""], 3
+        verdict, differs = compare(app, o)
+        if o.get("warning"):
+            verdict = f"LOOK FIRST: {o['warning']}\n{verdict}"
+        kind = "" if o["kind"] == "authority" else " (not the authority itself)"
+        says = ", ".join(f"{k} {o[k]}" for k in ("general", "ambulance", "police", "fire") if o.get(k))
+        return ([verdict, says + kind, o["url"], o["quote"], f"{o['recheck']}\n{o['note']}"],
+                0 if o.get("warning") else 1 if differs else 2)
 
     rows = []
     for c in data["countries"]:
@@ -201,14 +234,17 @@ def numbers():
         if changed:
             rank = min(rank, 4)
         shown = [c.get(k) or "" for k in ("general", "ambulance", "police", "fire")]
-        rows.append((rank, c["name"], [rank, c["name"], code, *shown, kind, link, changed, question,
-                                       "", "", "", "", "", "", "", ""]))
+        columns, order = research(code, c)
+        rows.append((rank, order, c["name"], [rank, c["name"], code, *shown, columns[0], columns[1], columns[2],
+                                              columns[3], question, columns[4], kind, link, changed,
+                                              "", "", "", "", "", "", "", ""]))
     for name, code in (("Algeria", "DZ"), ("Iraq", "IQ"), ("Lebanon", "LB")):
         if not any(c["code"] == code for c in data["countries"]):
-            rows.append((1, name, [1, name, code, "", "", "", "", "not in the app", "", "",
-                                   "No numbers in the app yet: add them if you can source them.",
-                                   "", "", "", "", "", "", "", ""]))
-    rows = [r for _, _, r in sorted(rows, key=lambda x: (x[0], x[1]))]
+            columns, order = research(code, {})
+            rows.append((1, order, name, [1, name, code, "", "", "", "", columns[0], columns[1], columns[2],
+                                          columns[3], "No numbers in the app yet: add them if you can source them.",
+                                          columns[4], "not in the app", "", "", "", "", "", "", "", "", "", ""]))
+    rows = [r for *_, r in sorted(rows, key=lambda x: x[:3])]
 
     wb = Workbook()
     instructions(wb.active, "Emergency Card: emergency numbers check", [
@@ -226,22 +262,31 @@ def numbers():
             "government's travel advice. 3: not the national authority. 4: changed on 23 December 2026.",
             "5: an official page was found, still to be confirmed.",
         ]),
+        ("Help already filled in", [
+            "Priority 1 rows have each country's own page, found by AI research on 26 December 2026, with a quote",
+            "and a comparison with the app. Rows marked LOOK FIRST, then DIFFERS, are at the top. Open the link",
+            "and confirm it yourself: a page can be old, and the research can be wrong.",
+        ]),
         ("What the data is", [
             f"{len(data['countries'])} countries, a draft that has had an automated web check but no sign-off.",
         ]),
     ], ["Name", "Date", "Overall comment"])
 
     ws = wb.create_sheet("Numbers")
-    table(ws, ["Priority", "Country", "Code", "General", "Ambulance", "Police", "Fire", "Source so far",
-               "Source link", "Changed 23 Dec", "Open question",
-               "Correct? (Yes / No / Unsure)", "Right general", "Right ambulance", "Right police", "Right fire",
-               "National source (link)", "Checked on", "Comment"],
-          [8, 24, 6, 9, 11, 9, 8, 20, 40, 14, 46, 15, 11, 12, 11, 10, 40, 12, 30], rows, ask_from=11,
-          choices={12: ["Yes", "No", "Unsure"]})
-    for row in ws.iter_rows(min_row=2, min_col=9, max_col=9):
-        if row[0].value:
-            row[0].hyperlink, row[0].style = row[0].value, "Hyperlink"
-            row[0].alignment = WRAP
+    table(ws, ["Priority", "Country", "Code", "General", "Ambulance", "Police", "Fire",
+               "Official page vs the app", "Official page says", "Official page", "Quote from that page",
+               "Open question from the earlier check", "Research notes", "Earlier source", "Earlier link",
+               "Changed 23 Dec", "Correct? (Yes / No / Unsure)", "Right general", "Right ambulance", "Right police",
+               "Right fire", "National source (link)", "Checked on", "Comment"],
+          [8, 22, 6, 9, 11, 9, 8, 46, 26, 34, 40, 40, 60, 18, 24, 12, 15, 11, 12, 11, 10, 34, 12, 30],
+          rows, ask_from=16, choices={17: ["Yes", "No", "Unsure"]})
+    for row in ws.iter_rows(min_row=2):
+        for cell in (row[9], row[14]):
+            if cell.value:
+                cell.hyperlink, cell.style = cell.value, "Hyperlink"
+                cell.alignment = WRAP
+        if str(row[7].value).startswith("LOOK FIRST"):
+            row[7].font = Font(bold=True, color="B3261E")
     wb.save(OUT / "emergency-numbers-review.xlsx")
     return len(rows), sum(1 for r in rows if r[0] == 1)
 

@@ -10,6 +10,20 @@ instructions. Keep the filled copies out of this public repository (they carry n
 
 The `changed_23_dec_2026` column marks the corrections made in this check.
 
+## Official pages, 26 December 2026
+
+AI research found each priority-1 country's own page (`official-sources.json`; the numbers spreadsheet shows
+it beside the app's numbers). A person still has to open the links. **Decide these first; the app is unchanged:**
+
+| Country | App shows | The country's page says |
+| --- | --- | --- |
+| Zambia | ambulance 991, police 999 | police 991, ambulance 992 (999 is disaster management) |
+| Morocco | ambulance 150, police 190, fire 150 | police 19, fire 15 (gendarmerie 177). The 23 December correction introduced the difference |
+| Kenya | ambulance 999 | ambulance 922, since August 2026 |
+| Laos | ambulance 1195 | 1195 reportedly stopped in 2024 (the project that ran it, not a Lao official source) |
+| Angola | 112, 113, 115 | 111 for everything |
+| Maldives | ambulance 102 | 100 national, 102 one hospital in Malé |
+
 ## Not settled for emergency numbers
 
 - AR general (none in the table): argentina.gob.ar lists 911 as 'Central de Emergencias Nacional' for ambulance or police, with fire on 100. Coverage in every province and all-services use are not confirmed, so no correction is proposed. Consider adding 911 after review.
