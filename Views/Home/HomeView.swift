@@ -185,6 +185,7 @@ struct HomeView: View {
                 } label: {
                     Label(speaker.isSpeaking ? LocalizedStringKey("Stop") : LocalizedStringKey("Read aloud"),
                           systemImage: speaker.isSpeaking ? "stop.fill" : "speaker.wave.2.fill")
+                        .contentTransition(.symbolEffect(.replace))
                         .frame(minHeight: 44)
                         .contentShape(Rectangle())
                 }

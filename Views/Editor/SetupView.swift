@@ -68,8 +68,7 @@ struct SetupView: View {
         .safeAreaInset(edge: .bottom) { nextButton(step) }
         .toolbar {
             ToolbarItem(placement: .principal) {
-                ProgressView(value: Double(step.rawValue + 1), total: Double(Step.allCases.count))
-                    .frame(width: 120)
+                StepProgress(step: step.rawValue + 1, count: Step.allCases.count)
             }
             if step != Step.allCases.last {
                 ToolbarItem(placement: .confirmationAction) {
@@ -290,7 +289,10 @@ struct SetupView: View {
                       action: @escaping @MainActor () -> Void) -> some View {
         Button(action: action) {
             HStack(spacing: 4) {
-                if isOn && showsCheck { Image(systemName: "checkmark").font(.system(size: 12, weight: .bold)) }
+                if isOn && showsCheck {
+                    Image(systemName: "checkmark").font(.system(size: 12, weight: .bold))
+                        .transition(.scale.combined(with: .opacity))
+                }
                 Text(verbatim: title).multilineTextAlignment(.center)
             }
             .font(DesignTokens.Typeface.ui(15, weight: .bold))
@@ -299,9 +301,24 @@ struct SetupView: View {
             .frame(maxWidth: .infinity, minHeight: 48)
             .background(isOn ? Color.brand : Color(.secondarySystemGroupedBackground),
                         in: RoundedRectangle(cornerRadius: DesignTokens.Radius.control, style: .continuous))
+            .animation(DesignTokens.Motion.reveal, value: isOn)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PressStyle())
         .accessibilityAddTraits(isOn ? .isSelected : [])
+    }
+}
+
+/// The bar slides on from where the screen before left it.
+private struct StepProgress: View {
+    let step: Int
+    let count: Int
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var shown: Int?
+
+    var body: some View {
+        ProgressView(value: Double(shown ?? max(step - 1, 0)), total: Double(count))
+            .frame(width: 120)
+            .onAppear { withAnimation(reduceMotion ? nil : DesignTokens.Motion.reveal) { shown = step } }
     }
 }
 

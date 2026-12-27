@@ -194,8 +194,11 @@ struct ProfileEditorView: View {
         Section(title) {
             ForEach(ids.wrappedValue, id: \.self) { id in Text(verbatim: termName(section, id)) }
                 .onDelete { ids.wrappedValue.remove(atOffsets: $0) }
+                // The card lists them in this order: touch, hold and drag the most dangerous to the top.
+                .onMove { ids.wrappedValue.move(fromOffsets: $0, toOffset: $1) }
             ForEach(custom.wrappedValue, id: \.self) { Text(verbatim: $0) }
                 .onDelete { custom.wrappedValue.remove(atOffsets: $0) }
+                .onMove { custom.wrappedValue.move(fromOffsets: $0, toOffset: $1) }
             Menu("Choose from the list") {
                 ForEach((Self.glossary?.ids(section) ?? []).filter { !ids.wrappedValue.contains($0) }
                     .sorted { termName(section, $0).localizedCompare(termName(section, $1)) == .orderedAscending },

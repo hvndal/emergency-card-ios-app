@@ -13,6 +13,8 @@ struct ExportView: View {
     @State private var status: [LocalizedStringResource] = []
     @State private var failed = false
     @State private var failures = 0
+    /// The rows that have saved, so their buttons show a tick.
+    @State private var done: Set<String> = []
     @State private var pdfURL: URL?
     @State private var nfc = NFCWriter()
 
@@ -37,7 +39,7 @@ struct ExportView: View {
                         makePDF()
                     }
                     if NFCWriter.isAvailable {
-                        row("ArtCard", "NFC tag or bracelet", "Anyone who taps the tag can read it", "Write tag") {
+                        row("ArtCard", "NFC tag or bracelet", "Anyone who taps the tag can read it", "Write tag", key: "tag") {
                             writeTag()
                         }
                     }
@@ -76,13 +78,22 @@ struct ExportView: View {
     }
 
     private func row(_ art: String, _ title: LocalizedStringKey, _ detail: LocalizedStringKey,
-                     _ action: LocalizedStringKey, run: @escaping () async -> Void) -> some View {
+                     _ action: LocalizedStringKey, key: String? = nil,
+                     run: @escaping () async -> Void) -> some View {
         HStack(spacing: DesignTokens.Space.x2) {
             Image(art).resizable().scaledToFit().frame(width: 64, height: 64).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
                 Text(title).font(DesignTokens.Typeface.ui(17, weight: .bold))
                 Text(detail).font(DesignTokens.Typeface.ui(13)).foregroundStyle(.secondary)
-                Button(action) { Task { await run() } }
+                Button { Task { let before = exports; await run(); if exports > before { done.insert(key ?? art) } } } label: {
+                    HStack(spacing: 6) {
+                        if done.contains(key ?? art) {
+                            Image(systemName: "checkmark").transition(.scale.combined(with: .opacity))
+                        }
+                        Text(action)
+                    }
+                    .animation(DesignTokens.Motion.reveal, value: done)
+                }
                     .font(DesignTokens.Typeface.ui(15, weight: .semibold))
                     .buttonStyle(.bordered)
             }

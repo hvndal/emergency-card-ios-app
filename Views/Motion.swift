@@ -43,6 +43,15 @@ struct Ring: ViewModifier {
     }
 }
 
+/// A small spring under the finger, for chips. A new press takes over mid-bounce.
+struct PressStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.93 : 1)
+            .animation(.spring(duration: 0.25, bounce: 0.45), value: configuration.isPressed)
+    }
+}
+
 /// Big friendly primary button that squashes when pressed.
 struct SquishButtonStyle: ButtonStyle {
     var fill = Color.brand
