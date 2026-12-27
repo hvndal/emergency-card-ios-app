@@ -58,7 +58,7 @@ jobs:
             python3 Tools/ci/collect_screenshots.py "build/raw/$lang-$look" "Design/store/captures/$lang"
           }
           for lang in $LANGUAGES; do
-            capture "$lang" light testCaptureStoreScreens testCaptureIntroduction
+            capture "$lang" light testCaptureStoreScreens testCaptureIntroduction testCaptureSetup
             capture "$lang" dark testCaptureDark
           done
           xcrun simctl ui "$UDID" appearance light

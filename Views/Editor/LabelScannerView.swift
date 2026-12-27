@@ -51,6 +51,7 @@ struct LabelScannerView: View {
                 }
             }
             .safeAreaInset(edge: .bottom) { result }
+            .sensoryFeedback(.success, trigger: match?.drug.id) { _, found in found != nil }
             .task { camera = await AVCaptureDevice.requestAccess(for: .video) }
             .navigationTitle("Scan a label")
             .navigationBarTitleDisplayMode(.inline)

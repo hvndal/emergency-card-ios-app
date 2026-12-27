@@ -17,7 +17,13 @@ final class ScreenshotTests: XCTestCase {
         let app = launch(onboardingSeen: true)
 
         XCTAssertTrue(app.buttons["edit"].waitForExistence(timeout: 20))
+        pause(1)
         capture(app, "home")
+        app.buttons["flip"].tap()
+        pause(1)
+        capture(app, "home-back")
+        app.buttons["flip"].tap()
+        pause(1)
 
         // The lock screen as a stranger sees it: black card.
         app.buttons["simulator"].tap()
@@ -59,6 +65,28 @@ final class ScreenshotTests: XCTestCase {
         capture(app, "intro")
     }
 
+    /// The first setup, screen by screen, starting with no card, so a layout problem shows in the captures.
+    @MainActor
+    func testCaptureSetup() throws {
+        let app = launch(onboardingSeen: true, extra: ["--demo-empty"])
+        XCTAssertTrue(app.buttons["make-card"].waitForExistence(timeout: 20))
+        app.buttons["make-card"].tap()
+        let names = ["who", "allergies", "blood", "contact", "medicines", "conditions", "place"]
+        for (step, name) in names.enumerated() {
+            let next = app.buttons["next-\(step)"]
+            XCTAssertTrue(next.waitForExistence(timeout: 10))
+            pause(1)
+            if name == "allergies" { app.buttons["term-penicillin"].tap() }
+            if name == "blood" { app.buttons["blood-O+"].tap() }
+            if name == "conditions" { app.buttons["term-asthma"].tap() }
+            capture(app, "setup-\(name)")
+            next.tap()
+        }
+        XCTAssertTrue(app.buttons["edit"].waitForExistence(timeout: 10))
+        pause(1)
+        capture(app, "setup-result")
+    }
+
     /// Run with the simulator set to dark appearance.
     @MainActor
     func testCaptureDark() throws {
@@ -78,29 +106,29 @@ final class ScreenshotTests: XCTestCase {
         let app = launch(onboardingSeen: true)
         XCTAssertTrue(app.buttons["edit"].waitForExistence(timeout: 20))
         FileManager.default.createFile(atPath: "\(signal)/ready", contents: nil)
-        pause(3)                                        // the recorder starts
+        pause(2)                                        // the recorder starts
+        app.buttons["flip"].tap()                       // the QR code on the back
+        pause(1.5)
+        app.buttons["flip"].tap()
+        pause(0.5)
         app.buttons["simulator"].tap()
-        pause(2)
+        pause(1)
         app.swipeUp()
         app.buttons["theme-midnightPine"].tap()
         app.swipeDown()
-        pause(1.5)
+        pause(0.5)
         app.buttons["fullscreen"].tap()
-        pause(3)
-        app.descendants(matching: .any)["fullscreen-view"].tap()
-        pause(1)
-        back(app)
-        pause(1)
-        app.buttons["edit"].tap()
         pause(2)
-        app.swipeUp()
-        pause(1.5)
-        app.buttons["done"].tap()
-        pause(1)
-        app.buttons["save"].tap()
-        pause(2.5)
+        app.descendants(matching: .any)["fullscreen-view"].tap()
+        pause(0.5)
         back(app)
+        pause(0.5)
+        app.buttons["edit"].tap()
         pause(1)
+        app.buttons["done"].tap()
+        pause(0.5)
+        app.buttons["save"].tap()
+        pause(2)
         FileManager.default.createFile(atPath: "\(signal)/done", contents: nil)
         pause(1)
     }
@@ -108,9 +136,9 @@ final class ScreenshotTests: XCTestCase {
     private func pause(_ seconds: Double) { Thread.sleep(forTimeInterval: seconds) }
 
     @MainActor
-    private func launch(onboardingSeen: Bool) -> XCUIApplication {
+    private func launch(onboardingSeen: Bool, extra: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["--demo-data"] + (onboardingSeen ? [] : ["--demo-intro"]) + ["-AppleLanguages", "(\(language))",
+        app.launchArguments = ["--demo-data"] + (onboardingSeen ? [] : ["--demo-intro"]) + extra + ["-AppleLanguages", "(\(language))",
                                "-AppleLocale", language.replacingOccurrences(of: "-", with: "_")]
         app.launch()
         return app

@@ -55,6 +55,7 @@ struct SquishButtonStyle: ButtonStyle {
             .background(fill, in: Capsule())
             .scaleEffect(configuration.isPressed ? 0.95 : 1)
             .animation(DesignTokens.Motion.reveal, value: configuration.isPressed)
+            .sensoryFeedback(.impact(weight: .light, intensity: 0.7), trigger: configuration.isPressed) { _, down in down }
     }
 }
 

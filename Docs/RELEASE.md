@@ -99,6 +99,9 @@ These cannot be checked in a simulator:
 
 - [ ] Write an NFC tag (NTAG216) and read it with another phone. The app uses the `TAG` entitlement;
       confirm reading and writing work.
+- [ ] Make a first card: go through every setup screen, with the keyboard up, in light and dark.
+- [ ] On the home card, tap to turn it over and scan the QR code off the screen; drag to tilt it.
+- [ ] Feel the haptics: buttons, turning the card, picking a chip, saving, a failed export.
 - [ ] Fill in the blood type from Apple Health.
 - [ ] Scan a medicine label with the camera.
 - [ ] Draft a note translation (Apple's Translate doesn't run in the simulator).

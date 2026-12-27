@@ -12,6 +12,7 @@ struct ExportView: View {
     @State private var exports = 0
     @State private var status: [LocalizedStringResource] = []
     @State private var failed = false
+    @State private var failures = 0
     @State private var pdfURL: URL?
     @State private var nfc = NFCWriter()
 
@@ -70,6 +71,7 @@ struct ExportView: View {
         }
         .navigationTitle("Save it")
         .sensoryFeedback(DesignTokens.Haptic.exportComplete.feedback, trigger: exports)
+        .sensoryFeedback(.error, trigger: failures)
         .promptsForReview(successfulExports: exports)
     }
 
@@ -151,6 +153,7 @@ struct ExportView: View {
 
     private func handle(_ error: any Error) {
         failed = true
+        failures += 1
         switch error {
         case ExportEngine.ExportError.languageNotReviewed:
             status = ["That language is waiting for a translator's review."]

@@ -38,12 +38,15 @@ struct HomeView: View {
     @AppStorage(LockScreenChoices.notifications) private var notifications = 2
     @AppStorage(LockScreenChoices.widgetRow) private var widgetRow = false
     @State private var editing: Profile?
+    @State private var settingUp: Profile?
     @State private var deleting: Profile?
     @State private var ring = 0
     @State private var speaker = CardSpeaker()
     @State private var speechMessage: LocalizedStringResource?
     /// True when the card shown can't hold its allergies, blood type and numbers.
     @State private var overflowing = false
+    @State private var flipped = false
+    @State private var saves = 0
 
     private static let glossary = try? GlossaryStore.bundled()
     private static let directory = try? EmergencyNumberDirectory.bundled()
@@ -76,6 +79,7 @@ struct HomeView: View {
         .id(CardRouter.shared.requests)
         // Outside `.id`, so an open editor isn't torn down with typed text in it: it saves and closes itself.
         .sheet(item: $editing, onDismiss: { saved() }) { ProfileEditorView(profile: $0) }
+        .sheet(item: $settingUp, onDismiss: { saved() }) { SetupView(profile: $0) }
         .confirmationDialog("Delete this card?", isPresented: Binding(get: { deleting != nil },
                                                                       set: { if !$0 { deleting = nil } })) {
             Button("Delete", role: .destructive) { delete() }
@@ -86,7 +90,11 @@ struct HomeView: View {
                 Text("Its details are removed from this iPhone. This can't be undone.")
             }
         }
-        .onChange(of: CardRouter.shared.requests) { deleting = nil }
+        .onChange(of: CardRouter.shared.requests) { deleting = nil; flipped = false }
+        .onChange(of: activeID) { flipped = false }
+        .sensoryFeedback(.selection, trigger: activeID)
+        .sensoryFeedback(.success, trigger: saves)
+        .sensoryFeedback(.impact(weight: .light), trigger: speaker.isSpeaking)
         .onChange(of: scenePhase) { _, phase in if phase != .active { speaker.stop() } }
         .task {
             WidgetSync.update(context)
@@ -105,6 +113,7 @@ struct HomeView: View {
                 .font(DesignTokens.Typeface.ui(16)).foregroundStyle(.secondary)
             Button("Make my card") { add(name: String(localized: "Me")) }
                 .buttonStyle(SquishButtonStyle())
+                .accessibilityIdentifier("make-card")
         }
         .multilineTextAlignment(.center)
         .padding(DesignTokens.Grid.margin)
@@ -199,25 +208,63 @@ struct HomeView: View {
         GeometryReader { geo in
             let size = LockScreenProfile.thisDevice
             let scale = min(geo.size.width / size.width, geo.size.height / size.height)
+            let card = CGSize(width: size.width * scale, height: size.height * scale)
             let plain = profile.theme == .oledObsidian || profile.theme == .paperWhite
-            LockScreenCanvasView(content: content, theme: profile.theme,
-                                 zone: SafeZone.make(profile: size, clock: clock,
-                                                     notifications: LockScreenChoices.effectiveNotifications(notifications),
-                                                     widgetRow: widgetRow),
-                                 face: profile.face) { plan in
-                    if overflowing != plan.overflows { overflowing = plan.overflows }
-                }
-                .paperGrain(plain ? 0 : 0.05)
-                .clipShape(RoundedRectangle(cornerRadius: 44, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 44, style: .continuous).strokeBorder(Color(.separator)))
-                .scaleEffect(scale)
-                .frame(width: geo.size.width, height: geo.size.height)
-                .shadow(color: .black.opacity(0.14), radius: 14, y: 8)
-                .animation(DesignTokens.Motion.themeSwap, value: profile.theme)
+            let corner = 44 * scale
+            let edge = RoundedRectangle(cornerRadius: corner, style: .continuous)
+            let zone = SafeZone.make(profile: size, clock: clock,
+                                     notifications: LockScreenChoices.effectiveNotifications(notifications),
+                                     widgetRow: widgetRow)
+            LivingCard(flipped: $flipped, leans: !typeSize.isAccessibilitySize, cornerRadius: corner) {
+                LockScreenCanvasView(content: content, theme: profile.theme, zone: zone, face: profile.face) { plan in
+                        if overflowing != plan.overflows { overflowing = plan.overflows }
+                    }
+                    .paperGrain(plain ? 0 : 0.05)
+                    // The clock and buttons as they will sit over it, so it reads as a lock screen.
+                    .overlay(alignment: .topLeading) {
+                        SystemUIOverlay(zone: zone, onLightBackground: profile.theme.isLight)
+                    }
+                    .scaleEffect(scale)
+                    .frame(width: card.width, height: card.height)
+                    .clipShape(edge)
+                    .overlay(edge.strokeBorder(Color(.separator)))
+                    .animation(DesignTokens.Motion.themeSwap, value: profile.theme)
+            } back: {
+                back(profile)
+                    .frame(width: card.width, height: card.height)
+                    .clipShape(edge)
+                    .overlay(edge.strokeBorder(Color(.separator)))
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Your card")
+            .accessibilityValue(Text(verbatim: content.accessibilitySummary))
+            .overlay(alignment: .bottom) { flipButton.padding(.bottom, DesignTokens.Space.x2) }
+            .frame(width: geo.size.width, height: geo.size.height)
         }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Your card")
-        .accessibilityValue(Text(verbatim: content.accessibilitySummary))
+    }
+
+    private var flipButton: some View {
+        Button { flipped.toggle() } label: {
+            Image(systemName: flipped ? "arrow.uturn.backward" : "qrcode")
+                .contentTransition(.symbolEffect(.replace))
+                .font(.system(size: 17, weight: .semibold))
+                .frame(width: 44, height: 44)
+                .background(.regularMaterial, in: Circle())
+        }
+        .accessibilityLabel(flipped ? LocalizedStringKey("Your card") : LocalizedStringKey("QR card"))
+        .accessibilityIdentifier("flip")
+    }
+
+    private func back(_ profile: Profile) -> some View {
+        // The second language only when a translator has approved it, as on the saved QR card.
+        var language = profile.homeLanguage
+        if let glossary = Self.glossary, let second = profile.destinationLanguage,
+           ReleaseGate.isShippable(language: second, glossary: glossary) {
+            language = second
+        }
+        return CardBack(payload: code(for: profile), theme: profile.theme,
+                        emergencyWord: Self.glossary?.ui("emergency", language: language)?.text ?? "Emergency",
+                        language: language)
     }
 
     private func stillRight(_ profile: Profile) -> some View {
@@ -271,7 +318,8 @@ struct HomeView: View {
                               theme: colorScheme == .dark ? .oledObsidian : .paperWhite)
         context.insert(profile)
         activeID = profile.id.uuidString
-        editing = profile
+        flipped = false
+        settingUp = profile
     }
 
     private func saved() {
@@ -282,6 +330,7 @@ struct HomeView: View {
         try? context.save()
         WidgetSync.update(context)
         reschedule(profile)
+        saves += 1
     }
 
     private func reschedule(_ profile: Profile) {

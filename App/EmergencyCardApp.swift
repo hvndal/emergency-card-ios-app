@@ -14,7 +14,8 @@ struct EmergencyCardApp: App {
             let container = try Persistence.makeContainer(inMemory: demo)
             #if DEBUG
             if demo {
-                DemoData.seed(container.mainContext)
+                // "--demo-empty" starts with no card, to capture the first setup.
+                if !ProcessInfo.processInfo.arguments.contains("--demo-empty") { DemoData.seed(container.mainContext) }
                 UserDefaults.standard.set(!ProcessInfo.processInfo.arguments.contains("--demo-intro"),
                                           forKey: "onboarding.seen")
             }
