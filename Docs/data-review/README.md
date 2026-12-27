@@ -24,12 +24,20 @@ these pages; check these first:**
 | Angola | 112 (ambulance), 113, 115 | 111 for everything; its call centres are only reported in five provinces |
 | Maldives | ambulance 102 | ambulance 100 |
 | Laos | ambulance 1195 | no ambulance number (1195 reportedly stopped in 2024) |
+| Argentina (27 December) | police 101 | police 911 |
+| Armenia (27 December) | police 102, fire 101 | police and fire 112 |
+| Algeria, Iraq, Lebanon (27 December) | not in the app | added from their own pages; see the notes in the spreadsheet |
+| Botswana (27 December) | no general number | general 112, mobile networks only |
+
+**Deliberately not changed**, because the page's number covers less than the app's: India (112 covers ambulance),
+Colombia (123), Uruguay (911 takes ambulance and fire calls), Uganda (fire stays 999) and Saudi Arabia (911 only in
+four regions). Pakistan's fire 16 is kept, though the telecom regulator reports failed test calls on one network.
 
 ## Not settled for emergency numbers
 
-- AR general (none in the table): argentina.gob.ar lists 911 as 'Central de Emergencias Nacional' for ambulance or police, with fire on 100. Coverage in every province and all-services use are not confirmed, so no correction is proposed. Consider adding 911 after review.
+Notes from the 23 December check. Where the table above differs, the table is newer.
+
 - AR ambulance 107: argentina.gob.ar describes 107 SAME as covering Buenos Aires City and localities in Buenos Aires Province. gov.uk lists 107 for the country. Nationwide coverage is not confirmed.
-- AR police 101: confirmed only by gov.uk (911 or 101), not by the national portal page.
 - CO fire 123: the regulator (CRC) confirms 123 as the national single emergency number. gov.uk lists 119 for fire, and 123 rollout in small municipalities is not confirmed.
 - UA, BY, RU ambulance/police/fire: checked against UK travel advice (RU page lists only 112). No national official page could be opened for 103/102/101 in BY or RU.
 - BY general 112: supported by non-official Belarusian sources (operating since 2013, answered by the emergencies ministry). The official page could not be loaded.
@@ -43,17 +51,15 @@ these pages; check these first:**
 - IN: police 100 and fire 101 left unchanged; they are being folded into 112. 112.gov.in and the Indian parliament pages could not be opened directly.
 - DO: the UK warns that 911 does not cover the whole country (tourist police +1 809 200 3500 outside Santo Domingo).
 - PE: 911 was only in a trial phase in parts of Lima, per news reports, so 106/105/116 stay and general remains empty.
-- Lebanon, Iraq and Algeria are not in the table yet, so the app has no numbers for them.
 - SA general (none in the table): 911 is the unified number only in Riyadh, Makkah, Madinah and Eastern Province per November 2026 reporting; UK advice lists 911, and 112 for phones without a Saudi SIM. Neither was confirmed as nationwide, so no change proposed. 997/999/998 stand (my.gov.sa was seen only through search excerpts; direct fetch returned 403).
 - TH general (none in the table): UK travel advice lists 191 as ambulance/fire/police and the Thai government portal labels it 'Emergency Report', but it is the police line. Human decision needed; 1669/191/199 confirmed.
 - VN general (none in the table): 112 was designated in September 2025 for incidents, disasters and requests for assistance, linked with 113/114/115. Not clearly an all-services replacement, so no change proposed.
 - LK fire (table has 110): the telecom regulator lists 110 as Emergency and Rescue Services, but UK advice says 111. No change proposed.
 - ID fire (table has 113): UK advice says 112; 113 was seen only on local government and media pages. No change proposed.
-- AM ambulance/police/fire: 112 took over police and rescue calls in February 2026 and 101/102 were to redirect; 103 remains for ambulance. UK advice still says 911. Sources are news agency reports, not a ministry page.
 - AZ: the Ministry of Emergency Situations page returned an error; values match UK advice (101/102/103).
 - KH, VN: no official national page found for the specific service numbers.
 - AE: values match, but the u.ae page was read only through search excerpts (direct fetch returned 404). UK advice, fetched directly, agrees.
-- IR, EG, KE, UG, TN, BH, KW: values match, confirmed mainly through foreign government travel advice and not a national primary page fetched directly.
+- IR, EG, UG, TN, BH, KW: values match, confirmed mainly through foreign government travel advice and not a national primary page fetched directly.
 - SN: police 17 and fire 18 match French and UK advice. The ambulance number (1515 vs 15) and the scope of the new 112 need a primary Senegalese check.
 - CM: no telecom regulator or ministry numbering page was found. Sources conflict on fire and ambulance (UK advice differs from Canada and Cameroonian state media).
 - GH: the table matches the NCA plan (191, 192, 193, 112). An undated report that the three-digit service codes were replaced by 112 was not verified.

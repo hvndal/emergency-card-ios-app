@@ -56,7 +56,7 @@ CA|Canada|911|911|911|911
 MX|Mexico|911|911|911|911
 PR|Puerto Rico|911|911|911|911
 BR|Brazil|192|190|193|-
-AR|Argentina|107|101|100|-
+AR|Argentina|107|911|100|911
 CL|Chile|131|133|132|-
 CO|Colombia|123|123|123|123
 PE|Peru|106|105|116|-
@@ -109,7 +109,7 @@ OM|Oman|9999|9999|9999|9999
 JO|Jordan|911|911|911|911
 IR|Iran|115|110|125|-
 GE|Georgia|112|112|112|112
-AM|Armenia|103|102|101|112
+AM|Armenia|103|112|112|112
 AZ|Azerbaijan|103|102|101|112
 AU|Australia|000|000|000|000
 NZ|New Zealand|111|111|111|111
@@ -125,11 +125,14 @@ TZ|Tanzania|115|112|114|112
 UG|Uganda|999|999|999|112
 RW|Rwanda|912|112|111|112
 SN|Senegal|1515|17|18|-
-BW|Botswana|997|999|998|-
+BW|Botswana|997|999|998|112
 ZM|Zambia|992|991|993|112
 MU|Mauritius|114|999|115|112
 CM|Cameroon|119|117|118|-
 AO|Angola|111|111|111|111
+DZ|Algeria|14|17|14|-
+IQ|Iraq|911|104|115|911
+LB|Lebanon|140|112|125|-
 """
 
 rows, seen = [], set()

@@ -24,8 +24,8 @@
    "code": "AM",
    "name": "Armenia",
    "ambulance": "103",
-   "police": "102",
-   "fire": "101",
+   "police": "112",
+   "fire": "112",
    "general": "112"
   },
   {
@@ -40,9 +40,9 @@
    "code": "AR",
    "name": "Argentina",
    "ambulance": "107",
-   "police": "101",
+   "police": "911",
    "fire": "100",
-   "general": null
+   "general": "911"
   },
   {
    "code": "AT",
@@ -146,7 +146,7 @@
    "ambulance": "997",
    "police": "999",
    "fire": "998",
-   "general": null
+   "general": "112"
   },
   {
    "code": "BY",
@@ -267,6 +267,14 @@
    "police": "911",
    "fire": "911",
    "general": "911"
+  },
+  {
+   "code": "DZ",
+   "name": "Algeria",
+   "ambulance": "14",
+   "police": "17",
+   "fire": "14",
+   "general": null
   },
   {
    "code": "EC",
@@ -421,6 +429,14 @@
    "general": "112"
   },
   {
+   "code": "IQ",
+   "name": "Iraq",
+   "ambulance": "911",
+   "police": "104",
+   "fire": "115",
+   "general": "911"
+  },
+  {
    "code": "IR",
    "name": "Iran",
    "ambulance": "115",
@@ -522,6 +538,14 @@
    "ambulance": null,
    "police": "1191",
    "fire": "1190",
+   "general": null
+  },
+  {
+   "code": "LB",
+   "name": "Lebanon",
+   "ambulance": "140",
+   "police": "112",
+   "fire": "125",
    "general": null
   },
   {

@@ -1,9 +1,9 @@
 code,country,ambulance,police,fire,general,changed_23_dec_2026,source,government_source
 AE,United Arab Emirates,998,999,997,-,,https://u.ae/en/information-and-services/justice-safety-and-the-law/Safety/handling-emergencies,yes
 AL,Albania,127,129,128,112,,https://www.transport-community.org/wp-content/uploads/2026/06/112-and-e-call-roadmap_final.pdf,yes
-AM,Armenia,103,102,101,112,,https://armenpress.am/en/article/1237346,no
+AM,Armenia,103,112,112,112,,https://armenpress.am/en/article/1237346,no
 AO,Angola,111,111,111,111,,,not checked
-AR,Argentina,107,101,100,-,,https://www.argentina.gob.ar/tema/emergencias,yes
+AR,Argentina,107,911,100,911,,https://www.argentina.gob.ar/tema/emergencias,yes
 AT,Austria,144,133,122,112,,https://www.oesterreich.gv.at/de/themen/notfaelle_unfaelle_und_kriminalitaet/notrufnummern.html,yes
 AU,Australia,000,000,000,000,,https://www.infrastructure.gov.au/media-communications/phone/triple-zero/how-call-triple-zero-000,yes
 AZ,Azerbaijan,103,102,101,112,,https://www.gov.uk/foreign-travel-advice/azerbaijan/getting-help,no
@@ -16,7 +16,7 @@ BN,Brunei,991,993,995,-,,https://moh.gov.bn/services/hospital-services/,yes
 BO,Bolivia,118,110,119,-,,https://www.gov.uk/foreign-travel-advice/bolivia/getting-help,yes
 BR,Brazil,192,190,193,-,,https://www.gov.uk/foreign-travel-advice/brazil/getting-help,no
 BS,Bahamas,919,919,919,911,,https://www.gov.uk/foreign-travel-advice/bahamas/getting-help,yes
-BW,Botswana,997,999,998,-,,,not checked
+BW,Botswana,997,999,998,112,,,not checked
 BY,Belarus,103,102,101,112,,https://www.gov.uk/foreign-travel-advice/belarus/getting-help,no
 BZ,Belize,911,911,911,911,,https://www.gov.uk/foreign-travel-advice/belize/getting-help,yes
 CA,Canada,911,911,911,911,,https://crtc.gc.ca/eng/phone/911/,yes
@@ -120,3 +120,6 @@ VE,Venezuela,911,911,911,911,ambulance fire general police,https://www.gov.uk/fo
 VN,Vietnam,115,113,114,-,,https://www.gov.uk/foreign-travel-advice/vietnam/getting-help,no
 ZA,South Africa,10177,10111,10177,112,,https://www.westerncape.gov.za/local-government/know-who-you-can-call-emergency,yes
 ZM,Zambia,992,991,993,112,,,not checked
+DZ,Algeria,14,17,14,-,,https://dgpc.dz/en/announcement-on-the-occasion-of-eid-al-adha,yes
+IQ,Iraq,911,104,115,911,,https://ur.gov.iq/index/show-eservice/51437/18/org,yes
+LB,Lebanon,140,112,125,-,,https://moph.gov.lb/en/Media/view/72069/explore-trusted-sources-for-information-on-health-emergencies,yes

@@ -26,7 +26,8 @@
    "publisher": "Ministry of Internal Affairs of the Republic of Armenia",
    "kind": "authority",
    "note": "CHANGED in 2026. 112 (live since 15 Feb 2026) joins POLICE and RESCUE SERVICE calls only, NOT ambulance, so general is null. The main quote names police and Rescue Service, not 'fire'. FIRE extra source (Rescue Service of the MIA, 27 Aug 2026, page read): https://rescue.mia.gov.am/en/articles/news/fire-myasnikyan-2708-1 quote: 'if you notice a fire or smoke, immediately call 112.' AMBULANCE source (Prime Minister's office, 7 Jan 2026, page read; written as 1-03): https://www.primeminister.am/en/press-release/item/2026/01/07/Nikol-Pashinyan-Emergency-Medical-Service/ quote: 'the system serves calls received not only in Yerevan, but also throughout the Republic of Armenia to the “1-03” number, ensuring their centralized coordination.' RE-CHECK EARLY 2027: https://www.primeminister.am/en/press-release/item/2026/01/26/Nikol-Pashinyan-Ministry-of-Internal-Affairs-Report says ambulance (1-03) calls are planned to join 112 in the second phase at the beginning of 2027. Legacy 101/102/911: the state news agency (https://armenpress.am/en/article/1237346, 11 Dec 2025, excerpt) reported they would keep working and redirect to 112 during a gradual transition, then be retired; no official page read says whether they still connect. Also: https://mia.gov.am/en/emergency-call-management ('by calling 112'). A Jan 2025 Rescue Service article saying 911/102/103 would be discontinued at launch is superseded by the 2026 phased plan.",
-   "recheck": "Loaded again: numbers are on the page."
+   "recheck": "Loaded again: numbers are on the page.",
+   "warning": "Changed 27 December: police and fire 112 (Interior Ministry, live since 15 February 2026; were 102 and 101). Ambulance stays 103; it is planned to join 112 in early 2027. Please confirm."
   },
   {
    "code": "AO",
@@ -53,7 +54,8 @@
    "publisher": "Government of Argentina national portal (Argentina.gob.ar)",
    "kind": "authority",
    "note": "COVERAGE CONFLICT. (1) Portal says 911 is for ambulance or police, and that 107 is available in Buenos Aires City and localities of Buenos Aires Province. It does not call 911 a fire number (fire = 100). (2) Health Ministry page https://www.argentina.gob.ar/salud/dinesa/recomendaciones/emergencias-via-publica (undated, opened) gives a different split for medical emergencies: 107 in CABA, Catamarca, Chaco, Chubut, Córdoba, Corrientes, Entre Ríos, Formosa, Jujuy, La Pampa, Misiones, La Rioja, Mendoza, Río Negro, Salta, San Juan, San Luis, Santa Cruz, Santa Fe, Santiago del Estero, Tierra del Fuego, Tucumán: 107; 'Provincia de Buenos Aires: 911'; 'Neuquén: 106' (106 is the nautical emergency number on the national portal). (3) Regulator ENACOM https://www.enacom.gob.ar/codigos-de-servicios-especiales_p1573 lists 100 Bomberos, 101 Policía, 107 Emergencia Médica (old resolutions, SC 46/97). (4) BA Province Security Ministry https://www.mseg.gba.gov.ar/areas/contacto/contacto.html (excerpt only): 911, '101 en las localidades que no disponen del 911'. 911 is not stated to work in every locality. Portal page metadata date 2017-03-17.",
-   "recheck": "Loaded again: numbers are on the page."
+   "recheck": "Loaded again: numbers are on the page.",
+   "warning": "Changed 27 December: police and general 911 (the national portal; police was 101). Ambulance stays 107, which the portal limits to the Buenos Aires area; 911 also takes ambulance calls. Please confirm."
   },
   {
    "code": "AZ",
@@ -105,7 +107,8 @@
    "publisher": "BOCRA (national telecom regulator), National Numbering Plan as communicated to ITU, dated 1.IX.2026",
    "kind": "authority",
    "note": "Quote is assembled from table cells (PDF table layout). 112 is listed for MOBILE operators only; landline behaviour not stated. Same document also lists 911 ('Used by Botswana Police'; elsewhere 'general emergency number') and 111 (floods / police). Older BOCRA plan v17 (Feb 2025) https://www.bocra.org.bw/sites/default/files/sites/default/files/documents/National_Numbering_Plan.pdf : 'All Emergencies 112', Fire 998, Ambulance 997, Police 999, but 911 = MedRescue International (private) — do not use 911 in the app. Police site https://www.police.gov.bw/news/contact-us shows 999. AMBULANCE COVERAGE LIMIT: https://www.gov.bw/public-health-services/emergency-medical-services-ambulance-services says 'Dial 997', service for people residing in Gaborone, Mochudi, Lobatse, Mahalapye, Palapye, Phikwe, Francistown, Maun and Kasane (curl failed TLS verification on gov.bw; read through a fetch tool).",
-   "recheck": "Loaded again: numbers are on the page."
+   "recheck": "Loaded again: numbers are on the page.",
+   "warning": "Added 27 December: general 112, listed for mobile networks only. Please confirm."
   },
   {
    "code": "BY",
@@ -196,7 +199,8 @@
    "publisher": "General Directorate of Civil Protection (Algeria)",
    "kind": "authority",
    "note": "POLICE from https://www.algeriepolice.dz/?Plateforme-e-declaration (DGSN, page opened): '17 : نجدة الشرطة (24/24 سا) / 1548 : الرقم الأخضر المجاني' (104 there = child protection). AMBULANCE left null: no opened official page labels a number 'ambulance'. Strong candidate for the owner to decide: Civil Protection 14 / 1021. The quote above covers 'any accident or fire'; DGPC daily report https://dgpc.dz/%D8%AD%D8%B5%D9%8A%D9%84%D8%A9-%D8%AA%D8%AF%D8%AE%D9%84-%D9%88%D8%AD%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9-%D9%85%D8%A7-%D8%A8-149 (10 Dec 2026) records 2309 medical evacuations after citizens' distress calls and, in a carbon-monoxide context, says to call 14 and 1021. No SAMU number was found on an official page (non-official sites disagree: 115 vs 16). No single all-services number found. National Gendarmerie (rural/roads): 1055 https://ppgn.mdn.dz/cgn_fr/index.php ; 1055/103 https://fs.mpt.gov.dz/fr/numero-vert-2 (that page gives police as 1548/104).",
-   "recheck": "Read again with a second tool: fire is there; police not re-checked."
+   "recheck": "Read again with a second tool: fire is there; police not re-checked.",
+   "warning": "Added 27 December: ambulance and fire 14, police 17. No page labels 14 'ambulance'; civil protection asks people to call it for any accident or fire. Please confirm."
   },
   {
    "code": "EG",
@@ -261,7 +265,8 @@
    "publisher": "Ur government services portal (Iraq), describing the Ministry of Interior 911 line",
    "kind": "authority",
    "note": "FEDERAL IRAQ ONLY. 104 (police) and 115 (fire) are folded into 911: calling them redirects to 911. Portal hot-line list https://ur.gov.iq/index/hot-line: 'رقم الطوارئ الموحد 911 24 ساعة'. AMBULANCE 911 from the state Iraqi News Agency, quoting the Health Ministry, 25 Sep 2025 https://ina.iq/ar/local/244196-1400-911.html : 'سيارات الإسعاف لا تتحرك إلا عبر منظومة 911' and the system unified civil defence, ambulance and police. The old ambulance code 122 is not in the portal's list of folded numbers. KURDISTAN REGION is different: KRG portal https://gov.krd/ar shows 'الدفاع المدني 115 | العنف الأسري 119 | الإسعاف 122 | الشرطة 104' (read through fetch tool; direct request 403). No official page found saying 911 works there, although one INA interview claims coverage of all governorates. A 2021 INA list https://ina.iq/ar/local/130082--.html gave civil defence as 122 (outdated/conflicting).",
-   "recheck": "Loaded again: numbers are on the page."
+   "recheck": "Loaded again: numbers are on the page.",
+   "warning": "Added 27 December: 911, police 104, fire 115 (federal Iraq; calls to 104 and 115 go to 911). Kurdistan lists police 104, ambulance 122, fire 115, and 911 is not confirmed there. Please confirm."
   },
   {
    "code": "IR",
@@ -341,7 +346,8 @@
    "publisher": "Ministry of Public Health, Lebanon",
    "kind": "authority",
    "note": "Article dated about 6 Dec 2023. Each service confirms its own number: Lebanese Red Cross https://www.redcross.org.lb/get-in-touch 'For Emergencies Call 140' (that page also gives 1760 as 'LRC hotline number' — not the emergency line); Civil Defense https://civildefense.gov.lb/contact 'In an emergency, call 125 — free, 24 hours a day, from any phone in Lebanon', and https://civildefense.gov.lb/when-to-call-125-a-quick-guide-to-emergency-calls says call it for fires (search excerpt); ISF https://isf.gov.lb/contact-us shows 112 (unlabelled, under Headquarters). SAFETY: 175 is often listed as Lebanon's fire number but it is the Beirut Fire Brigade (city only). On Fri 4 Dec 2026 the brigade announced 175 was OUT OF SERVICE and gave 01-445000 instead (news reports, not official pages: https://www.elnashra.com/news/show/1812110/ and https://libnanews.com/beyrouth-les-pompiers-indiquent-un-numero-de-secours-pendant-la-panne-du-175 ). No restoration notice found as of 26 Dec 2026. Recommend 125 for fire, not 175. No single all-services number stated.",
-   "recheck": "Loaded again: numbers are on the page."
+   "recheck": "Loaded again: numbers are on the page.",
+   "warning": "Added 27 December: ambulance 140 (Red Cross), police 112, fire 125 (Civil Defence). Please confirm."
   },
   {
    "code": "LK",
