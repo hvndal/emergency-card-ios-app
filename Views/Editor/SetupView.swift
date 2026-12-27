@@ -55,7 +55,7 @@ struct SetupView: View {
                       common: Self.commonAllergies)
             case .blood: blood
             case .contact: contact
-            case .medicines: Form { MedicinesSection(profile: profile, typed: $newMedicine) }
+            case .medicines: Form { MedicinesSection(profile: profile, typed: $newMedicine, titled: false) }
             case .conditions:
                 terms(.condition, ids: $profile.conditionIDs, custom: $profile.customConditions, typed: $newCondition,
                       common: Self.commonConditions)

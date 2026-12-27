@@ -9,6 +9,8 @@ struct MedicinesSection: View {
     @Bindable var profile: Profile
     /// Text still in the box; the screen keeps it with `keep` when it closes.
     @Binding var typed: String
+    /// Off on the setup screen, whose title already says it.
+    var titled = true
     @State private var scanning = false
 
     private static let drugs = try? INNIndex.bundled()
@@ -57,7 +59,7 @@ struct MedicinesSection: View {
                     }
             }
         } header: {
-            Text("Medicines")
+            if titled { Text("Medicines") }
         } footer: {
             Text("Generic names are a draft reference, not medical advice. Check yours with a pharmacist or doctor.")
         }

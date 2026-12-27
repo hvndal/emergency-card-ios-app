@@ -106,7 +106,7 @@ final class ScreenshotTests: XCTestCase {
         let app = launch(onboardingSeen: true)
         XCTAssertTrue(app.buttons["edit"].waitForExistence(timeout: 20))
         FileManager.default.createFile(atPath: "\(signal)/ready", contents: nil)
-        pause(2)                                        // the recorder starts
+        pause(5)                                        // the recorder takes a few seconds to start
         app.buttons["flip"].tap()                       // the QR code on the back
         pause(1.5)
         app.buttons["flip"].tap()
@@ -128,7 +128,7 @@ final class ScreenshotTests: XCTestCase {
         app.buttons["done"].tap()
         pause(0.5)
         app.buttons["save"].tap()
-        pause(2)
+        pause(3)
         FileManager.default.createFile(atPath: "\(signal)/done", contents: nil)
         pause(1)
     }
