@@ -29,6 +29,8 @@ CARDS FOR THE FAMILY
 Make one for each person: your kids, your partner or the parent you're a carer for. An optional reminder every six months helps you keep the details up to date.
 
 EASY TO FILL IN
+• Set up a card one question at a time: tap your allergies, conditions and blood group. Skip anything.
+• Turn the card over in the app to show a QR code that any camera can scan.
 • Fill in your blood group from Apple Health if you like. The app only reads your blood group.
 • Scan a medicine label with your camera: the app matches brand names it recognises to the generic name. Check it with your pharmacist.
 

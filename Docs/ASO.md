@@ -95,3 +95,29 @@ panels 1–3 explain the app on their own: what it is, what to fill in, why trav
 
 $0.99 with no in-app purchases is what the listing assumes. Apple's Small Business Program (15% commission)
 leaves about $0.84 a sale before tax. Families can share a paid app (Family Sharing) if you turn it on.
+
+## Audit with the app-store-aso method, 28 December 2026
+
+**Snapshot.** One job: show a stranger your allergies, blood type and who to call without unlocking. Paid once.
+Single-purpose, not live yet, so no ranks to protect. Category: Medical, with Travel second.
+
+**Changed.** Australian keywords no longer repeat the UK ones (both show in Australia). US keywords gained
+"diabetic". English descriptions mention the step-by-step setup and the card turning over. Added Russian and
+Vietnamese listings: native title and text, English hidden keywords, because the US store also reads them.
+Apple may push back on that; delete the two folders if it does.
+
+**Custom product pages:** skipped. One purpose and no traffic yet. **Events and purchases:** none.
+**Review request:** already asks after a successful save; add the App Store ID first.
+
+**Do this next (App Store Connect)**
+1. Apps > + > New App: paid, primary category Medical, secondary Travel.
+2. App Information: add each language, then paste name and subtitle.
+3. Version page: paste keywords, description and promotional text per language.
+4. Version page > Previews and Screenshots: upload `Design/store/screenshots/`.
+5. Pricing and Availability: choose the 0.99 USD price point.
+
+**Not checked.** No keyword has a popularity or difficulty score (`unscored`; no tool export). Terms were not
+searched in each storefront. No native speaker has read any listing, including the new Russian and
+Vietnamese. "Medical ID" is Apple's name for a Health feature and may be challenged. No trademark search.
+Type these into the App Store to see who ranks: emergency card, medical id, ICE, allergy card, lock screen
+medical id, Notfallpass, fiche médicale, ficha médica, 緊急カード, 急救卡.

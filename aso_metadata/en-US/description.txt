@@ -29,6 +29,10 @@ FOR THE WHOLE FAMILY
 Keep a card for each person. An optional reminder every six months prompts you to check that the details are still right.
 
 QUICKER TO FILL IN
+• Set up a card one question at a time: tap your allergies, conditions and blood type. Skip anything.
+• Turn the card over in the app to show a QR code that any camera can scan.
+• Set up a card one question at a time: tap your allergies, conditions and blood type. Skip anything.
+• Turn the card over in the app to show a QR code that any camera can scan.
 • Fill in your blood type from Apple Health. It's optional, and the app only reads your blood type.
 • Scan a medicine label with your camera: recognized brand names are matched to the generic name. Check it with your pharmacist.
 

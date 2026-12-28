@@ -1,1 +1,1 @@
-blood,type,ICE,SOS,contact,info,widget,medication,NFC,qr code,travel,wallpaper,wallet,bracelet,kids
+blood,type,ICE,SOS,contact,widget,medication,NFC,qr code,travel,wallpaper,wallet,bracelet,diabetic

@@ -1,0 +1,1 @@
+allergy,alert,first,aid,caregiver,senior,dementia,asthma,epilepsy,school,camping,hiking,anaphylaxis

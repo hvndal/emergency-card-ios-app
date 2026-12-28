@@ -1,1 +1,1 @@
-lock,screen,ICE,SOS,contact,widget,wallpaper,overseas,travel,anaphylaxis,carer,medicine,NFC,tag,kids
+lock,screen,SOS,ICE,anaphylaxis,asthma,diabetic,epilepsy,bushwalking,camping,school,overseas,nut,mum

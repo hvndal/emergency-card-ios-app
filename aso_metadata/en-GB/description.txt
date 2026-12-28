@@ -29,6 +29,8 @@ FOR YOUR FAMILY
 Keep a card for each person. An optional reminder every six months nudges you to check it's still right.
 
 LESS TYPING
+• Set up a card one question at a time: tap your allergies, conditions and blood group. Skip anything.
+• Turn the card over in the app to show a QR code that any camera can scan.
 • Fill in your blood group from Apple Health if you like. The app only reads your blood group.
 • Point your camera at a medicine label: if the app recognises the brand, it suggests the generic name. Check it with your pharmacist.
 

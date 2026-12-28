@@ -14,7 +14,10 @@ LOCALES = {
     "es-ES": "es", "es-MX": "es", "it": "it", "pt-BR": "pt-BR", "pt-PT": "pt-PT", "nl-NL": "nl", "pl": "pl",
     "tr": "tr", "ja": "ja", "ko": "ko", "zh-Hans": "zh-Hans", "zh-Hant": "zh-Hant", "da": "da", "no": "nb",
     "sv": "sv", "fi": "fi", "ar-SA": "ar", "he": "he", "hi": "hi",
+    # The US store also reads these. The app has no Russian or Vietnamese, and the descriptions say so.
+    "ru": "en", "vi": "en",
 }
+TEXT_ONLY = {"ru", "vi"}   # App Store Connect copies the English screenshots
 LIMITS = {"name": 30, "subtitle": 30, "keywords": 100, "promotional_text": 170, "description": 4000,
           "release_notes": 4000}
 PANELS = 6
@@ -117,7 +120,8 @@ def main():
     errors, warnings = [], []
     for locale in wanted:
         e, w = check_listing(locale)
-        errors += e + check_copy(locale)
+        if locale not in TEXT_ONLY:
+            errors += e + check_copy(locale)
         warnings += w
     english = {l: (META / l / "keywords.txt").read_text(encoding="utf-8").strip()
                for l in wanted if l.startswith("en-") and (META / l / "keywords.txt").exists()}
