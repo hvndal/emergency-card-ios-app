@@ -85,7 +85,7 @@ function panorama(lang, copy, images) {
     const x = slot(i), dark = i === N - 1, panel = copy.panels[i];
     parts.push(`<div style="position:absolute;left:${x}px;top:0;width:${W}px;height:${H}px;background:${dark ? '#000' : '#fff'}"></div>`);
     parts.push(`<div dir="${rtl ? 'rtl' : 'ltr'}" style="position:absolute;left:${x + 70}px;top:150px;width:${W - 140}px;height:440px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:5">
-<h1 class="fit" style="font-family:${f.display};font-weight:700;font-size:118px;line-height:1.08;color:${dark ? '#F5F5F7' : '#111113'};max-width:1160px;text-wrap:balance">${panel.headline}</h1>
+<h1 class="fit" style="font-family:${f.display};font-weight:700;font-size:118px;line-height:1.08;word-break:${/\u200B/.test(panel.headline) ? 'keep-all' : 'normal'};color:${dark ? '#F5F5F7' : '#111113'};max-width:1160px;text-wrap:balance">${panel.headline}</h1>
 <p style="font-family:${f.ui};font-weight:500;font-size:52px;line-height:1.3;margin-top:30px;color:${dark ? '#AEAEB2' : '#57575C'};max-width:1080px;text-wrap:balance">${panel.sub}</p></div>`);
     const devicex = x + (W - SCREEN_W - 2 * BEZEL) / 2;
     if (PANEL_SCREENS[i] === 'watch') {

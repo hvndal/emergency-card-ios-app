@@ -13,9 +13,15 @@ final class WatchModel: NSObject, WCSessionDelegate {
         snapshot = SnapshotStore.defaultFileURL().flatMap(SnapshotStore.read(from:))
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("--demo-data") {   // screenshots only
+            // In the Watch's language, as the iPhone would send it.
+            let glossary = try? GlossaryStore.bundled()
+            func terms(_ section: GlossaryStore.Section, _ ids: [String]) -> [String] {
+                glossary?.summary(section, ids: ids, typed: [], language: Locale.current.identifier(.bcp47),
+                                  aliasLanguages: []).full ?? ids
+            }
             snapshot = TriageSnapshot(
-                profileID: UUID(), title: "Alex", bloodType: "O+", allergies: ["Penicillin", "Peanuts"],
-                conditions: ["Type 1 diabetes"], medications: [], contactName: "Sam",
+                profileID: UUID(), title: "Alex", bloodType: "O+", allergies: terms(.allergy, ["penicillin", "peanuts"]),
+                conditions: terms(.condition, ["type1_diabetes"]), medications: [], contactName: "Sam",
                 contactPhone: "+44 7700 900123", destinationRegion: "JP", isOrganDonor: true,
                 hasDirective: false, updatedAt: .now)
             return
