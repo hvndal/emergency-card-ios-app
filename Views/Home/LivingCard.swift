@@ -39,9 +39,9 @@ struct LivingCard<Front: View, Back: View>: View {
         }
         .rotation3DEffect(.degrees(Double(lean.width)), axis: (x: 0, y: 1, z: 0), perspective: 0.6)
         .rotation3DEffect(.degrees(Double(-lean.height)), axis: (x: 1, y: 0, z: 0), perspective: 0.6)
-        .animation(.spring(duration: 0.35, bounce: 0.4), value: drag)
+        .animation(DesignTokens.Motion.themeSwap, value: drag)
         .shadow(color: .black.opacity(0.16), radius: 16, x: -lean.width, y: 9 - lean.height)
-        .scaleEffect(appeared || reduceMotion ? 1 : 0.94)
+        .scaleEffect(appeared || reduceMotion ? 1 : 0.96)
         .opacity(appeared || reduceMotion ? 1 : 0)
         .onAppear { withAnimation(DesignTokens.Motion.reveal) { appeared = true } }
         .contentShape(shape)
@@ -49,7 +49,6 @@ struct LivingCard<Front: View, Back: View>: View {
         .gesture(DragGesture(minimumDistance: 10).updating($drag) { value, state, _ in state = value.translation },
                  isEnabled: leans)
         .sensoryFeedback(.impact(flexibility: .soft), trigger: flipped)
-        .sensoryFeedback(.selection, trigger: drag != .zero) { _, held in held }
     }
 
     /// Each face turns edge-on before the other comes round; with Reduce Motion they cross-fade.

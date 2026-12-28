@@ -40,7 +40,6 @@ struct HomeView: View {
     @State private var editing: Profile?
     @State private var settingUp: Profile?
     @State private var deleting: Profile?
-    @State private var ring = 0
     @State private var speaker = CardSpeaker()
     @State private var speechMessage: LocalizedStringResource?
     /// True when the card shown can't hold its allergies, blood type and numbers.
@@ -92,9 +91,9 @@ struct HomeView: View {
         }
         .onChange(of: CardRouter.shared.requests) { deleting = nil; flipped = false }
         .onChange(of: activeID) { flipped = false }
-        .sensoryFeedback(.selection, trigger: activeID)
         .sensoryFeedback(.success, trigger: saves)
-        .sensoryFeedback(.impact(weight: .light), trigger: speaker.isSpeaking)
+        // Before something that can't be undone.
+        .sensoryFeedback(.warning, trigger: deleting?.id) { _, asking in asking != nil }
         .onChange(of: scenePhase) { _, phase in if phase != .active { speaker.stop() } }
         .task {
             WidgetSync.update(context)
@@ -107,7 +106,7 @@ struct HomeView: View {
 
     private var empty: some View {
         VStack(spacing: DesignTokens.Space.x3) {
-            BoilingArt(name: "ArtCard").frame(maxHeight: 240).modifier(Ring(trigger: ring))
+            BoilingArt(name: "ArtCard").frame(maxHeight: 240)
             Text("No card yet").font(DesignTokens.Typeface.display(30))
             Text("Two minutes: allergies, blood type and who to call.")
                 .font(DesignTokens.Typeface.ui(16)).foregroundStyle(.secondary)
@@ -117,7 +116,6 @@ struct HomeView: View {
         }
         .multilineTextAlignment(.center)
         .padding(DesignTokens.Grid.margin)
-        .onAppear { ring += 1 }
     }
 
     private func people(_ current: Profile) -> some View {
@@ -285,7 +283,7 @@ struct HomeView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(DesignTokens.Space.x2)
         .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: DesignTokens.Radius.card))
-        .transition(.move(edge: .top).combined(with: .opacity))
+        .transition(.opacity)
     }
 
     /// Reads in the card's large language when its wording has been reviewed, otherwise in the owner's.

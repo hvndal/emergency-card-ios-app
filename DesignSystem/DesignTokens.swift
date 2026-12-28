@@ -141,11 +141,14 @@ enum DesignTokens {
         }
     }
 
-    /// Motion: short, springy, never decorative.
+    /// Motion is quiet: a safety app, opened rarely, where a misread could hurt. No bounce, short moves,
+    /// mostly fades. See Docs/MOTION.md.
     enum Motion {
-        static let themeSwap: Animation = .snappy(duration: 0.28)
-        static let languageSwap: Animation = .smooth(duration: 0.32)
-        static let reveal: Animation = .spring(duration: 0.4, bounce: 0.15)
+        static let quick: Animation = .smooth(duration: 0.14)     // press, chip, tick
+        static let themeSwap: Animation = .smooth(duration: 0.24)
+        static let languageSwap: Animation = .smooth(duration: 0.24)
+        static let reveal: Animation = .smooth(duration: 0.34)    // a card or screen arriving
+        static let press: CGFloat = 0.96
     }
 
     /// Tactility. Use with `.sensoryFeedback(event.feedback, trigger: value)`.

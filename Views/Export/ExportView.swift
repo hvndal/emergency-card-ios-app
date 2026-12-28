@@ -15,6 +15,8 @@ struct ExportView: View {
     @State private var failures = 0
     /// The rows that have saved, so their buttons show a tick.
     @State private var done: Set<String> = []
+    /// The row being made, so its button spins and nothing can be tapped twice.
+    @State private var busy: String?
     @State private var pdfURL: URL?
     @State private var nfc = NFCWriter()
 
@@ -46,7 +48,7 @@ struct ExportView: View {
                     if let pdfURL {
                         ShareLink(item: pdfURL) { Label("Share or print the PDF", systemImage: "square.and.arrow.up") }
                             .padding()
-                            .transition(.scale.combined(with: .opacity))
+                            .transition(.opacity)
                     }
                     if !status.isEmpty {
                         Label {
@@ -55,7 +57,6 @@ struct ExportView: View {
                             }
                         } icon: {
                             Image(systemName: failed ? "exclamationmark.triangle" : "checkmark.circle")
-                                .symbolEffect(.bounce, value: exports)
                         }
                         .font(DesignTokens.Typeface.ui(15, weight: .semibold))
                         .foregroundStyle(failed ? Color.red : Color.primary)
@@ -85,10 +86,22 @@ struct ExportView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(title).font(DesignTokens.Typeface.ui(17, weight: .bold))
                 Text(detail).font(DesignTokens.Typeface.ui(13)).foregroundStyle(.secondary)
-                Button { Task { let before = exports; await run(); if exports > before { done.insert(key ?? art) } } } label: {
+                Button {
+                    guard busy == nil else { return }
+                    busy = key ?? art
+                    Task {
+                        await Task.yield()      // lets the spinner show before the picture is drawn
+                        let before = exports
+                        await run()
+                        if exports > before { done.insert(key ?? art) }
+                        busy = nil
+                    }
+                } label: {
                     HStack(spacing: 6) {
-                        if done.contains(key ?? art) {
-                            Image(systemName: "checkmark").transition(.scale.combined(with: .opacity))
+                        if busy == (key ?? art) {
+                            ProgressView().controlSize(.small)
+                        } else if done.contains(key ?? art) {
+                            Image(systemName: "checkmark").transition(.opacity)
                         }
                         Text(action)
                     }
@@ -96,6 +109,7 @@ struct ExportView: View {
                 }
                     .font(DesignTokens.Typeface.ui(15, weight: .semibold))
                     .buttonStyle(.bordered)
+                    .disabled(busy != nil)
             }
             Spacer(minLength: 0)
         }

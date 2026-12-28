@@ -7,52 +7,61 @@ extension View {
     }
 }
 
-/// Illustration that gently "boils" like a flip-book. Still under Reduce Motion.
+/// Illustration that "boils" like a flip-book for two seconds as it arrives, then holds still: nothing
+/// keeps moving beside text someone is reading. Still from the start under Reduce Motion.
 struct BoilingArt: View {
     let name: String
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var settled = false
 
     var body: some View {
-        TimelineView(.periodic(from: .now, by: 0.16)) { context in
-            let frame = reduceMotion ? 0 : Int(context.date.timeIntervalSinceReferenceDate / 0.16) % 3
-            Image(name)
-                .resizable()
-                .scaledToFit()
-                .distortionEffect(ShaderLibrary.crayonBoil(.float(Float(frame)), .float(reduceMotion ? 0 : 2.2)),
-                                  maxSampleOffset: CGSize(width: 3, height: 3))
+        Group {
+            if settled || reduceMotion {
+                drawing(frame: 0, amount: 0)
+            } else {
+                TimelineView(.periodic(from: .now, by: 0.16)) { context in
+                    drawing(frame: Int(context.date.timeIntervalSinceReferenceDate / 0.16) % 3, amount: 2.2)
+                }
+            }
+        }
+        .task {
+            try? await Task.sleep(for: .seconds(2))
+            settled = true
         }
         .accessibilityHidden(true)
     }
+
+    private func drawing(frame: Int, amount: Float) -> some View {
+        Image(name)
+            .resizable()
+            .scaledToFit()
+            .distortionEffect(ShaderLibrary.crayonBoil(.float(Float(frame)), .float(amount)),
+                              maxSampleOffset: CGSize(width: 3, height: 3))
+    }
 }
 
-/// The icon's "ringing" wiggle, played when a screen appears.
-struct Ring: ViewModifier {
+/// Shrinks a little under the finger and returns, without bounce. Not under Reduce Motion, where the
+/// press dims instead.
+private struct PressResponse: ViewModifier {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    let trigger: Int
+    let pressed: Bool
 
     func body(content: Content) -> some View {
-        let still = reduceMotion      // read here: the animator's closure isn't on the main actor
-        return content.keyframeAnimator(initialValue: 0.0, trigger: trigger) { view, angle in
-            view.rotationEffect(.degrees(still ? 0 : angle))
-        } keyframes: { _ in
-            SpringKeyframe(-7, duration: 0.12)
-            SpringKeyframe(6, duration: 0.12)
-            SpringKeyframe(-4, duration: 0.12)
-            SpringKeyframe(0, duration: 0.3)
-        }
+        content
+            .scaleEffect(pressed && !reduceMotion ? DesignTokens.Motion.press : 1)
+            .opacity(pressed && reduceMotion ? 0.7 : 1)
+            .animation(DesignTokens.Motion.quick, value: pressed)
     }
 }
 
-/// A small spring under the finger, for chips. A new press takes over mid-bounce.
+/// Press feedback for chips.
 struct PressStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .scaleEffect(configuration.isPressed ? 0.93 : 1)
-            .animation(.spring(duration: 0.25, bounce: 0.45), value: configuration.isPressed)
+        configuration.label.modifier(PressResponse(pressed: configuration.isPressed))
     }
 }
 
-/// Big friendly primary button that squashes when pressed.
+/// Big friendly primary button.
 struct SquishButtonStyle: ButtonStyle {
     var fill = Color.brand
 
@@ -62,9 +71,7 @@ struct SquishButtonStyle: ButtonStyle {
             .foregroundStyle(.white)
             .frame(maxWidth: .infinity, minHeight: 52)
             .background(fill, in: Capsule())
-            .scaleEffect(configuration.isPressed ? 0.95 : 1)
-            .animation(DesignTokens.Motion.reveal, value: configuration.isPressed)
-            .sensoryFeedback(.impact(weight: .light, intensity: 0.7), trigger: configuration.isPressed) { _, down in down }
+            .modifier(PressResponse(pressed: configuration.isPressed))
     }
 }
 

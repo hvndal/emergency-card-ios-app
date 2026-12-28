@@ -35,7 +35,6 @@ struct SetupView: View {
         // Done is the only way out, so nothing typed is lost.
         .interactiveDismissDisabled()
         .sensoryFeedback(.selection, trigger: choices)
-        .sensoryFeedback(.impact(flexibility: .soft), trigger: path.count)
         // "Show my card" from Siri or the Control: save, close and show the card.
         .onChange(of: CardRouter.shared.requests) { finish() }
     }
@@ -291,7 +290,7 @@ struct SetupView: View {
             HStack(spacing: 4) {
                 if isOn && showsCheck {
                     Image(systemName: "checkmark").font(.system(size: 12, weight: .bold))
-                        .transition(.scale.combined(with: .opacity))
+                        .transition(.opacity)
                 }
                 Text(verbatim: title).multilineTextAlignment(.center)
             }
@@ -301,7 +300,7 @@ struct SetupView: View {
             .frame(maxWidth: .infinity, minHeight: 48)
             .background(isOn ? Color.brand : Color(.secondarySystemGroupedBackground),
                         in: RoundedRectangle(cornerRadius: DesignTokens.Radius.control, style: .continuous))
-            .animation(DesignTokens.Motion.reveal, value: isOn)
+            .animation(DesignTokens.Motion.quick, value: isOn)
         }
         .buttonStyle(PressStyle())
         .accessibilityAddTraits(isOn ? .isSelected : [])
