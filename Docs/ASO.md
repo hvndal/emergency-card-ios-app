@@ -89,12 +89,14 @@ panels 1–3 explain the app on their own: what it is, what to fill in, why trav
 - **Updates:** change keywords with each release based on what App Store Connect > Analytics shows people
   searched for. Keywords can only change with a new version; promotional text can change any time.
 - **Paid ads** (Apple Ads) on your own name and `Notfallkarte`-style terms are cheap in thin markets; watch
-  cost per install against $0.99.
+  cost per install against what a sale earns in that tier.
 
 ## Price
 
-$0.99 with no in-app purchases is what the listing assumes. Apple's Small Business Program (15% commission)
-leaves about $0.84 a sale before tax. Families can share a paid app (Family Sharing) if you turn it on.
+$3.99 once, with lower local tiers (about $2.49 and $0.99): see [PRICING.md](PRICING.md). Apple's Small
+Business Program (15% commission) leaves about $3.39 of a $3.99 sale before tax. In the US, one direct
+competitor seen on 22 December 2026 charged $0.99 and another $4.99, so watch the download rate. Families can
+share a paid app (Family Sharing) if you turn it on.
 
 ## Audit with the app-store-aso method, 28 December 2026
 
@@ -114,7 +116,7 @@ Apple may push back on that; delete the two folders if it does.
 2. App Information: add each language, then paste name and subtitle.
 3. Version page: paste keywords, description and promotional text per language.
 4. Version page > Previews and Screenshots: upload `Design/store/screenshots/`.
-5. Pricing and Availability: choose the 0.99 USD price point.
+5. Pricing and Availability: set the three price tiers in [PRICING.md](PRICING.md).
 
 **Not checked.** No keyword has a popularity or difficulty score (`unscored`; no tool export). Terms were not
 searched in each storefront. No native speaker has read any listing, including the new Russian and

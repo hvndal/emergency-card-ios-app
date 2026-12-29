@@ -20,8 +20,7 @@ Everything below can be done from Windows or any computer: GitHub's Macs build t
    all in that group. Under *Devices*, register your iPhone (and Apple Watch, to test on it): signing needs
    at least one. On Windows, the Apple Devices app shows the UDID when you click the serial number.
 6. **App record**: Apps > + > New App. Bundle ID `com.mander.emergencycard`. Note the numeric Apple ID.
-7. **Price**: Pricing and Availability > base country United States, **$0.99**. Apple sets the local
-   equivalent in the other 174 storefronts.
+7. **Price**: three tiers, $3.99 base. Follow [PRICING.md](PRICING.md).
 8. **Privacy**: App Privacy > *No, we do not collect data*. Publish `Docs/privacy-policy.md` at a public
    address and paste it as the Privacy Policy URL. You also need a **Support URL** with contact details.
 9. **Age rating**: answer the questionnaire. The app stores the user's own details and gives no diagnosis

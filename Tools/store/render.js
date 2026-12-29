@@ -125,7 +125,7 @@ body{width:440px;height:620px;padding-top:62px;font-family:${f.ui};background:#f
 <img src="${art('icon')}" style="width:64px;height:64px;border-radius:15px;border:0.5px solid #0001">
 <div style="flex:1;min-width:0"><div style="font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${name}</div>
 <div style="font-size:13px;color:#86868B;margin-top:2px">${subtitle}</div></div>
-<span style="background:#F2F2F4;color:#007AFF;font-weight:700;font-size:15px;padding:7px 16px;border-radius:18px;direction:ltr">$0.99</span></div>
+<span style="background:#F2F2F4;color:#007AFF;font-weight:700;font-size:15px;padding:7px 16px;border-radius:18px;direction:ltr">$3.99</span></div>
 <div style="display:flex;gap:8px;padding:0 16px">${files.slice(0, 3).map((file) => `<img src="${png(file)}" style="width:${Math.floor((408 - 16) / 3)}px;border-radius:14px;border:0.5px solid #0001">`).join('')}</div>
 <div style="margin:26px 16px;border-top:0.5px solid #E5E5EA;padding-top:14px;font-size:12px;color:#86868B;text-align:center">Preview of the search result (illustration, not an App Store screenshot)</div></body></html>`;
 }
