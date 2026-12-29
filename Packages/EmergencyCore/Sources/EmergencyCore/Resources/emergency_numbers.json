@@ -119,7 +119,7 @@
   {
    "code": "BO",
    "name": "Bolivia",
-   "ambulance": "118",
+   "ambulance": null,
    "police": "110",
    "fire": "119",
    "general": null
@@ -161,7 +161,7 @@
    "name": "Belize",
    "ambulance": "911",
    "police": "911",
-   "fire": "911",
+   "fire": "990",
    "general": "911"
   },
   {
@@ -319,7 +319,7 @@
   {
    "code": "FJ",
    "name": "Fiji",
-   "ambulance": "911",
+   "ambulance": "910",
    "police": "911",
    "fire": "910",
    "general": "911"
@@ -666,7 +666,7 @@
    "ambulance": "999",
    "police": "999",
    "fire": "999",
-   "general": "112"
+   "general": "999"
   },
   {
    "code": "NG",
@@ -802,7 +802,7 @@
    "ambulance": "194",
    "police": "192",
    "fire": "193",
-   "general": "112"
+   "general": null
   },
   {
    "code": "RU",
@@ -871,10 +871,10 @@
   {
    "code": "SV",
    "name": "El Salvador",
-   "ambulance": "911",
+   "ambulance": "132",
    "police": "911",
-   "fire": "911",
-   "general": "911"
+   "fire": "913",
+   "general": null
   },
   {
    "code": "TH",
@@ -922,7 +922,7 @@
    "ambulance": "115",
    "police": "112",
    "fire": "114",
-   "general": "112"
+   "general": null
   },
   {
    "code": "UA",

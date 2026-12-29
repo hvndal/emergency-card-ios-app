@@ -13,12 +13,12 @@ BE,Belgium,112,101,112,112,,https://112.be/en,yes
 BG,Bulgaria,150,166,160,112,,https://mvr.bg/upload/287884/%D0%97%D0%A2%D0%B5%D0%BB112_2025.pdf,yes
 BH,Bahrain,999,999,999,999,,https://www.gov.uk/foreign-travel-advice/bahrain/getting-help,no
 BN,Brunei,991,993,995,-,,https://moh.gov.bn/services/hospital-services/,yes
-BO,Bolivia,118,110,119,-,,https://www.gov.uk/foreign-travel-advice/bolivia/getting-help,yes
+BO,Bolivia,-,110,119,-,,https://www.gov.uk/foreign-travel-advice/bolivia/getting-help,yes
 BR,Brazil,192,190,193,-,,https://www.gov.uk/foreign-travel-advice/brazil/getting-help,no
 BS,Bahamas,919,919,919,911,,https://www.gov.uk/foreign-travel-advice/bahamas/getting-help,yes
 BW,Botswana,997,999,998,112,,,not checked
 BY,Belarus,103,102,101,112,,https://www.gov.uk/foreign-travel-advice/belarus/getting-help,no
-BZ,Belize,911,911,911,911,,https://www.gov.uk/foreign-travel-advice/belize/getting-help,yes
+BZ,Belize,911,911,990,911,,https://www.gov.uk/foreign-travel-advice/belize/getting-help,yes
 CA,Canada,911,911,911,911,,https://crtc.gc.ca/eng/phone/911/,yes
 CH,Switzerland,144,117,118,112,,https://www.ch.ch/de/alarmierung/,yes
 CL,Chile,131,133,132,-,,https://www.gov.uk/foreign-travel-advice/chile/getting-help,no
@@ -37,7 +37,7 @@ EE,Estonia,112,112,112,112,,https://www.112.ee/en,yes
 EG,Egypt,123,122,180,-,,https://www.gov.uk/foreign-travel-advice/egypt/getting-help,no
 ES,Spain,112,112,112,112,,http://administracion.gob.es/en/tu-espacio-europeo/derechos-obligaciones/ciudadanos/asistencia-sanitaria/numeros-urgencia,yes
 FI,Finland,112,112,112,112,,https://www.suomi.fi/services/112-emergency-number-in-finland-emergency-response-centre-agency-finland/01a571b5-3eb9-4b49-a27e-ec8427737c5b,yes
-FJ,Fiji,911,911,910,911,fire,https://taf.org.fj/national-emergency-numbers/,yes
+FJ,Fiji,910,911,910,911,fire,https://taf.org.fj/national-emergency-numbers/,yes
 FR,France,15,17,18,112,,https://www.service-public.gouv.fr/particuliers/vosdroits/F33954,yes
 GB,United Kingdom,999,999,999,112,,https://www.gov.uk/guidance/999-and-112-the-uks-national-emergency-numbers,yes
 GE,Georgia,112,112,112,112,,https://112.gov.ge/?page_id=1686&lang=en,yes
@@ -78,7 +78,7 @@ MT,Malta,112,112,112,112,,https://pulizija.gov.mt/en/emergency-services-112/,yes
 MU,Mauritius,114,999,115,112,,,not checked
 MV,Maldives,100,119,118,911,general,https://www.police.gov.mv/,yes
 MX,Mexico,911,911,911,911,,https://www.gob.mx/911,yes
-MY,Malaysia,999,999,999,112,fire,https://www.malaysia.gov.my/en/topics/mers-999-emergency-line,yes
+MY,Malaysia,999,999,999,999,fire,https://www.malaysia.gov.my/en/topics/mers-999-emergency-line,yes
 NG,Nigeria,112,112,112,112,,https://ncc.gov.ng/node/3132,yes
 NL,Netherlands,112,112,112,112,,https://www.government.nl/topics/emergency-number-112,yes
 NO,Norway,113,112,110,-,,https://www.helsedirektoratet.no/nyheter/problemer-med-nodnumrene-110-112-og-113,yes
@@ -95,7 +95,7 @@ PT,Portugal,112,112,112,112,,https://www.inem.pt/category/emergencias/?c=Ligue+1
 PY,Paraguay,141,911,132,911,ambulance fire,https://www.itu.int/itu-d/meetings/mobilewtdc25/?p=221,yes
 QA,Qatar,999,999,999,999,,https://london.embassy.qa/en/uk/emergency,yes
 RO,Romania,112,112,112,112,,https://www.sts.ro/ro/despre-112,yes
-RS,Serbia,194,192,193,112,,https://www.transport-community.org/wp-content/uploads/2026/06/112-and-e-call-roadmap_final.pdf,yes
+RS,Serbia,194,192,193,-,,https://www.transport-community.org/wp-content/uploads/2026/06/112-and-e-call-roadmap_final.pdf,yes
 RU,Russia,103,102,101,112,,https://www.gov.uk/foreign-travel-advice/russia/getting-help,no
 RW,Rwanda,912,112,111,112,ambulance fire,https://www.gov.rw/emergency,yes
 SA,Saudi Arabia,997,999,998,-,,https://my.gov.sa/en/emergency-contact,yes
@@ -104,13 +104,13 @@ SG,Singapore,995,999,995,-,,https://www.scdf.gov.sg/home/about-us/information-on
 SI,Slovenia,112,113,112,112,,https://www.gov.si/en/topics/emergency-call/,yes
 SK,Slovakia,155,158,150,112,,https://www.slovensko.sk/sk/zivotne-situacie/zivotna-situacia/_sluzby-poskytovane-prostrednic/,yes
 SN,Senegal,1515,17,18,-,ambulance,https://aps.sn/samu-la-vie-au-bout-du-15-15/,yes
-SV,El Salvador,911,911,911,911,,https://www.gov.uk/foreign-travel-advice/el-salvador/getting-help,yes
+SV,El Salvador,132,911,913,-,,https://www.gov.uk/foreign-travel-advice/el-salvador/getting-help,yes
 TH,Thailand,1669,191,199,-,,https://thailand.go.th/issue-focus-detail/003_003,yes
 TN,Tunisia,190,197,198,-,,https://www.diplomatie.gouv.fr/fr/information-par-pays/tunisie/conseils-aux-voyageurs-contacts-utiles,no
 TR,Turkey,112,112,112,112,,https://www.mfa.gov.tr/ilk-yardim-ve-acil-saclik-hizmetleri.en.mfa,yes
 TT,Trinidad and Tobago,811,999,990,-,ambulance fire,https://ttps.gov.tt/contact/,yes
 TW,Taiwan,119,110,119,-,,https://www.gov.uk/foreign-travel-advice/taiwan/getting-help,yes
-TZ,Tanzania,115,112,114,112,ambulance fire,https://www.itu.int/dms_pub/itu-t/opb/sp/T-SP-OB.831-2005-PDF-F.pdf,yes
+TZ,Tanzania,115,112,114,-,ambulance fire,https://www.itu.int/dms_pub/itu-t/opb/sp/T-SP-OB.831-2005-PDF-F.pdf,yes
 UA,Ukraine,103,102,101,112,,https://www.gov.uk/foreign-travel-advice/ukraine/getting-help,no
 UG,Uganda,999,999,999,112,,https://www.gov.uk/foreign-travel-advice/uganda/getting-help,no
 US,United States,911,911,911,911,,https://www.fcc.gov/node/25869,yes

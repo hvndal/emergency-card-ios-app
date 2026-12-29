@@ -33,6 +33,13 @@ these pages; check these first:**
 Colombia (123), Uruguay (911 takes ambulance and fire calls), Uganda (fire stays 999) and Saudi Arabia (911 only in
 four regions). Pakistan's fire 16 is kept, though the telecom regulator reports failed test calls on one network.
 
+## The other 77 countries, 29 December 2026
+
+Each was looked up on its own pages; 64 matched the app. **Changed:** Belize fire 990; El Salvador ambulance
+132, fire 913; Fiji ambulance 910; Malaysia general 999. **Removed:** Bolivia's ambulance number (none
+confirmed nationally) and the general 112 for Serbia, Tanzania and El Salvador's 911. **Kept although a page
+differs**, because it covers as much or more: Bangladesh fire 999, Spain 112, Macao 999, Panama 911.
+
 ## Not settled for emergency numbers
 
 Notes from the 23 December check. Where the table above differs, the table is newer.

@@ -265,7 +265,7 @@ def numbers():
             "5: an official page was found, still to be confirmed.",
         ]),
         ("Help already filled in", [
-            "Priority 1 rows have each country's own page, found by AI research on 26 December 2026, with a quote",
+            "Priority 1 rows have each country's own page, found by AI research on 26 and 29 December 2026, with a quote",
             "and a comparison with the app. Rows marked LOOK FIRST, then DIFFERS, are at the top. Open the link",
             "and confirm it yourself: a page can be old, and the research can be wrong.",
         ]),

@@ -44,7 +44,7 @@ LI|Liechtenstein|144|117|118|112
 RU|Russia|103|102|101|112
 UA|Ukraine|103|102|101|112
 BY|Belarus|103|102|101|112
-RS|Serbia|194|192|193|112
+RS|Serbia|194|192|193|-
 BA|Bosnia and Herzegovina|124|122|123|-
 ME|Montenegro|124|122|123|112
 MK|North Macedonia|194|192|193|112
@@ -63,14 +63,14 @@ PE|Peru|106|105|116|-
 EC|Ecuador|911|911|911|911
 UY|Uruguay|911|911|911|911
 PY|Paraguay|141|911|132|911
-BO|Bolivia|118|110|119|-
+BO|Bolivia|-|110|119|-
 VE|Venezuela|911|911|911|911
 CR|Costa Rica|911|911|911|911
 PA|Panama|911|911|911|911
 DO|Dominican Republic|911|911|911|911
 HN|Honduras|911|911|911|911
-SV|El Salvador|911|911|911|911
-BZ|Belize|911|911|911|911
+SV|El Salvador|132|911|913|-
+BZ|Belize|911|911|990|911
 JM|Jamaica|110|119|110|-
 CU|Cuba|104|106|105|-
 BS|Bahamas|919|919|919|911
@@ -91,7 +91,7 @@ TH|Thailand|1669|191|199|-
 VN|Vietnam|115|113|114|-
 KH|Cambodia|119|117|118|-
 LA|Laos|-|1191|1190|-
-MY|Malaysia|999|999|999|112
+MY|Malaysia|999|999|999|999
 SG|Singapore|995|999|995|-
 ID|Indonesia|119|110|113|112
 PH|Philippines|911|911|911|911
@@ -113,7 +113,7 @@ AM|Armenia|103|112|112|112
 AZ|Azerbaijan|103|102|101|112
 AU|Australia|000|000|000|000
 NZ|New Zealand|111|111|111|111
-FJ|Fiji|911|911|910|911
+FJ|Fiji|910|911|910|911
 ZA|South Africa|10177|10111|10177|112
 EG|Egypt|123|122|180|-
 MA|Morocco|15|19|15|-
@@ -121,7 +121,7 @@ TN|Tunisia|190|197|198|-
 KE|Kenya|922|999|999|112
 NG|Nigeria|112|112|112|112
 GH|Ghana|193|191|192|112
-TZ|Tanzania|115|112|114|112
+TZ|Tanzania|115|112|114|-
 UG|Uganda|999|999|999|112
 RW|Rwanda|912|112|111|112
 SN|Senegal|1515|17|18|-
